@@ -1,0 +1,39 @@
+# Extraction — FinVeriQA: Financial Research Agents for Question Answering (protocol v1.1, §4.2)
+
+1. **Study ID:** Rajpurohit2026finveriqa
+2. **Report ID and linked reports:** arXiv:2611.25071v1 (submitted 18 Nov 2026). Abstract page read in full 2026-11-28; body not read in this pass. v1 is the main source.
+3. **Authors:** Meenakshi Rajpurohit, Anna Phan, Ravikumar Komandur Narayanan, Gunanidhi Ramakrishnan, Nathan Howland.
+4. **Year:** 2026 (v1).
+5. **Title:** FinVeriQA: Financial Research Agents for Question Answering: Routing, Retrieval, MCP Tool Use, and Provenance-Aware Evidence Verification
+6. **Venue and publication type:** arXiv preprint, v1, posted before peer review.
+7. **DOI or arXiv ID and link:** arXiv:2611.25071; https://arxiv.org/abs/2611.25071
+8. **Extractor and date:** swarm chair, 2026-11-28 (single extraction, dual extraction fallback declared per protocol §3.3/§4.1).
+9. **Form version:** protocol v1.1 (2026-11-24)
+10. **Extraction status:** Partial. Fields rest on the abstract only.
+11. **Eligibility confirmation:** Meets I1 (original system plus evaluation), I2 (RQ1 typed decisions, RQ5 evidence retrieval and verification independence), I3 as background (no LAYA benchmark), I4 (arXiv, 2026), I5 (English), I6 (abstract retrieved; full text available).
+12. **Paper role:** Background. Basis: a financial question answering agent system, no LAYA dataset, no misinformation benchmark result. Name note: the paper's compact router model is also called "Laya" by its authors; it is not the LAYA study's model and the two must never be conflated in any synthesis.
+13. **Research question or stated aim:** Which component should do each job in a financial question answering assistant: routing, computation, evidence fetching, answer writing, and verification (Abstract).
+14. **Method and design:** Six-agent prototype over SEC filings and live market data. A compact 421M-parameter typed-decision router (named Laya by the authors) routes each question and screens out advice requests; Python computes every displayed number; retrieval and a market tool supply evidence; Mistral-7B writes a cited answer; a code validator checks cited IDs exist and numbers match computed notes; an MCP server exposes the pipeline. Component-wise live experiments plus a controlled study on the FinRank benchmark (Abstract).
+15. **System or model described:** Typed-decision router (421M), Mistral-7B writer, 12B Mistral and DeepSeek-R1-8B as decision comparators, Python computation, hybrid retrieval (Abstract).
+16. **Dataset(s) used:** SEC filings, live market data, 50 filing questions for retrieval, 100 financial calculations, FinRank benchmark for the controlled corruption study. No LAYA dataset.
+17. **Dataset construction and labelling:** Not reported in the abstract beyond the counts in field 16.
+18. **Evaluation split:** Live experiments and a controlled upper-bound study; split naming not reported in the abstract.
+19. **Metrics and metric definitions:** Routing accuracy, calculation correctness, price error, Hit@5 for retrieval, error-catch rate for shared-evidence versus original-passage checks, McNemar tests (Abstract).
+20. **Threshold, abstention and decision rule:** The router screens out advice requests; no selective prediction or abstention evaluation reported in the abstract. Write: Router screens advice requests; no abstention evaluation (abstract).
+21. **Headline results (as reported):** Router routed better than Mistral-7B (0.85 vs 0.52; overall 0.86 vs 0.68, McNemar p = 0.0003); a 12B Mistral decided no better; DeepSeek-R1-8B decided better (0.79 vs 0.68, p = 0.0192) at about 9.9 times the latency. Mistral-7B computed 29% of 100 calculations correctly against 100% for Python. A live quote cut price error from 210% to 0.00%. Hybrid retrieval reached 76% Hit@5 on 50 filing questions (Abstract).
+22. **Source of each headline result:** Abstract (v1) for all statements in field 21.
+23. **Calibration results and method:** None reported in the abstract.
+24. **Abstention and selective prediction results:** None reported in the abstract beyond the advice-request screening in field 20.
+25. **Evidence retrieval: method and results:** Hybrid retrieval, 76% Hit@5 on 50 filing questions. Verification result central to this extraction: when one figure in the shared evidence is corrupted, self-consistency stays confident (agreement 0.55 to 0.59 while accuracy falls from 0.50 to 0.00); a shared-evidence check catches 35% of errors, whereas a check against the original passage catches 77% (p = 5.96e-8); for DeepSeek-R1-8B, 68% vs 90%. In a live case study both agent answers passed validation while describing AMD sample data under NVIDIA's and Alphabet's names (Abstract).
+26. **Key points relevant to LAYA:** (Shown) A verifier that checks against the same evidence the writer saw catches far fewer errors than an independent check; verification must be independent of the evidence the writer saw (Abstract). (Shown) A small typed-decision router can beat a much larger general model on routing while a code component, not a model, should compute numbers (Abstract). (Inference, labelled) For LAYA RQ5, any evidence-checking stage that reuses the classifier's own retrieved packet inherits the packet's errors; an audit needs an independent-evidence arm. No LAYA number is measured or changed by this paper.
+27. **Key points non-relevant but notable:** Both live agent answers passed validation while naming the wrong companies, a validation pass is not evidence the answer is about the right entity (Abstract).
+28. **Authors' stated conclusions:** Verification must be independent of the evidence the writer saw; component roles should be assigned by measured component performance (Abstract).
+29. **Limitations stated by the authors:** None stated in the abstract beyond the case study failure.
+30. **Limitations identified by the extractor:** Abstract-only read; small live samples (50 retrieval questions, 100 calculations); financial QA setting far from multimodal misinformation; the router name collision with the LAYA study is a synthesis hazard, recorded in field 12.
+31. **Funding and conflicts of interest:** Not reported in the text read.
+32. **Code, data and materials availability:** Described as an open-source research prototype in the abstract; repository not verified in this pass.
+33. **Risk of bias and quality appraisal, by domain:** (a) Selection — Some concerns: live samples are small. (b) Missing data — Some concerns: not assessable on an abstract read. (c) Measurement — Low concerns for the controlled corruption study as described: one figure corrupted, catch rates compared on the same items. (d) Leakage — Some concerns: not assessable on an abstract read. (e) Deviations — Some concerns: cannot be assessed on an abstract-only read.
+34. **Overall quality judgement:** Some concerns. Supports use as an RQ1 and RQ5 design prior only; no number here is comparable to a LAYA number.
+35. **Comparability verdict:** No, not comparable.
+36. **Comparability scoping note:** No dataset, split, metric or decision rule is shared with any LAYA result. Nothing from this paper may sit beside a LAYA number. The authors' router name "Laya" is a different model from the LAYA study's System One models.
+37. **Discrepancies and unresolved disagreements:** None found in the text read. Board pass (chair, 2026-11-28): proponent case (controlled corruption study with a large, tested gap between shared-evidence and independent checks; component-wise measurement) against the skeptic case (abstract-only, small live samples, finance domain, name collision risk). Outcome: Background only, partial extraction declared. One scoped rule recorded: a check that reuses the evidence the decision was made from is not an independent check; report catch rates for shared and independent evidence separately.

@@ -458,16 +458,6 @@ not replace it.
 - Solution: the audit script is written and ready (similarity_audit.py). One owner-approved network window finishes the encoder download and makes one tar stream pass, VERITE leg first. Whether hub pods have usable internet egress is being tested in today's hub verification, which may answer where the window can run, but the decision itself is still the owner's.
 - Status: open. It waits on Rafiul's yes to one network window.
 
-## How this log is kept
-
-Every new issue in a run gets an entry in this file the same day,
-with what happened, why, the solution, and a status: closed, or open
-with what it waits on. Nothing is deleted; a closed entry stays as
-the record of the fix. During hub runs, the live source is the pod's
-run log (runlog.jsonl), where every step and decision is written as
-it happens; entries here are distilled from it and from the run
-records at close-out.
-
 ## Gate fail: calibration file in the wrong folder (2026-11-29)
 - What happened: the hub Run 1 gate failed its scorer import check. audit_scorer.py reads stageb_calib_fit.json from its own code folder, and the bundle copy sat in the work folder instead.
 - Why: the file was placed where the Colab session kept it, and the scorer's own-folder read was never checked until the gate's import test.
@@ -485,3 +475,14 @@ records at close-out.
 - Why: the dest map was built on the VM with absolute paths, and the first extractor used them as given.
 - Solution: extractor v2 re-roots every destination under the pod inputs folder by its probe_images or scale_tune_images marker before writing.
 - Status: closed (fix applied; verified when extraction completes with missing=0).
+
+## How this log is kept
+
+Every new issue in a run gets an entry in this file the same day,
+with what happened, why, the solution, and a status: closed, or open
+with what it waits on. Nothing is deleted; a closed entry stays as
+the record of the fix. During hub runs, the live source is the pod's
+run log (runlog.jsonl), where every step and decision is written as
+it happens; entries here are distilled from it and from the run
+records at close-out.
+

@@ -476,6 +476,18 @@ not replace it.
 - Solution: extractor v2 re-roots every destination under the pod inputs folder by its probe_images or scale_tune_images marker before writing.
 - Status: closed (fix applied; verified when extraction completes with missing=0).
 
+## Rice archive extraction crawl, bypassed through Drive (2026-11-29)
+- What happened: image extraction in the hub pod streamed the VisualNews origin.tar (about 98 GB) from Rice at about 4.7 MB per second. After an hour it held 15 of the 466 wanted images, all from the earliest source block, and at that rate the full pass would outlast the pod.
+- Why: the archive is consumed in one sequential stream by design, and this route's throughput is what it is; the wanted images sit spread across the whole archive, so a slow stream starves the run at the start, not the end.
+- Solution: bypass the stream for the images that already exist extracted. The Colab session's verified extraction (probe 300 of 300, scale tune 204 of 204) sits on the owner's Drive; those files are being pulled down, packed, and sent into the pod directly, with the tar stream kept as backup until the pod counts verify.
+- Status: open. It closes when the pod verifies 300 probe and 204 scale tune images at their destinations.
+
+## laya package install used a wrong commit hash (2026-11-29)
+- What happened: the first install attempt of the pinned laya package in the hub pod used a wrong 40-character commit hash and failed (git exit 128, "not our ref"). No package was installed and nothing was scored.
+- Why: the hash was written from memory of the pin instead of from the notebook that carries it.
+- Solution: the notebook pins the short hash 9e1e2419; the retry with that hash succeeded, and import laya and load_vlm were verified in the pod before any run step used them.
+- Status: closed (retry succeeded; imports verified).
+
 ## How this log is kept
 
 Every new issue in a run gets an entry in this file the same day,

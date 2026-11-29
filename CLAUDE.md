@@ -40,6 +40,8 @@ The LAYA / PaperOrchestra study: Pace Analytics Capstone (Fall 2026, CRN 72369),
 - `swarm/similarity-audit/BLOCKED_REPORT.md` : the similarity audit, blocked, with its unblock condition.
 - `swarm/loss-masking-audit/STEP0_GATE_REPORT.md` : the loss-masking audit gate report and the checkpoint provenance proofs.
 - `swarm/mistakes.md` : the living mistake log; every issue lands here the day it is found, with its fix.
+- `swarm/consult/REVIEW_FINDINGS_2026-11-29.md` : internal programme-committee review of the whole record (recomputations, instrument repairs, claims against files, grades).
+- `swarm/consult/RESEARCH_COMPLETION_ROUTE_2026-11-29.md` : the route to one IEEE-format methods paper: desk fixes F1 to F10, GPU sessions in run order, owner decisions, the agent working model, calendar to SARD.
 
 ## Current state
 
@@ -76,6 +78,7 @@ A Supabase project named research-brain, ref `ztiwwlmdqcbpvrmcswna`, holding thi
 
 ## Next session queue
 
+- Before any run: owner decisions 1 to 4 in `swarm/consult/RESEARCH_COMPLETION_ROUTE_2026-11-29.md` section 5 (K2 recorded as met by construction under Amendment 1; ranking registration repairs; constructed-control protocol; tune re-judge and frozen-feature probe registrations).
 - File the 2026-11-29 pod chain capture (corrected-gate outcome, pass 2 and loop scoring if the gate passed, Run 2 race if it ran, the permutation read under its corrected label, the W1 checkpoint and session prediction pulls with hashes). Destination when filed: `swarm/run_logs/`.
 - The ranking fix arms (R1, C1, R2) with the permutation diagnostic first: `swarm/ranking-fix/RANKING_FIX_REGISTRATION.md`.
 - Experiment E-F, the two-runtime jitter measurement that settles hypothesis P2 in full: defined in `swarm/DEEP_IDEA_MATH_PHYSICS_2026-11-29.md`.

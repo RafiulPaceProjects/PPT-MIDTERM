@@ -1307,3 +1307,34 @@ session of Amendments 14 to 16. The full-split NewsCLIPpings
 run (Amendment 17) is authorised, registered, and prepared,
 and remains unrun at its funding gate; the MMFakeBench test
 split remains closed, scored exactly once.*
+
+---
+
+## Errata, 2026-11-29 (internal review, swarm/consult/REVIEW_FINDINGS_2026-11-29.md)
+
+Appended; the text above is not edited.
+
+1. CAL-1 held-out raw ECE. Sections 2.3 and 7 (claim 3) carry
+   0.1056. The stored winner validation file gives 0.1060 under
+   both of the study's equal-width binnings and in the run's own
+   metrics file (math audit 1, Flag 3; exp_b_computation_order_out.json;
+   fix ledger 5.4, where the audited scorer re-issues 0.1060).
+   0.1060 is the value to claim from stored files. The CAL-1
+   verdict does not move: tempered ECE 0.3955 is stable under every
+   binning tried.
+2. Winner tune read. The section 2.1 tune macro-F1 0.7389 (78 of
+   105) is a receipt from runs/full_soft_ce_735/result.json with no
+   per-item file behind it. The paired-branch pass over the same
+   105 tune items reads 0.6261 (67 of 105) for the same checkpoint
+   (MMFB_RESIMULATION_2026-11-29.md, tune note). The gap is 11
+   items (10.5 accuracy points), against a re-judging floor of 2.1
+   to 2.4 points (about 2 to 3 items at n = 105). Winner selection is cited as receipt-only
+   until the training run's per-item tune predictions are pulled.
+3. MMFakeBench test, abstention accounting. The section 2.2 read
+   scores the choice label on every item, no arbitration. Under the
+   study's own verdict rule at 0.5 (math_audits/mmfb_resim_out.json)
+   the same closed read decides 6,373 of 9,999 items (winner)
+   against 8,387 (baseline), lost-correct 2,059 (winner), headline
+   0.4070 under convention 2. This is a re-scoring of the single
+   closed read, not a test read. It is to be printed beside 0.6020
+   wherever the abstention-accounting standard is claimed.

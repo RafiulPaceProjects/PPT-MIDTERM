@@ -284,3 +284,26 @@ written; this errata section carries the change, so the record shows
 both what was first registered and what was corrected, and when.
 Gates are otherwise unchanged: Gate 1, the kill condition, the arms,
 the loss, and every other registered term stand as written.
+
+## Errata 2, 2026-11-29 (internal review, swarm/consult/REVIEW_FINDINGS_2026-11-29.md)
+
+Appended before any run; the text above is not edited, and no
+registered term changes in this errata.
+
+1. Citation correction. Section 1 cites the winner validation
+   macro OvR AUC as 0.9303. Under the autopsy's own errata
+   (WHY_MMF_WON_2026-11-29.md) the stored files give 0.9302
+   (16279/17500), the value CLAUDE.md says governs. No gate depends
+   on the fourth decimal.
+2. Defects named for an owner amendment, NOT adopted here: (a)
+   Gate 1 clause 3 as written ("the paired interval for AUC(R1)
+   minus 0.5 excludes 0.5") tests AUC against 1.0; the stated intent
+   is that the AUC(R1) interval excludes 0.5. (b) The pass and kill
+   conditions leave two outcomes unassigned (R1 above C1 by an
+   interval excluding 0 but under 0.70; R1 at or above 0.70 with
+   its interval against C1 covering 0). (c) At batch 4 records the
+   ranking arms see about 0.5 cross-class choice pairs per step
+   while C1 receives a gradient on every record. (d) Gate 2 reads a
+   shift-invariant ranking score at a fixed 0.5 cut. Proposed
+   repairs are in swarm/consult/RESEARCH_COMPLETION_ROUTE_2026-11-29.md;
+   adopting them is an owner decision, and none of them lowers a bar.

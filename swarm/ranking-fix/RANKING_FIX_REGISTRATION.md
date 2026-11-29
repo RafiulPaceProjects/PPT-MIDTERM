@@ -307,3 +307,50 @@ registered term changes in this errata.
    shift-invariant ranking score at a fixed 0.5 cut. Proposed
    repairs are in swarm/consult/RESEARCH_COMPLETION_ROUTE_2026-11-29.md;
    adopting them is an owner decision, and none of them lowers a bar.
+
+## Amendment F5, 2026-11-29 (owner order, 18:44 ET)
+
+Adopted under the owner's order of 2026-11-29 18:44 ET ("start
+experimenting and researching with the gpu and all the resources you
+have, use effectively, and find solutions"). Source of the repairs:
+`swarm/consult/RESEARCH_COMPLETION_ROUTE_2026-11-29.md` section 4,
+itself acting on `swarm/consult/REVIEW_FINDINGS_2026-11-29.md`
+section 4 and on Errata 2 above, which named these defects for an
+owner amendment. The original text above is not edited; this
+amendment carries the changes, and the record shows both what was
+first registered and what the owner amended, and when. None of
+these repairs lowers a bar.
+
+1. Gate 1 clause 3, as intended: the interval for AUC(R1) excludes
+   0.5. (This replaces the defective wording, under which the
+   interval for AUC(R1) minus 0.5 was said to exclude 0.5, a test of
+   AUC against 1.0; an interval against a constant is not paired,
+   and the clause now says what was meant.)
+2. The two unassigned outcomes get names before the run: OBJECTIVE
+   EFFECT BELOW LINE (R1 beats C1 with the interval excluding 0, R1
+   under 0.70): reported as an objective effect, not a fix.
+   RANKING WITHOUT ATTRIBUTION (R1 at or above 0.70, interval
+   against C1 covering 0): reported as ranking present, objective
+   not isolated.
+3. Matched signal: both R1 and C1 train on choice-form records only,
+   in class-balanced batches of 4 (2 falsified, 2 pristine, so 4
+   cross-class pairs per step for R1); pairs per step are logged.
+   C1 sees the identical batch stream.
+4. Gate 2 becomes threshold-free: fixed-coverage accuracy at the
+   comparator's decided fraction, read under the delta decide rule,
+   because a ranking-only score has no anchored 0.5 cut. The leg 2
+   worsening line of more than 2 of 300 items stands.
+5. The October frozen-feature probe (AUC 0.598) is cited as the
+   prior in section 1. Its grade, verified 2026-11-29 in
+   `swarm/consult_verification_2026-11-29/VERIFICATION.md`: a
+   verified recorded value from a pre-declared protocol with a
+   stored machine-readable summary (`data_summaries/full_probe.json`
+   stores the test AUC as 0.5983474566506239 on 7,264 test rows);
+   no per-item file survives, so it cannot be recomputed from raw
+   rows without re-featurizing. It stands as a prior, not as a
+   recomputation, and it pre-contradicts any reading of the kill
+   condition under which ranking signal is absent from the frozen
+   representation itself.
+
+Everything not named here stands as registered: the arms, the loss,
+Gate 1's other clauses, the kill condition, and every other term.

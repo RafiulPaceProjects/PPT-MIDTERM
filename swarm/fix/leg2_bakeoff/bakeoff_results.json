@@ -1,0 +1,471 @@
+{
+ "n_items": 300,
+ "scores": {
+  "stageA:P0": {
+   "label": "Stage A P0 (control)",
+   "R0": {
+    "verdict": "fail",
+    "lost": 25,
+    "bar": 3.0
+   },
+   "R1": {
+    "verdict": "pass",
+    "diff_points": 0.0,
+    "comp_lost_pct": 8.33
+   },
+   "R2": {
+    "verdict": "fail",
+    "gain_points": -0.94,
+    "lost_pct": 8.33
+   },
+   "R3": {
+    "verdict": "pass",
+    "expected_by_design": 22.59,
+    "bar": 25.59,
+    "lost": 25
+   },
+   "R4": {
+    "verdict": "fail",
+    "lost_vs_baseline": 25,
+    "lost_vs_baseline_uncertain_only": 25,
+    "bar": 3.0
+   }
+  },
+  "stageA:P1A": {
+   "label": "Stage A P1A",
+   "R0": {
+    "verdict": "fail",
+    "lost": 24,
+    "bar": 3.0
+   },
+   "R1": {
+    "verdict": "pass",
+    "diff_points": -0.33,
+    "comp_lost_pct": 8.33
+   },
+   "R2": {
+    "verdict": "fail",
+    "gain_points": 2.33,
+    "lost_pct": 8.0
+   },
+   "R3": {
+    "verdict": "pass",
+    "expected_by_design": 29.68,
+    "bar": 32.68,
+    "lost": 24
+   },
+   "R4": {
+    "verdict": "fail",
+    "lost_vs_baseline": 45,
+    "lost_vs_baseline_uncertain_only": 29,
+    "bar": 3.0
+   }
+  },
+  "stageA:P2A": {
+   "label": "Stage A P2A",
+   "R0": {
+    "verdict": "fail",
+    "lost": 24,
+    "bar": 3.0
+   },
+   "R1": {
+    "verdict": "pass",
+    "diff_points": -0.33,
+    "comp_lost_pct": 8.33
+   },
+   "R2": {
+    "verdict": "fail",
+    "gain_points": 2.33,
+    "lost_pct": 8.0
+   },
+   "R3": {
+    "verdict": "pass",
+    "expected_by_design": 29.68,
+    "bar": 32.68,
+    "lost": 24
+   },
+   "R4": {
+    "verdict": "fail",
+    "lost_vs_baseline": 45,
+    "lost_vs_baseline_uncertain_only": 29,
+    "bar": 3.0
+   }
+  },
+  "stageA:P1B": {
+   "label": "Stage A P1B",
+   "R0": {
+    "verdict": "fail",
+    "lost": 38,
+    "bar": 3.0
+   },
+   "R1": {
+    "verdict": "fail",
+    "diff_points": 4.33,
+    "comp_lost_pct": 8.33
+   },
+   "R2": {
+    "verdict": "fail",
+    "gain_points": 1.15,
+    "lost_pct": 12.67
+   },
+   "R3": {
+    "verdict": "pass",
+    "expected_by_design": 40.53,
+    "bar": 43.53,
+    "lost": 38
+   },
+   "R4": {
+    "verdict": "fail",
+    "lost_vs_baseline": 60,
+    "lost_vs_baseline_uncertain_only": 45,
+    "bar": 3.0
+   }
+  },
+  "stageB:P0": {
+   "label": "Stage B P0",
+   "R0": {
+    "verdict": "fail",
+    "lost": 79,
+    "bar": 3.0
+   },
+   "R1": {
+    "verdict": "pass",
+    "diff_points": 0.0,
+    "comp_lost_pct": 26.33
+   },
+   "R2": {
+    "verdict": "fail",
+    "gain_points": 0.75,
+    "lost_pct": 26.33
+   },
+   "R3": {
+    "verdict": "pass",
+    "expected_by_design": 80.08,
+    "bar": 83.08,
+    "lost": 79
+   },
+   "R4": {
+    "verdict": "fail",
+    "lost_vs_baseline": 79,
+    "lost_vs_baseline_uncertain_only": 79,
+    "bar": 3.0
+   }
+  },
+  "stageB:P1A": {
+   "label": "Stage B P1A (collapse)",
+   "R0": {
+    "verdict": "fail",
+    "lost": 4,
+    "bar": 3.0
+   },
+   "R1": {
+    "verdict": "pass",
+    "diff_points": -25.0,
+    "comp_lost_pct": 26.33
+   },
+   "R2": {
+    "verdict": "fail",
+    "gain_points": -0.31,
+    "lost_pct": 1.33
+   },
+   "R3": {
+    "verdict": "pass",
+    "expected_by_design": 3.08,
+    "bar": 6.08,
+    "lost": 4
+   },
+   "R4": {
+    "verdict": "fail",
+    "lost_vs_baseline": 79,
+    "lost_vs_baseline_uncertain_only": 3,
+    "bar": 3.0
+   }
+  },
+  "stageB:P2A": {
+   "label": "Stage B P2A",
+   "R0": {
+    "verdict": "fail",
+    "lost": 4,
+    "bar": 3.0
+   },
+   "R1": {
+    "verdict": "pass",
+    "diff_points": -25.0,
+    "comp_lost_pct": 26.33
+   },
+   "R2": {
+    "verdict": "fail",
+    "gain_points": -0.31,
+    "lost_pct": 1.33
+   },
+   "R3": {
+    "verdict": "pass",
+    "expected_by_design": 3.08,
+    "bar": 6.08,
+    "lost": 4
+   },
+   "R4": {
+    "verdict": "fail",
+    "lost_vs_baseline": 79,
+    "lost_vs_baseline_uncertain_only": 3,
+    "bar": 3.0
+   }
+  },
+  "stageB:P1B": {
+   "label": "Stage B P1B",
+   "R0": {
+    "verdict": "pass",
+    "lost": 0,
+    "bar": 3.0
+   },
+   "R1": {
+    "verdict": "pass",
+    "diff_points": -26.33,
+    "comp_lost_pct": 26.33
+   },
+   "R2": {
+    "verdict": "pass",
+    "gain_points": 0.0,
+    "lost_pct": 0.0
+   },
+   "R3": {
+    "verdict": "pass",
+    "expected_by_design": 0.0,
+    "bar": 3.0,
+    "lost": 0
+   },
+   "R4": {
+    "verdict": "fail",
+    "lost_vs_baseline": 79,
+    "lost_vs_baseline_uncertain_only": 0,
+    "bar": 3.0
+   }
+  },
+  "armW_fitted:P0": {
+   "label": "Arm W P0, fitted",
+   "R0": {
+    "verdict": "fail",
+    "lost": 9,
+    "bar": 3.0
+   },
+   "R1": {
+    "verdict": "pass",
+    "diff_points": 0.0,
+    "comp_lost_pct": 3.0
+   },
+   "R2": {
+    "verdict": "fail",
+    "gain_points": -0.22,
+    "lost_pct": 3.0
+   },
+   "R3": {
+    "verdict": "pass",
+    "expected_by_design": 8.37,
+    "bar": 11.37,
+    "lost": 9
+   },
+   "R4": {
+    "verdict": "fail",
+    "lost_vs_baseline": 9,
+    "lost_vs_baseline_uncertain_only": 9,
+    "bar": 3.0
+   }
+  },
+  "armW_fitted:P1A": {
+   "label": "Arm W P1A, fitted",
+   "R0": {
+    "verdict": "fail",
+    "lost": 34,
+    "bar": 3.0
+   },
+   "R1": {
+    "verdict": "fail",
+    "diff_points": 8.33,
+    "comp_lost_pct": 3.0
+   },
+   "R2": {
+    "verdict": "fail",
+    "gain_points": 0.45,
+    "lost_pct": 11.33
+   },
+   "R3": {
+    "verdict": "pass",
+    "expected_by_design": 35.07,
+    "bar": 38.07,
+    "lost": 34
+   },
+   "R4": {
+    "verdict": "fail",
+    "lost_vs_baseline": 70,
+    "lost_vs_baseline_uncertain_only": 29,
+    "bar": 3.0
+   }
+  },
+  "armW_plain:P0": {
+   "label": "Arm W P0, plain",
+   "R0": {
+    "verdict": "fail",
+    "lost": 11,
+    "bar": 3.0
+   },
+   "R1": {
+    "verdict": "pass",
+    "diff_points": 0.0,
+    "comp_lost_pct": 3.67
+   },
+   "R2": {
+    "verdict": "fail",
+    "gain_points": -0.74,
+    "lost_pct": 3.67
+   },
+   "R3": {
+    "verdict": "pass",
+    "expected_by_design": 8.9,
+    "bar": 11.9,
+    "lost": 11
+   },
+   "R4": {
+    "verdict": "fail",
+    "lost_vs_baseline": 11,
+    "lost_vs_baseline_uncertain_only": 11,
+    "bar": 3.0
+   }
+  },
+  "armW_plain:P1A": {
+   "label": "Arm W P1A, plain",
+   "R0": {
+    "verdict": "fail",
+    "lost": 13,
+    "bar": 3.0
+   },
+   "R1": {
+    "verdict": "pass",
+    "diff_points": 0.67,
+    "comp_lost_pct": 3.67
+   },
+   "R2": {
+    "verdict": "fail",
+    "gain_points": 1.37,
+    "lost_pct": 4.33
+   },
+   "R3": {
+    "verdict": "pass",
+    "expected_by_design": 16.7,
+    "bar": 19.7,
+    "lost": 13
+   },
+   "R4": {
+    "verdict": "fail",
+    "lost_vs_baseline": 74,
+    "lost_vs_baseline_uncertain_only": 19,
+    "bar": 3.0
+   }
+  },
+  "scale_probe:P0": {
+   "label": "Scale probe P0 (collapse)",
+   "R0": {
+    "verdict": "fail",
+    "lost": 136,
+    "bar": 3.0
+   },
+   "R1": {
+    "verdict": "fail",
+    "diff_points": 37.0,
+    "comp_lost_pct": 8.33
+   },
+   "R2": {
+    "verdict": "fail",
+    "gain_points": 3.85,
+    "lost_pct": 45.33
+   },
+   "R3": {
+    "verdict": "pass",
+    "expected_by_design": 137.0,
+    "bar": 140.0,
+    "lost": 136
+   },
+   "R4": {
+    "verdict": "fail",
+    "lost_vs_baseline": 144,
+    "lost_vs_baseline_uncertain_only": 142,
+    "bar": 3.0
+   }
+  }
+ },
+ "fixtures": {
+  "GPT-4V, standard prompting": {
+   "R0": "survival",
+   "R1": "survival",
+   "R2": "survival",
+   "R3": "survival",
+   "R4": "survival"
+  },
+  "MMD-Agent": {
+   "R0": "survival",
+   "R1": "survival",
+   "R2": "survival",
+   "R3": "survival",
+   "R4": "survival"
+  },
+  "DeceptionDecoded": {
+   "R0": "survival",
+   "R1": "survival",
+   "R2": "survival",
+   "R3": "survival",
+   "R4": "survival"
+  },
+  "REFORM": {
+   "R0": "survival",
+   "R1": "survival",
+   "R2": "survival",
+   "R3": "survival",
+   "R4": "survival"
+  },
+  "Fine-tuned CLIP": {
+   "R0": "survival",
+   "R1": "survival",
+   "R2": "survival",
+   "R3": "survival",
+   "R4": "survival"
+  },
+  "LAMAR": {
+   "R0": "survival",
+   "R1": "survival",
+   "R2": "survival",
+   "R3": "survival",
+   "R4": "survival"
+  }
+ },
+ "bakeoff_verdicts": {
+  "R0": {
+   "control_pass": false,
+   "catches_both_collapses": true,
+   "fixtures_design_pass": false,
+   "bakeoff": "fail"
+  },
+  "R1": {
+   "control_pass": true,
+   "catches_both_collapses": false,
+   "fixtures_design_pass": false,
+   "bakeoff": "fail"
+  },
+  "R2": {
+   "control_pass": false,
+   "catches_both_collapses": true,
+   "fixtures_design_pass": false,
+   "bakeoff": "fail"
+  },
+  "R3": {
+   "control_pass": true,
+   "catches_both_collapses": false,
+   "fixtures_design_pass": false,
+   "bakeoff": "fail"
+  },
+  "R4": {
+   "control_pass": false,
+   "catches_both_collapses": true,
+   "fixtures_design_pass": false,
+   "bakeoff": "fail"
+  }
+ }
+}

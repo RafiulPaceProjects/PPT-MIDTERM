@@ -467,3 +467,21 @@ the record of the fix. During hub runs, the live source is the pod's
 run log (runlog.jsonl), where every step and decision is written as
 it happens; entries here are distilled from it and from the run
 records at close-out.
+
+## Gate fail: calibration file in the wrong folder (2026-11-29)
+- What happened: the hub Run 1 gate failed its scorer import check. audit_scorer.py reads stageb_calib_fit.json from its own code folder, and the bundle copy sat in the work folder instead.
+- Why: the file was placed where the Colab session kept it, and the scorer's own-folder read was never checked until the gate's import test.
+- Solution: copy stageb_calib_fit.json into run1/inputs/code/ beside the scorer. The gate now tests the import directly, so this class of miss is caught before any judging.
+- Status: closed (fix applied; the re-run gate is the verification).
+
+## Checkpoint never assembled in the pod (2026-11-29)
+- What happened: the gate's checkpoint integrity check found no model.safetensors. Eight of the nine checkpoint parts had downloaded; part-ai had not when the run started.
+- Why: the start order arrived before the parts step finished, and assembly was a separate manual step.
+- Solution: download part-ai, join all nine parts, and verify size 804696880, sha256 prefix 7f2566dcff5d02f0, and 416 tensors before the gate runs.
+- Status: closed (fix applied; the re-run gate is the verification).
+
+## dest_map carries VM absolute paths (2026-11-29)
+- What happened: image extraction in the pod died on its first member with a permission error. The destination paths in dest_map.json begin with /home/hatch, this VM's home, which the pod cannot write.
+- Why: the dest map was built on the VM with absolute paths, and the first extractor used them as given.
+- Solution: extractor v2 re-roots every destination under the pod inputs folder by its probe_images or scale_tune_images marker before writing.
+- Status: closed (fix applied; verified when extraction completes with missing=0).

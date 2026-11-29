@@ -37,10 +37,10 @@ guards against.
 | 3. Verdict formation (audit_scorer.py, verdict function) | uncertain(i) = [ (choice label = falsified) differs from (q_i >= thr) ]; headline correctness = 1 if label = gold and not uncertain, else 0 | One code path recomputes every stored read; thresholds explicit per stage, never a mutated global | Done. The scorer audit recomputes Stage A and Stage B field by field through audit_scorer.py. The F2 cross-stage bug (thresholds in a mutated global) is the failure this check caught, and the corrected cross-stage P1A delta is +0.0500 with interval [-0.0533, +0.1533] | A read scored under another stage's thresholds and reported as its own |
 | 4. EvidenceGate routing (score_stageb.py, rebuilt in gate_knob.py) | fire(i) = [ top-2 choice margin m_i < knob ] OR [ uncertain(i) at P0 ]; routed items take the evidence arm's row | Rebuild at the registered knob reproduces the stored gated mode field by field; knob sensitivity swept | Done, and the sweep is the finding: fire rate 1.0 at every knob from 0.05 to 0.50 in both stages (GATE_KNOB.md), because the largest P0 margin on the probe is 0.0128 (Stage B) and 0.0064 (Stage A), under the grid's smallest point | A routing rule believed to select items while selecting all of them |
 | 5. Arbitration, the S2.3 flip policy (scalars in gate_knob.py, copied from score_stageb.py) | Passages clustered by token-set Jaccard >= 0.5; agree_scalar = (supports clusters - contradicts clusters) / clusters; a routed flip to pristine is allowed only with a binding cluster whose stance is not contradicts; a flip to falsified only with a binding contradiction or (independent clusters >= 2 AND agree_scalar <= -0.5); a blocked flip becomes uncertain | Flip counts and flip precision reported; the three internal cutoffs (0.5, -0.5, 2) swept or at least priced | Partial. Outcomes are reported (Stage B: 122 flips blocked, 29 allowed; Stage A: 50 blocked, 3 allowed, from the verified rebuild). The cutoffs themselves have never been swept, priced, or registered anywhere | An arbitration layer whose own alphas are invisible because they sit inside a step described as bookkeeping |
-| 6. Calibration fits (stageb_calib_fit.json; CAL-1 in LAYA_FINAL_RECORD.md section 2.3) | Thresholds fitted by balanced accuracy on a 100-item-per-form calibration slice (fit balanced accuracy 0.63 pair-only, 0.58 evidence); temperatures fitted by ECE minimisation on a calibration split (CAL-1 T = 8.4214 on 105 items) | Every fit read back on data that played no part in fitting or selection, on the quantity the fit governs | Partial. Done after the fact, in the fitting-cost ledger (COMPRESSION_FITTING.md): CAL-1 held-out ECE 0.1056 plain against 0.3955 fitted; THR_B's governed numbers priced plain beside fitted. Not done at fit time, and not a gate any fit must pass before its read may headline | A fit that improves its own split and degrades every read it governs, discovered a study later |
+| 6. Calibration fits (stageb_calib_fit.json; CAL-1 in LAYA_FINAL_RECORD.md section 2.3) | Thresholds fitted by balanced accuracy on a 100-item-per-form calibration slice (fit balanced accuracy 0.63 pair-only, 0.58 evidence); temperatures fitted by ECE minimisation on a calibration split (CAL-1 T = 8.4214 on 105 items) | Every fit read back on data that played no part in fitting or selection, on the quantity the fit governs | Partial. Done after the fact, in the fitting-cost ledger (COMPRESSION_FITTING.md): CAL-1 held-out ECE 0.1060 plain against 0.3955 fitted; THR_B's governed numbers priced plain beside fitted. Not done at fit time, and not a gate any fit must pass before its read may headline | A fit that improves its own split and degrades every read it governs, discovered a study later |
 | 7. Scoring (audit_scorer.py acc, boot_delta, coverage_table) | headline = mean of headline correctness; including-uncertain = mean of label correctness ignoring uncertain; selective risk = wrong among decided / decided; accuracy among decided = headline / decided fraction; paired delta interval from 10,000 resamples, seed 20261122 | Stored reads reproduce exactly under the one code path, same seed, same call order | Done for accuracy-family numbers. Missing for ECE: audit_scorer.py contains no ECE implementation, so the study's ECE values (record section 2.3) enter through a path this board could not audit | A calibration claim resting on code nobody can re-run |
 | 8. Reproduction gate (loop-test PRD step 1) | Session read must match stored read: headline within tolerance, uncertain within 2, deviations listed by item | Tolerance at least one item quantum, 1/n; agreement leg stated as a count | Failed as written, repaired in writing. The PRD tolerance was 0.0033, strictly under 1/300 = 0.003333 repeating; the session missed by exactly one item (0.0433 against 0.0467, agreement 297 of 300). The board note's corrected gate (within exactly 1/300 AND agreement at least 297 of 300) is the template every gate below adopts | A gate that fails by construction on any runtime and is then read as evidence about the runtime |
-| 9. Hypothesis legs (FINAL_HYPOTHESIS_2026-11-26.md, R1; Amendment 1) | Leg 1: decided-fraction gap in points against the 2.00 survival line and the graded band; leg 2: lost-correct count against under 1 percent of items; leg 3: delivered selective risk against a stated target, inside its paired resampling interval | On released outputs the legs are exact counts and need no interval; on any leg requiring fresh judging, the margin must clear the re-judging noise floor of 2.1 to 2.4 points (finding 743f3fce, carried in R4) | Partial. Exact-count discipline holds outward. Inward, leg 1's 2.00-point line sits under the noise floor, and leg 2's bar at n = 300 is 3 items, exactly the deviation count the reproduction attempt produced (3 of 300). Amendment 1 grades leg 1 failures; it does not move either bar | Bars set inside the measurement noise, so a leg fires or clears on jitter and the firing is reported as a property of the system |
+| 9. Hypothesis legs (FINAL_HYPOTHESIS_2026-11-26.md, R1; Amendment 1) | Leg 1: decided-fraction gap in points against the 2.00 survival line and the graded band; leg 2: lost-correct count against under 1 percent of items; leg 3: delivered selective risk against a stated target, inside its paired resampling interval | On released outputs the legs are exact counts and need no interval; on any leg requiring fresh judging, the margin must clear the re-judging noise floor of 2.1 to 2.4 points (finding 743f3fce, carried in R4) | Partial. Exact-count discipline holds outward. Inward, leg 1's 2.00-point line sits under the noise floor, and leg 2's bar at n = 300 admits at most 2 items (under 1 percent of 300 is under 3 items), less than the deviation count the reproduction attempt produced (3 of 300). Amendment 1 grades leg 1 failures; it does not move either bar | Bars set inside the measurement noise, so a leg fires or clears on jitter and the firing is reported as a property of the system |
 | 10. Sufficiency race win bar (PRD sufficiency-race; MATH_AUDIT_TRAINING_RACE.md Flag 5) | AUC difference between triggers, win only if the paired resampling interval excludes zero, plus a matched-coverage condition | Detection limit printed before the run: the small class is 14 decided-correct items of 300, so each carries about 7 percent of its class's pair mass | Partial. The interval rule is the study's one fully delta-shaped bar. The pre-run power statement is missing; the audit named the test and it has not been run | A tie read as equality of signals when the probe could not have separated them |
 
 ### What the table says in one paragraph
@@ -179,8 +179,9 @@ for that use. The defect is in the inward use. On any read this
 study judges itself, a proportion over n items moves in quanta
 of 1/n and jitters under re-judging by the measured noise floor
 of 2.1 to 2.4 points. Leg 1's survival line is 2.00 points:
-under the floor. Leg 2's bar at n = 300 is 3 items: the
-reproduction attempt's deviation count was exactly 3 items.
+under the floor. Leg 2's bar at n = 300 admits at most
+2 items: the reproduction attempt's deviation count was
+3 items, more than the whole bar.
 Four steps: (1) claim, the bars are registered margins, set
 before reads; (2) evidence, the noise floor is measured and
 printed in the hypothesis's own R4; (3) mechanism, a bar under
@@ -215,7 +216,7 @@ first result. This alpha is stated, registered, and checked:
 the one clean case in the inventory. (b) Fitted temperatures:
 CAL-1's T = 8.4214, fitted by ECE minimisation on a 105-item
 calibration split drawn from the training distribution;
-held-out ECE 0.1056 plain against 0.3955 fitted, a cost of
+held-out ECE 0.1060 plain against 0.3955 fitted, a cost of
 0.2899, with the split-half repair at T = 1.65 restoring 0.021
 from 0.0994 (LAYA_FINAL_RECORD.md section 2.3; COMPRESSION_FITTING.md
 row 2). The NewsCLIPpings pack temperature T = 3.857 cost
@@ -326,9 +327,9 @@ the W1 band, 0.05 on 105 tune items, becomes "within 5 items
 of tune macro-F1 mass" stated as a count, with the audit's
 finding beside it (the accuracy half of the observed gap is
 exactly 4 items, 69 against 65 of 105; MATH_AUDIT_TRAINING_RACE.md
-Flag 3); leg 2's bar becomes "lost-correct at most 3 items at
-n = 300", which exposes, in count form, that the bar and the
-observed session jitter (3 items) are the same size, the fact
+Flag 3); leg 2's bar becomes "lost-correct at most 2 items at
+n = 300", which exposes, in count form, that the bar is
+smaller than the observed session jitter (3 items), the fact
 charge 3c and the accuracy section act on.
 
 ### (c) Leg 1's band as an interval statement
@@ -601,7 +602,7 @@ interval [-0.0533, +0.1533]) comes out ABSTAIN; the Stage B
 P1A collapse still fires, on the structural test of charge
 3c (decided 0.9800 against 0.4833, falsified decided-correct
 0 of 148); Stage A P0's leg 2 firing stands (25 of 300, far
-outside any interval around the 3-item bar). If any of the
+outside any interval around the at-most-2-item bar). If any of the
 three flips the wrong way, the rule as specified is wrong and
 returns to the board.
 
@@ -694,3 +695,304 @@ Filed beside this report: three research-brain findings for
 the top three defects (sub-quantum and sub-floor alphas; the
 inert gate knob and the gate's hidden second alpha layer; fit
 criterion mismatch, priced only after the fact).
+
+## Supplement, 2026-11-29 (required by finding faa6e1ad)
+
+Swarm run 428c5272 (2026-11-29 17:20 EST) passed this board
+as a synthesis only with a supplement required. The board's
+proposals stand as written; this supplement adds a missing
+basis, corrects two numbers in place, restates two
+comparisons under a corrected bar, and adds two omitted
+rows to the alpha inventory. It rewrites no proposal, no
+must-check item, and no verdict. Sources added:
+MATH_AUDIT_GATES.md (math audit 2), MATH_AUDIT_SCORING.md
+(math audit 1), and TEMPERED_RESCORING_2026-11-29.md.
+
+### S1. The missing basis: audit 2 Flag 3 and the tempered rescoring
+
+The documents-read list at the head of this board names
+MATH_AUDIT_TRAINING_RACE.md and no other math audit. The
+largest finding of the day sits in the audit it does not
+name: math audit 2, Flag 3 (finding e1332992, high). Its
+substance, in one paragraph. fit_calib.py fitted the
+Amendment 6B.2 thresholds over temperature-scaled scores:
+its candidates are the values of apply_temp(p, T) on the
+calibration slice, and its reported balanced accuracies are
+the tempered rule's. Every scorer in the record then
+applied the stored thresholds to the raw fake
+probabilities, and no probe read applies the fitted
+temperatures. Converted to raw units, the fitted rules
+are Stage B pair 0.5015, evidence 0.5006 (not 0.5456,
+0.52) and Arm W pair 0.8483, evidence 0.0134 (not 0.5849,
+0.2981). Scored on their own calibration slices, the rules
+as applied earn balanced accuracy 0.50 and 0.50 (Stage B)
+and 0.55 and 0.45 (Arm W), against the fitted 0.63, 0.58,
+0.61, 0.51. TEMPERED_RESCORING_2026-11-29.md then scored
+the rule the fit actually specified, beside the recorded
+rows, marking every restated number
+RESCORED-UNDER-SPECIFIED-RULE. Section S2 states what
+that rescoring does to this board.
+
+### S2. What the rescoring does to the board's THR_B treatment and to sentences that rest on the applied rule
+
+Charge 3d demotes THR_B to a sensitivity read that may
+headline only if two conditions hold: its delta against
+plain passes the decide rule, and it silences no panel
+member. The demotion stands. Its stated ground does not.
+Charge 3d argues that THR_B "fails the second condition
+on the stored reads (screen fake calls 0 of 300 on all
+four arms)", and that on demotion "the plain read (P1A
+headline 0.1067, uncertain 253) would stand as the Stage B
+result". Both sentences describe the applied rule. Under
+the specified rule the screen takes both calls on every
+Stage B arm (fake calls 7, 134, 134, 107 of 300 across
+P0, P1A, P2A, P1B), so the no-silencing condition passes
+and the demotion cannot rest on silencing. It rests on
+the first condition alone, plus the criterion mismatch of
+section A2 (a threshold selected by balanced accuracy on
+a 100-item slice, a proxy for the quantity it governs),
+which is true under either convention. The fitted read
+that would stand beside plain is also a different read
+than the board priced: headline 0.3200, uncertain 128
+(RESCORED-UNDER-SPECIFIED-RULE), not the applied 0.5000
+with 6 uncertain. Whether that read may headline is
+undecided until the convention choice the audit named is
+made (temper the probe scores, or convert the thresholds
+to the raw equivalents above) and the decide-rule check
+is run on the specified rule's delta; the fitting-cost
+ledger's restated favourable delta for that check is
++0.2133, not the +0.3933 this board cites in A2 and in
+Change 2, and it was not bought by silencing anything.
+
+The sentences in this board that rest on applied-rule
+reads, named so none is left standing silently:
+
+- Section A2's fitted column (P1A headline 0.5000,
+  uncertain 6, the screen calling fake on 0 of 300 items
+  on all four arms, phi not defined on any Stage B arm)
+  and its step (3) mechanism ("one form's entire call
+  range") are applied-rule facts. Under the specified
+  rule: headline 0.3200, uncertain 128, screen two-sided
+  on every arm, phi defined. A2's step (1), (2), and (4)
+  argument about the selection criterion is unaffected.
+- Section A2's false-decision quantity under THR_B, the
+  gated delivered selective risk 0.4798 (83 wrong of 173
+  decided), is an applied-rule read of the gated mode and
+  carries that convention with it.
+- The must-check table's row 6 ("THR_B's governed numbers
+  priced plain beside fitted") describes the fitting-cost
+  ledger, whose row 4 priced the applied rule. Restated
+  under the specified rule (TEMPERED_RESCORING_2026-11-29.md):
+  the silencing cost disappears, the favourable headline
+  delta halves to +0.2133 and still fires the ledger's
+  kill condition, and the leg 1 cost flips sign (the fit
+  makes the P1A leg 1 gap 32.00 points better than plain,
+  not 10.33 worse).
+- Charge 3c's structural collapse test and Change 1's
+  pass condition cite Stage B P1A as the type case with
+  applied-rule numbers: decided fraction 0.9800 against
+  the comparator's 0.4833, falsified decided-correct 0 of
+  148. Under the specified rule the same arm decides 172
+  of 300 (0.5733) against its rescored comparator's 150
+  of 300 (0.5000), and its falsified headline-correct
+  count is 4 of 148, not 0. The structural test as
+  written (a gold class with decided-correct count
+  exactly 0) therefore fires on Stage B P1A under the
+  applied rule only, and Change 1's pass condition that
+  cites that firing is convention-dependent in the same
+  way. The collapse itself is visible under both rules
+  on the choice side, which no threshold convention
+  touches: the arm labels nearly every item pristine and
+  its falsified headline read sits at the floor in both
+  conventions (0 of 148 applied, 4 of 148 specified).
+  This supplement states the dependence; it does not
+  amend the test, which is a proposal and stands.
+- Section A7 already records that the Stage B fit file's
+  temperatures (0.0328, 0.03; Arm W 5.02) are applied by
+  no stored read. The board did not draw the consequence
+  Flag 3 draws: the thresholds fitted on those tempered
+  scores inherit the same non-application, which is the
+  defect S1 records.
+
+### S3. Leg 2's bar, corrected, and the two comparisons restated
+
+The registered leg 2 bar is lost-correct under 1 percent
+of items. At n = 300, 1 percent is 3 items, and "under"
+admits at most 2. This board stated the bar as 3 items in
+four places; each is corrected in place (errata below).
+The two comparisons that used the loosened bar, restated
+under the correct one:
+
+The corrected gate's agreement leg. The board note's
+corrected reproduction gate requires agreement of at
+least 297 of 300, which permits up to 3 item deviations
+between two reads of the same items. Leg 2's bar permits
+at most 2 lost-correct items. The agreement leg is
+therefore looser than leg 2's whole allowance: a
+re-judged read can pass the reproduction gate while
+differing from the stored read by more items than the
+bar contains. Passing the corrected gate cannot certify
+a leg 2 count near the bar; the two instruments measure
+different things at different resolutions, and the gate
+is the coarser of the two exactly where leg 2 is finest.
+
+The jitter comparison. Charge 3b said the bar and the
+observed session jitter "are the same size" (3 items and
+3 items). Corrected: the bar admits at most 2 items and
+the reproduction attempt's deviation count was 3 items,
+so the one observed session deviation exceeds the whole
+bar. A leg 2 count anywhere in the bar's own range (0, 1,
+or 2 lost items) on a fresh-judged read sits inside a
+single session's observed deviation of the line, and
+only counts well above that scale are decidable on one
+session. Stage A P0's firing (25 of 300) is far above it
+and stands unchanged, as A5 already held. Reviewed and
+standing as written: this board's other uses of the
+3-item figure (A5's "within 3 items or 2.4 points of a
+bar", charge 3b's "one point is 3 items", charge 3c's
+flip-distance jitter scale, Change 3's "fall from 3 items
+toward 0") state the deviation count or a distance, not
+the bar, and are correct as they stand.
+
+### S4. Alpha inventory additions
+
+Two cutoffs the inventory omits, given the same treatment
+as A1 to A8: where each is set, what it governs, and
+whether its implied error rate is ever stated or checked.
+
+A9. THR_W, the Arm W fitted thresholds (0.5849 pair-only,
+0.2981 evidence). Set in wiki_calib_fit.json by
+fit_wiki_calib.py on preds_calib_wiki.jsonl (100 items
+per form, 50 and 50), with fitted temperatures 5.02 and
+5.02 and fitted balanced accuracies 0.61 and 0.51. They
+govern every Arm W probe read, including the fitted read
+whose leg 1 gap (15.67 points, applied rule) Amendment 1
+copied as the band's collapse edge. Same species as
+THR_B: selected by balanced accuracy on a small slice, a
+proxy, never stated as an error rate on a delivered read,
+and subject to the same Flag 3 defect, since the fit ran
+on scores tempered at T = 5.02 while the scorers apply
+the thresholds raw (raw equivalents 0.8483 and 0.0134;
+the applied rules earn 0.55 and 0.45 on their own
+calibration slices, against plain-rule 0.56 and 0.44).
+One coordinate is worse than a proxy: the evidence
+threshold is the end of a flat ridge (math audit 2,
+Flag 7), the same fitted balanced accuracy holding
+across raw equivalents from 0.0134 to 0.9951, so that
+coordinate of the operating point is not identified by
+the fit at all. The implied false-decision quantity
+under THR_W was never stated as a target, and the first
+read of the specified rule's quantities is the
+rescoring run as a correction, not a fit-time check:
+Arm W P1A loses 79 correct labels against its rescored
+comparator (34 recorded under the applied rule) and its
+leg 1 gap is 15.33 points, below the 15.67 edge its own
+applied read set.
+
+A10. The Phase 3 frozen tau (0.65). Set in
+frozen_phase3.json, frozen before the read, with the
+frozen temperature T = 2.4617. It governs the Phase 3
+noul confirmation read: the threshold applied to the
+score sigmoid(gap / 2.4617) computed from the capture
+file's wording logits (math audit 1, Flag 1, settled).
+At tau the registered read carries AUC 0.8730, accuracy
+0.7967, alpha 0.2556, ECE 0.0713. The freezing is the
+clean pattern of A7a; the defect is that the operating
+point's implied quantities are score-relative and no
+registered text said so. The same tau applied to the
+other stored score for the same items, the preds file's
+fake_probability column, gives accuracy 0.8000 and alpha
+0.3889: the implied alpha at the same cutoff moves by
+0.1333 with the choice of score variable. The tau's
+error quantities were checked only after a later
+recompute mixed the two scores and the read was flagged
+DISPUTED; audit 1 settled which score the frozen point
+belongs to, and its citation rule (any Phase 3 number
+names its score variable) is the check this cutoff was
+missing.
+
+One line the inventory also omits: the stack's one
+implicit significance level. Every interval this board
+and the study quote is boot_delta's 95 percent interval,
+so the decision layer of charge 3 runs at alpha 0.05.
+It is carried by the resampling machinery and stated
+nowhere in the inventory; it is stated here.
+
+### S5. Further errata named in the finding's evidence
+
+Two items from finding faa6e1ad's evidence that the
+charges above do not cover, recorded here and not edited
+in place, since only the two numeric corrections of the
+errata list were made in the original text.
+
+The CAL-1 fit split. The must-check table (row 6) and
+section A7 give the CAL-1 temperature fit as run on 105
+items. Math audit 1's variable table gives the fit as
+run on the 210-item calibration split
+(runs/full_soft_ce_735_calibrated/calibration.json). The
+105 figure is the tune partition size used elsewhere in
+the record. The board's CAL-1 argument (a fit that
+failed its held-out check) does not rest on the split
+size, and no number derived from it moves.
+
+The CAL-1 cost figure. With the raw ECE corrected to
+0.1060 (errata items 1 and 2), the cost stated in A7 and
+in Change 2, 0.2899, was computed from the uncorrected
+0.1056; against the stored-file value the difference is
+0.2895. The figure is left in place and flagged here.
+No verdict moves: math audit 1, Flag 3, holds the same
+of the ECE correction itself.
+
+### Errata list
+
+Corrected in place in the original text, and listed here:
+
+1. Must-check table, row 6 (calibration fits): CAL-1
+   held-out raw ECE "0.1056" corrected to "0.1060", the
+   value the stored files give under both of the study's
+   binnings and in the study's own metrics file (math
+   audit 1, Flag 3).
+2. Section A7 (temperature fits): the same value,
+   "0.1056" corrected to "0.1060", same source.
+3. Must-check table, row 9 (hypothesis legs): leg 2's
+   bar "at n = 300 is 3 items" corrected to "admits at
+   most 2 items", and its comparison to the reproduction
+   deviation count restated (the count exceeds the bar).
+4. Section A5 (the leg bars): the same bar corrected in
+   place, same restatement.
+5. Charge 3b (tolerances in item quanta): "lost-correct
+   at most 3 items at n = 300" corrected to "at most 2
+   items", and "the bar and the observed session jitter
+   (3 items) are the same size" corrected to "the bar is
+   smaller than the observed session jitter (3 items)".
+6. Change 1 (registered test pass conditions): "the
+   3-item bar" corrected to "the at-most-2-item bar".
+
+Recorded in this supplement, not edited in place:
+
+7. The documents-read list: MATH_AUDIT_GATES.md and
+   TEMPERED_RESCORING_2026-11-29.md added as basis (S1),
+   with MATH_AUDIT_SCORING.md the source for errata
+   items 1 and 2 and for inventory row A10.
+8. The THR_B demotion's stated ground (silencing) and
+   the board sentences resting on applied-rule reads
+   (S2): the demotion stands, its decisive condition
+   does not hold under the specified rule, and the
+   affected sentences are named one by one.
+9. The leg 2 comparisons (the corrected gate's
+   agreement leg, the jitter comparison) restated under
+   the corrected bar (S3).
+10. Alpha inventory rows A9 (THR_W) and A10 (the Phase 3
+    frozen tau) added, with the stack's implicit alpha
+    0.05 stated (S4).
+11. The CAL-1 fit split (105 in the board, 210 in math
+    audit 1) and the CAL-1 cost figure (0.2899, computed
+    from the uncorrected ECE) flagged (S5).
+
+What survives, unchanged: every proposal in charges 3
+and 4 and the accuracy section, every must-check item
+that traces, and the board's verdict sentence, with one
+addition the rescoring forces: of the decision layer's
+documented defects, the largest single one, the
+silencing of the screen under THR_B, is a property of
+the applied rule, not of the rule the fit specified.

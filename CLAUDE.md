@@ -1,0 +1,93 @@
+# CLAUDE.md: routing for this repository
+
+Read this file first. It routes a fresh reader or agent to the right document for any question about this study. Every path named here was walked and confirmed present on 2026-11-29, except the one item marked PENDING.
+
+## What this repository is
+
+The LAYA / PaperOrchestra study: Pace Analytics Capstone (Fall 2026, CRN 72369), CS 668 Team 3, multimodal misinformation detection with the LAYA-Vision model on three datasets (MMFakeBench, NewsCLIPpings, VERITE). Paper one (the systems paper) is final and closed. Paper two (the methods paper, an abstention-accounting audit) is in preparation for SARD, December 11, 2026. The `swarm/` tree holds the ongoing audit, dream, and fix work that paper two is built from.
+
+## Map of the tree
+
+- `finals/paper/versions/` : every paper version; the final is `finals/paper/versions/v0.5.0/paper.pdf`.
+- `finals/notebook/LAYA_MainRun_Executed.ipynb` : the executed main-run notebook, the capstone final exhibit.
+- `finals/code/` : study code as frozen for the finals, including `finals/code/laya_trainer.py`.
+- `finals/status/mistakes.md` : the finals-era mistake log; the living copy is `swarm/mistakes.md`.
+- `swarm/` : all post-finals work. The rest of this map is inside it.
+- `swarm/LAYA_FINAL_RECORD.md` : the master record of the study, 7 claims standing and 7 dead, all headline numbers.
+- `swarm/AGGREGATED_RESULTS_2026-11-29.md` : every result verified against the final record on 2026-11-29, no disagreements.
+- `swarm/FINAL_REVIEW_2026-11-23.md` : independent final review, rating 7.2 of 10, verdict yes with exceptions.
+- `swarm/FINAL_HYPOTHESIS_2026-11-26.md` and `swarm/FINAL_HYPOTHESIS_AMENDMENT_1_2026-11-29.md` : the audit hypothesis and its one amendment (leg 1 graded band, design-pass precondition, clean-by-construction control rule; legs 2 and 3 unchanged).
+- `swarm/math_audits/` : the three math audits, the review board with its supplement, the tempered rescoring, the model teardown, the pipeline failure map, and the recompute scripts.
+- `swarm/provenance/PATH_MANIFEST.md` : the path and score variable for all 53 stored prediction files (52,135 rows).
+- `swarm/prds/` : the run designs (PRDs) for the loop test, the sufficiency race, the W1 retrain, and the blocked audits.
+- `swarm/loop-test/COMPANION_REGISTRATION_2026-11-29.md` : the loop mechanism companion registration (arbitration against re-reading).
+- `swarm/sufficiency-race/AMENDMENT_204_2026-11-29.md` : the Run 2 fit-set amendment; the governing refit set is the second clarification (items 69749, 69971, 70063, 70549); the first clarification is banner-marked superseded.
+- `swarm/ranking-fix/RANKING_FIX_REGISTRATION.md` : the ranking fix registration, with its Gate 2 errata appended.
+- `swarm/listb/` : the desk restatement work: L0 restatement, acquisition census, stratified reads, reason census and independence.
+- `swarm/fix/` : the fix swarm: leg 2 bake-off, compression and fitting-cost work, gate knob sweep, dream debt.
+- `swarm/fix_execution/` : the executed fix ledger and the adopted conventions file.
+- `swarm/s1_test/S1_TEST_2026-11-29.md` : the S1 calibration-expiry test, verdict untestable as registered.
+- `swarm/DEEP_IDEA_MATH_PHYSICS_2026-11-29.md` : the deep idea (a name that outlived its quantity) with six hypotheses and five desk experiments; its scripts are `swarm/exp_a_tolerance_audit.py` through `swarm/exp_e_fitted_numbers.py` with outputs beside them.
+- `swarm/DEEP_DREAM_2026-11-26.md` through `swarm/DEEP_DREAM_5_2026-11-29.md` : the five deep dreams and their surviving avenues, all proposed unless adopted in the amendment above.
+- `swarm/DEEP_CHECK_2026-11-29.md` : the deep check of the whole 2026-11-29 record, digit-verified, with its weakenings.
+- `swarm/BOARD_NOTE_GATE_TOLERANCE_2026-11-29.md` : the gate tolerance board note and the owner decision recorded in it.
+- `swarm/DECISION_CONTROL_2026-11-29.md` : the owner control decision of 2026-11-29 (the arm is the problem).
+- `swarm/run_logs/` and `swarm/run-logs/` : the hourly swarm run logs, both directories, oldest naming first.
+- `swarm/extractions/` and the per-paper files at the `swarm/` root : the systematic review extractions (37-field form); the protocol is `swarm/SYSTEMATIC_REVIEW_PROTOCOL.md`.
+- `swarm/ontology/ONTOLOGY.md` with `swarm/ontology/graph.json` : the literature ontology, 63 nodes; `swarm/dream_graph/graph.json` is the dream graph, 80 nodes.
+- `swarm/closeout/MAINRUN_CLOSEOUT.md` : the money and main-run close-out, ledger reconciled.
+- `swarm/colab/LAYA_Colab_Runs.ipynb` : the three-run notebook (loop test, sufficiency race, W1 retrain) with the 30-minute checkpoint Keeper.
+- `swarm/similarity-audit/BLOCKED_REPORT.md` : the similarity audit, blocked, with its unblock condition.
+- `swarm/loss-masking-audit/STEP0_GATE_REPORT.md` : the loss-masking audit gate report and the checkpoint provenance proofs.
+- `swarm/mistakes.md` : the living mistake log; every issue lands here the day it is found, with its fix.
+
+## Current state
+
+Paper one is FINAL at v0.5.0 (2026-11-23), closed. Its headline: MMFakeBench test macro-F1 0.6020 against a 0.2037 baseline, one test read, test set closed. Full record: `swarm/LAYA_FINAL_RECORD.md`.
+
+Solved ledger, in brief (each item is carried in full in `swarm/LAYA_FINAL_RECORD.md` and `swarm/AGGREGATED_RESULTS_2026-11-29.md`): the MMFakeBench result with verified delta intervals; the Phase 3 score-variable settlement; the fitted-threshold affair, rescored under the specified rule in `swarm/math_audits/TEMPERED_RESCORING_2026-11-29.md`; the validation AUC computation-order question (0.9302 governs claims from stored files, the recorded 0.9303 carries an errata in `swarm/math_audits/WHY_MMF_WON_2026-11-29.md`); the gate tolerance diagnosis (the registered tolerance was 0.99 of one item); the information ledger locating the largest single-stage loss; the provenance census (0 of 53 files named their own path, now remedied by the manifest); the W1 recipe-recovered retrain inside its band; the money ledger.
+
+Unsolved ledger, in brief: NewsCLIPpings ranking is absent (choice-score AUC at chance) with a registered fix not yet run; the loop test (H-H) and the sufficiency race are registered and were in a live pod chain on 2026-11-29, verdicts not yet filed at the time of this writing; VERITE ranking is absent by misdirection and unmoved; the outward audit stands at 0 of 8 systems recoverable on every leg because no frozen system released per-item outputs. Pointers: `swarm/ranking-fix/RANKING_FIX_REGISTRATION.md`, `swarm/prds/`, `swarm/listb/acquisition_census/ACQUISITION_CENSUS.md`.
+
+## Standing rules
+
+- The MMFakeBench test set is closed. It was scored exactly once. Any new test read needs a registered amendment first; the clean routes are drafted in `swarm/SEED_VARIANCE_ROUTES_DRAFT_2026-11-24.md`.
+- Recorded values are never edited. A disagreement is carried as a dated errata appended to the file, with the original standing.
+- A write counts only after a read-back confirms it landed. This applies to the research brain, to git, and to pod captures.
+- Paired resampling is the decision device for deltas (decide only when its interval excludes the comparator); the method is never named by its common one-word name in study prose.
+- Fitted-arm rows are cited at their tempered rescored values, never at the recorded applied-rule values. The adopted threshold convention (raw equivalents, full precision) is recorded in `swarm/fix_execution/ADOPTED_CONVENTIONS_2026-11-29.md`.
+- Tolerances and bars are stated as integer item counts at their n, never as decimals under one item.
+- Citation discipline: canonical references are marked as not re-verified in the pass that cites them; no invented page numbers, DOIs, or quotations. See the references section of `swarm/math_audits/PIPELINE_PHYSICS_FAILURES_AND_FIXES_2026-11-29.md`.
+- Money: cumulative paid spend cap $3.00, existing balances only, no top-ups. Compute ladder: NRP JupyterHub GPU first; RunPod is never used for compute (its balance is read-only reporting).
+- Every checkpoint save and pull is verified by size and hash read-back. A number with no per-item file behind it is cited as a receipt, not a record.
+
+## The research brain
+
+A Supabase project named research-brain, ref `ztiwwlmdqcbpvrmcswna`, holding this study's structured memory only: tables sources, runs, numbers_registry, findings, avenues, lessons, changes, extractions. Access route: `python3 ~/workspace/custom-connectors/custom.supabase-management/bin/mgmt.py sqlq --ref ztiwwlmdqcbpvrmcswna --query "<SQL>"`. Its plan is `swarm/RESEARCH_BRAIN_PLAN.md`. It is fully separate from any other brain or project; nothing is shared in either direction. Findings have no summary column; appends go to evidence or claim. Output truncates near 1200 characters, so read back in slices.
+
+## Open decisions (as of 2026-11-29 evening)
+
+- Seed variance: Route A (one registered extra seed, one further test read), Route B (validation only), or leave the test set closed. Draft: `swarm/SEED_VARIANCE_ROUTES_DRAFT_2026-11-24.md`.
+- Similarity audit: one approved network window (finish the encoder download, one tar stream pass, VERITE leg first). State: `swarm/similarity-audit/BLOCKED_REPORT.md`.
+- The board's delta-layer package (promote the resampling decide rule everywhere, replace the leg 1 band with gap in items plus flip distance plus the structural collapse test, demote the fitted thresholds, fit discipline): proposed in `swarm/math_audits/DEEP_MATH_REVIEW_BOARD_2026-11-29.md`, not adopted.
+- SARD poster size: the confirmation email to the organiser is drafted, unsent, awaiting the owner's yes. No file in this repo carries the draft; it is named here as an open item only.
+- The hub API token page: the corrected page was sent 2026-11-27 and is unsubmitted; the stored credential still fails. Until a first token call verifies, hub work runs through the browser session.
+- The dual human check of extraction fields 16 to 25 and 33 to 36: owed to the owner or a teammate; it gates the outward census floor. Protocol: `swarm/SYSTEMATIC_REVIEW_PROTOCOL.md`.
+
+## Next session queue
+
+- File the 2026-11-29 pod chain capture (corrected-gate outcome, pass 2 and loop scoring if the gate passed, Run 2 race if it ran, the permutation read under its corrected label, the W1 checkpoint and session prediction pulls with hashes). Destination when filed: `swarm/run_logs/`.
+- The ranking fix arms (R1, C1, R2) with the permutation diagnostic first: `swarm/ranking-fix/RANKING_FIX_REGISTRATION.md`.
+- Experiment E-F, the two-runtime jitter measurement that settles hypothesis P2 in full: defined in `swarm/DEEP_IDEA_MATH_PHYSICS_2026-11-29.md`.
+- Pull the W1 retrain checkpoint off the pod volume to durable storage, then re-gate the loss-masking audit: `swarm/loss-masking-audit/STEP0_GATE_REPORT.md`.
+- PENDING: the first-principles test sweep, running in a sibling pass at the time of this writing. Its file will land at `swarm/math_audits/FIRST_PRINCIPLES_TEST_SWEEP_2026-11-29.md`. Until it lands, that path does not exist and nothing here depends on it.
+
+## How to verify
+
+- `swarm/math_audits/auc_recompute.py` : recomputes the macro one-vs-rest AUC values from the stored prediction files; proves Stage A 0.5160, scale probe 0.5164, winner test 0.8372, and winner validation 0.9302 exactly. Output: `swarm/math_audits/auc_recompute_out.txt`.
+- `swarm/math_audits/tempered_rescoring.py` : reproduces every recorded fitted row under the applied rule, then restates each under the specified rule; proves the rescoring in `swarm/math_audits/TEMPERED_RESCORING_2026-11-29.md`. Output: `swarm/math_audits/tempered_rescoring_results.json`.
+- `swarm/math_audits/recompute_scoring.py` : rebuilds the scoring audit's reads item by item from the stored files.
+- `swarm/math_audits/mmfb_resim.py` : the MMFakeBench re-simulation on stored files only; proves both test delta intervals without any new judging.
+- `swarm/exp_a_tolerance_audit.py` to `swarm/exp_e_fitted_numbers.py` : the deep idea's five desk experiments (tolerance audit, computation order, information ledger, path census, fitted numbers), outputs beside each script.
+- `swarm/fix_execution/map_sweep_tests.py` and `swarm/fix_execution/arbitration_sweep.py` : the fix ledger's sweep tests, including the race detection limit and the arbitration cutoff sweep.
+- `swarm/provenance/build_path_manifest.py` : rebuilds the path manifest from the stored files and asserts its counts.

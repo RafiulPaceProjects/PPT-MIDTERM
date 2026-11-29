@@ -1,0 +1,27 @@
+{
+ "run": "w1-retrain",
+ "prd": "swarm_tests/w1-retrain/PRD.md",
+ "recipe": "train_mmf.py unmodified; full arm; soft_ce; vision frozen; 245 steps; seed 0; lr_encoder 1e-5; lr_head 1e-3; batch 8",
+ "fingerprints_new": {
+  "loss_first": 1.8537020683288574,
+  "loss_last": 0.05461684241890907,
+  "tune_macro_f1": 0.6212500853280009,
+  "tune_accuracy": 0.6190476190476191,
+  "trainable_params": 114728323
+ },
+ "fingerprints_original": {
+  "loss_first": 1.7355,
+  "loss_last": 0.0966,
+  "tune_macro_f1": 0.6533,
+  "tune_accuracy": 0.6571,
+  "trainable_params": 114728323
+ },
+ "header_check": {
+  "ok": true,
+  "bytes": 804696880,
+  "tensors": 416
+ },
+ "tune_smoke_band_within_0.05": true,
+ "label": "COMPLETE",
+ "drive_location": "/home/jovyan/laya/run3/work/checkpoints/w1-retrain/w1_checkpoint"
+}

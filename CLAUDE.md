@@ -76,11 +76,11 @@ A Supabase project named research-brain, ref `ztiwwlmdqcbpvrmcswna`, holding thi
 
 ## Next session queue
 
-- File the 2026-11-29 pod chain capture (corrected-gate outcome, pass 2 and loop scoring if the gate passed, Run 2 race if it ran, the permutation read under its corrected label, the W1 checkpoint and session prediction pulls with hashes). Destination when filed: `swarm/run_logs/`.
+- DONE 2026-11-29: the pod chain capture is filed at `swarm/pod_capture_2026-11-29/` (record: `POD_CAPTURE_2026-11-29.md`). Corrected gate PASSED (agreement 297/300, headline difference exactly 1/300); pass 2 scored; H-H verdict NOT SUPPORTED in both arms; companion read supports arbitration over re-reading a shared prior. Run 2 INCOMPLETE (judging pulled, readout unfinished, no verdict). Permutation diagnostic skipped under its own condition. Session prediction files pulled to the VM.
 - The ranking fix arms (R1, C1, R2) with the permutation diagnostic first: `swarm/ranking-fix/RANKING_FIX_REGISTRATION.md`.
 - Experiment E-F, the two-runtime jitter measurement that settles hypothesis P2 in full: defined in `swarm/DEEP_IDEA_MATH_PHYSICS_2026-11-29.md`.
-- Pull the W1 retrain checkpoint off the pod volume to durable storage, then re-gate the loss-masking audit: `swarm/loss-masking-audit/STEP0_GATE_REPORT.md`.
-- PENDING: the first-principles test sweep, running in a sibling pass at the time of this writing. Its file will land at `swarm/math_audits/FIRST_PRINCIPLES_TEST_SWEEP_2026-11-29.md`. Until it lands, that path does not exist and nothing here depends on it.
+- Pull the W1 retrain checkpoint off the pod volume to durable storage, then re-gate the loss-masking audit: `swarm/loss-masking-audit/STEP0_GATE_REPORT.md`. State after the 2026-11-29 capture: the checkpoint was NOT pulled (browser downloads fail near 100 MB) but is preserved on the persistent volume as a verified 8-part split (~/laya/w1_model_part-aa through part-ah) reassembling to the checkpoint hash; the pull is owed at the next session, before the audit re-gates. Detail: `swarm/pod_capture_2026-11-29/POD_CAPTURE_2026-11-29.md`.
+- DONE: the first-principles test sweep has landed (commit 68c2e6b) at `swarm/math_audits/FIRST_PRINCIPLES_TEST_SWEEP_2026-11-29.md` (26 verdicts: 17 HOLDS, 9 FAILS; 13 claims untestable at desk; 16-item next-session test queue).
 
 ## How to verify
 

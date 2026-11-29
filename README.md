@@ -36,3 +36,10 @@ run is in progress; trained results land in `finals/results/` on completion.
 Rafiul Haider (combined track), Harika Etikela (text track), Ananya (image track).
 
 **TODO:** add Ananya's full surname in `paper/three_track_paper.tex` before public submission.
+
+
+## Independent reviewer-style audit — November 29, 2026
+
+Start with the [research review and accountable repair plan](reviews/2026-11-29/REVIEW_AND_REPAIR_PLAN.md). It records 25 prioritized findings, evidence limits, proposed owners, repair dependencies, and closure criteria. Companion documents provide [code and data findings](reviews/2026-11-29/CODE_AND_DATA_FINDINGS.md) and [verification, benchmarks, and grading](reviews/2026-11-29/VERIFICATION_AND_GRADING.md).
+
+This is an AI-assisted review. Repairs and proposed experiments remain open unless explicitly verified; adding this documentation does not certify the existing results or change runtime code.

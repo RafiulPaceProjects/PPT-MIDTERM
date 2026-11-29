@@ -1,0 +1,8 @@
+Stage A P0: n=300 macro OvR AUC = 0.5160 (autopsy 0.5160, MATCH)
+  per-class: falsified 0.5160, pristine 0.5160
+scale probe P0: n=300 macro OvR AUC = 0.5164 (autopsy 0.5164, MATCH)
+  per-class: falsified 0.5164, pristine 0.5164
+MMFakeBench winner validation: n=1000 macro OvR AUC = 0.9302 (autopsy 0.9303, DISAGREES)
+  per-class: mismatch 0.8875, original 0.9052, textual_veracity_distortion 0.9778, visual_veracity_distortion 0.9505
+MMFakeBench winner test: n=9999 macro OvR AUC = 0.8372 (autopsy 0.8372, MATCH)
+  per-class: mismatch 0.7400, original 0.7709, textual_veracity_distortion 0.9397, visual_veracity_distortion 0.8983

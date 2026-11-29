@@ -340,3 +340,27 @@ over 300 stored items, no training, no new data, no new spend.
 - Verdict rule: `v2_probe/audit_scorer.py`.
 - Companion reads: `math_audits/TEMPERED_RESCORING_2026-11-29.md`,
   `math_audits/DEEP_MATH_REVIEW_BOARD_2026-11-29.md`.
+
+## Errata, 2026-11-29 (swarm finding 1c7c7d6c)
+
+The MMFakeBench winner validation macro one-vs-rest AUC recorded in
+this file, 0.9303, recomputes from the stored probabilities as
+exactly 16279/17500 = 0.93022857, which rounds to 0.9302. The
+recompute was confirmed by two exact methods (the rank method with
+average ranks for ties, in `math_audits/auc_recompute.py`, and an
+exact rational count). The recorded 0.9303 therefore differs from
+the value the stored files support by one unit in the fourth
+decimal. The other three autopsy values recompute exactly: Stage A
+P0 0.5160, scale probe P0 0.5164, MMFakeBench winner test 0.8372.
+
+Candidate provenance, stated as candidate only: averaging the four
+per-class AUCs after rounding each to 4 decimals gives 0.93025,
+which rounds half-up to 0.9303. Whether the original pass rounded
+per-class values first, or read unrounded scores in a pass that
+cannot be replayed from this VM, cannot be distinguished from the
+files on hand. No verdict in this file moves: the 0.70 line, the
+empty stretch between the two observed clusters, and every
+comparison the autopsy rests on are unchanged by a difference of
+0.0001. Under the standing study convention the recorded 0.9303
+stands in the body above; this errata carries the correction, and
+0.9302 is the value to claim from the stored files.

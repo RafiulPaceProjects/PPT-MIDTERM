@@ -266,3 +266,21 @@ next registered question. Either way, the quantity at the center of
 the paper is settled by experiment instead of asserted from a table,
 which is the difference between the paper Rafiul asked for and a
 poster of numbers nobody can check.
+
+## Errata, 2026-11-29 (swarm finding d0c1ea51)
+
+Correction made before any run under this registration. Section 5,
+Gate 2, as originally written fails an arm only on a leg 2 worsening
+of more than 3 of 300 items, and cites the math review board's
+3-item figure as its authority. That citation is struck: the board
+supplement (commit d2a00db, filed the same afternoon) withdrew the
+3-item figure, and the study's registered leg 2 bar, under 1 percent
+of items lost, admits at most 2 items of 300. Gate 2's fail line is
+therefore tightened: a leg 2 worsening of more than 2 of 300 items
+against the comparator fails Gate 2. A worsening of exactly 2 items
+does not fail Gate 2 under this line, and a worsening of exactly 3
+items now does. The original gate text in section 5 is left as
+written; this errata section carries the change, so the record shows
+both what was first registered and what was corrected, and when.
+Gates are otherwise unchanged: Gate 1, the kill condition, the arms,
+the loss, and every other registered term stand as written.

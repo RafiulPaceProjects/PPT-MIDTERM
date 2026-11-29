@@ -480,13 +480,19 @@ not replace it.
 - What happened: image extraction in the hub pod streamed the VisualNews origin.tar (about 98 GB) from Rice at about 4.7 MB per second. After an hour it held 15 of the 466 wanted images, all from the earliest source block, and at that rate the full pass would outlast the pod.
 - Why: the archive is consumed in one sequential stream by design, and this route's throughput is what it is; the wanted images sit spread across the whole archive, so a slow stream starves the run at the start, not the end.
 - Solution: bypass the stream for the images that already exist extracted. The Colab session's verified extraction (probe 300 of 300, scale tune 204 of 204) sits on the owner's Drive; those files are being pulled down, packed, and sent into the pod directly, with the tar stream kept as backup until the pod counts verify.
-- Status: open. It closes when the pod verifies 300 probe and 204 scale tune images at their destinations.
+- Status: closed (2026-11-29). The Drive pull completed with zero failures; the destination check against dest_map found all 466 wanted files present (the 300 probe items use 297 unique images and the 204 tune items use 169, because some items share an image), and the pod verified the same counts in place, 297 and 169, before the tar stream was killed.
 
 ## laya package install used a wrong commit hash (2026-11-29)
 - What happened: the first install attempt of the pinned laya package in the hub pod used a wrong 40-character commit hash and failed (git exit 128, "not our ref"). No package was installed and nothing was scored.
 - Why: the hash was written from memory of the pin instead of from the notebook that carries it.
 - Solution: the notebook pins the short hash 9e1e2419; the retry with that hash succeeded, and import laya and load_vlm were verified in the pod before any run step used them.
 - Status: closed (retry succeeded; imports verified).
+
+## Processor folders shipped without preprocessor_config.json (2026-11-29)
+- What happened: Run 1 stopped at the stage 2 smoke test. The scale probe checkpoint would not load: transformers 4.51.1 AutoProcessor looks for preprocessor_config.json in the processor folder, and none of the four bundled checkpoints carries one. No items were judged.
+- Why: the bundle copied the processor folders as the original runs left them (chat template, processor_config.json, tokenizer files). The original environment loaded them as they were; this transformers version requires the separate file.
+- Solution: the missing file's contents already sit inside each folder's own processor_config.json under the image_processor key. The fix writes preprocessor_config.json as that block, verbatim, in the pod, for every checkpoint, and verifies AutoProcessor loads Idefics3Processor before the smoke test re-runs. No values are changed; it is a format repair.
+- Status: open until the pod reports the load verification and the smoke test result.
 
 ## How this log is kept
 

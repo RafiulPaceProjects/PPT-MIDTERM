@@ -1,0 +1,1064 @@
+{
+ "title": "LAYA dream graph: results, issues, and literature, joined (deep dream 4)",
+ "built": "2026-11-29",
+ "edge_types": [
+  "supports",
+  "challenges",
+  "explains",
+  "caused-by",
+  "fixed-by",
+  "unblocks",
+  "would-test"
+ ],
+ "layers": [
+  "result",
+  "issue",
+  "thread",
+  "paper",
+  "hypothesis",
+  "avenue"
+ ],
+ "nodes": [
+  {
+   "id": "r-mmf-gain",
+   "label": "MMFakeBench test gain",
+   "layer": "result",
+   "definition": "Fine-tuned winner scores macro-F1 0.6020 on the official test against a 0.2037 baseline, delta +0.3983 [0.3853, 0.4108], test scored exactly once and closed. Hypothesis H1 MET.",
+   "source": "LAYA_FINAL_RECORD.md; AGGREGATED_RESULTS_2026-11-29.md"
+  },
+  {
+   "id": "r-ncp-null",
+   "label": "NewsCLIPpings trained null",
+   "layer": "result",
+   "definition": "Trained validation accuracy 0.5104 against baseline 0.5141 on 7,024 rows. Training did not help. Hypothesis H2 NOT MET.",
+   "source": "LAYA_FINAL_RECORD.md"
+  },
+  {
+   "id": "r-verite-flat",
+   "label": "VERITE transfer flat, held-out 0.330",
+   "layer": "result",
+   "definition": "Transfer accuracy 0.3506 against baseline 0.3467 (H3 NOT MET); on the clean held-out 200, BASE 0.285, TRANSFER 0.320, EVIDENCE 0.325, ADAPTED 0.330, best and still under the registered success bar.",
+   "source": "LAYA_FINAL_RECORD.md sections 3.8 and 5.4"
+  },
+  {
+   "id": "r-verite-inflated",
+   "label": "VERITE full-set ADAPTED 0.4725, inflated",
+   "layer": "result",
+   "definition": "The full-set ADAPTED accuracy 0.4725 is inflated by construction: 801 of 1,001 rows are its own train and tune side. The clean read stays the held-out 0.330.",
+   "source": "v2_probe/uplift/verite_fullset_results.json; LAYA_FINAL_RECORD.md"
+  },
+  {
+   "id": "r-dataset-conditional",
+   "label": "Claim: adaptation gains are dataset-conditional",
+   "layer": "result",
+   "definition": "The study's headline claim: the fine-tuning gain is real on MMFakeBench and null on NewsCLIPpings and VERITE, so adaptation gains are dataset-conditional.",
+   "source": "LAYA_FINAL_RECORD.md section 7"
+  },
+  {
+   "id": "r-evidence-win-claimed",
+   "label": "The claimed +24.8 evidence win (overturned)",
+   "layer": "result",
+   "definition": "The V2 Stage B headline first read as a large evidence gain. The scorer audit overturned it: the read rested on fitted thresholds and a pristine collapse.",
+   "source": "LAYA_FINAL_RECORD.md; scorer audit"
+  },
+  {
+   "id": "r-pristine-collapse",
+   "label": "Stage B pristine collapse",
+   "layer": "result",
+   "definition": "Stage B P1A decided fraction 0.9800 against 0.4833, labels 294 of 300 pristine, falsified detection 0 of 148. A headline gain that was an abstention collapse in disguise.",
+   "source": "LAYA_FINAL_RECORD.md"
+  },
+  {
+   "id": "r-mirror",
+   "label": "Arm W mirror artifact",
+   "layer": "result",
+   "definition": "The Wikipedia evidence arm produced the opposite collapse signature: falsified headline 0.9122 with no pristine collapse and no gain from the evidence.",
+   "source": "LAYA_FINAL_RECORD.md lines 387-388, 814-816"
+  },
+  {
+   "id": "r-evidence-delta-corrected",
+   "label": "Corrected evidence delta +0.0500",
+   "layer": "result",
+   "definition": "After the scorer audit, the cross-stage P1A evidence delta is +0.0500 with paired resampling interval [-0.0533, +0.1533]: small, and crossing zero.",
+   "source": "LAYA_FINAL_RECORD.md"
+  },
+  {
+   "id": "r-scale-null",
+   "label": "Amendment 15 scale probe collapse",
+   "layer": "result",
+   "definition": "At 10,040 train items the pair-only headline is 0.0467 against Stage A P0 0.4300, paired delta -0.3833 [-0.4433, -0.3267], 274 of 300 uncertain. The NewsCLIPpings null hardens at scale; it is not a data-size artifact.",
+   "source": "LAYA_FINAL_RECORD.md, Amendment 15"
+  },
+  {
+   "id": "r-cal1",
+   "label": "CAL-1: fitted temperature harms held-out, split-half repairs",
+   "layer": "result",
+   "definition": "A temperature of 8.4214 fitted on the calibration split worsens held-out ECE from 0.1056 to 0.3955; a split-half fit near 1.65 on the held-out distribution repairs ECE to 0.021. Hypothesis H5 MET with this qualification.",
+   "source": "LAYA_FINAL_RECORD.md section 2.3"
+  },
+  {
+   "id": "r-leakage-ceiling",
+   "label": "Leakage ceiling 0.9150",
+   "layer": "result",
+   "definition": "A rule using only source metadata fields scores macro-F1 0.9150 on the MMFakeBench tune split. This is why metadata is banned as a model input.",
+   "source": "LAYA_FINAL_RECORD.md lines 30-31"
+  },
+  {
+   "id": "r-phase3",
+   "label": "MMFakeBench Phase 3 confirmation read",
+   "layer": "result",
+   "definition": "Validation-only confirmation: accuracy 0.5667, macro-F1 0.5292. Its stored noul AUC 0.8730 does not match a recompute of 0.8775; the discrepancy mechanism is unidentified and the number is flagged DISPUTED.",
+   "source": "numbers_registry; LAYA_FINAL_RECORD.md"
+  },
+  {
+   "id": "r-fullsplit",
+   "label": "Amendment 17 full-split run (unrun)",
+   "layer": "result",
+   "definition": "Registered and prepared, never run: 70,635 train items, about 17,659 steps per epoch. Its disagreement read is the top rung of the scale ladder.",
+   "source": "v2_probe/fullsplit_run/"
+  },
+  {
+   "id": "i-scorer-fitted",
+   "label": "Scorer fitted-read defect",
+   "layer": "issue",
+   "definition": "The study's own scorer silently replaced the registered rule with fitted thresholds (finding 77d29bf1). The audit of this defect overturned the claimed evidence win and produced the corrected delta.",
+   "source": "finding 77d29bf1; scorer audit"
+  },
+  {
+   "id": "i-truncated-ckpt",
+   "label": "Amendment 14 truncated checkpoint",
+   "layer": "issue",
+   "definition": "A checkpoint arrived truncated; repaired by an exact retrain whose held-out agreement was 200 of 200. The incident bought the rule that every checkpoint save is verified by size and hash read-back.",
+   "source": "LAYA_FINAL_RECORD.md, Amendment 14"
+  },
+  {
+   "id": "i-w1-lost",
+   "label": "W1 checkpoint lost on a terminated pod",
+   "layer": "issue",
+   "definition": "The W1-trained checkpoint (train_S, MMFakeBench Phase 3) existed only on a terminated drilldown pod and was never pulled. The loss-masking audit is blocked at step 0 until a retrain replaces it.",
+   "source": "swarm_tests/loss-masking-audit/STEP0_GATE_REPORT.md"
+  },
+  {
+   "id": "i-carve-204",
+   "label": "The 204 against 200 tune carve",
+   "layer": "issue",
+   "definition": "The Amendment 15 carve holds 204 tune items; the sufficiency race registration states exactly 200. Picking a 200 subset would invent a selection rule, so a registration decision is owed before Run 2 (finding a556613a).",
+   "source": "finding a556613a"
+  },
+  {
+   "id": "i-bundle-gap",
+   "label": "stageb_calib_fit.json bundle gap",
+   "layer": "issue",
+   "definition": "audit_scorer.py reads stageb_calib_fit.json at import to set a threshold; the file exists nowhere in the Drive bundle, the inputs, or the repo. Its values live only in the module docstring (finding 036afc91).",
+   "source": "finding 036afc91"
+  },
+  {
+   "id": "i-auc-dispute",
+   "label": "Phase 3 AUC recompute discrepancy",
+   "layer": "issue",
+   "definition": "Stored noul AUC 0.8730 and accuracy 0.7967 against recomputed 0.8775 and 0.8033 on the Phase 3 read. Mechanism unidentified; flagged DISPUTED in the registry and never cited as settled.",
+   "source": "numbers_registry"
+  },
+  {
+   "id": "i-unverifiable",
+   "label": "Unverifiable numbers on file",
+   "layer": "issue",
+   "definition": "Two numbers carry a standing UNVERIFIABLE flag and must not be cited: the winner validation macro-F1 0.7571 and the NewsCLIPpings Phase 3 ECE 0.0421.",
+   "source": "numbers_registry; swarm runs 2026-11-28 and 2026-11-29"
+  },
+  {
+   "id": "i-colab-gpu",
+   "label": "Colab free GPU refusal",
+   "layer": "issue",
+   "definition": "Colab refused a free T4 GPU three times on 2026-11-27 (usage limits), and Run 1 hard-codes CUDA, so the ready, gate-passed loop test could not run on the Colab route.",
+   "source": "Colab bundle record, 2026-11-27"
+  },
+  {
+   "id": "i-hub-access",
+   "label": "NRP hub access faults",
+   "layer": "issue",
+   "definition": "Two faults on the replacement GPU route: the stored API token placement carried a misspelled header name, so every authenticated call returned 403 and the corrected page was never submitted; and the first A100 server spawn queued on a full cluster and timed out. The token route and the Jobs route both wait on this set.",
+   "source": "custom.nrp-jupyterhub connector record, 2026-11-27"
+  },
+  {
+   "id": "t1-abstention-accounting",
+   "label": "T1 Abstention accounting and selective risk",
+   "layer": "thread",
+   "definition": "Rule: an abstention claim travels in three numbers, decided fraction, lost-correct count against the no-abstention read, and delivery of the stated target risk, and a guarantee is only as good as the rule that chose its threshold.",
+   "source": "DEEP_DREAM_4_2026-11-29.md thread map"
+  },
+  {
+   "id": "t2-calibration-provenance",
+   "label": "T2 Calibration provenance and expiry",
+   "layer": "thread",
+   "definition": "Rule: a calibration number is valid only for the distribution and the fold that fitted it; state the provenance or the number does not travel.",
+   "source": "DEEP_DREAM_4_2026-11-29.md thread map"
+  },
+  {
+   "id": "t3-strata-coverage",
+   "label": "T3 Per-source and per-class coverage",
+   "layer": "thread",
+   "definition": "Rule: every aggregate guarantee must be re-read on the strata it pools over, because the pool is where the failure hides.",
+   "source": "DEEP_DREAM_4_2026-11-29.md thread map"
+  },
+  {
+   "id": "t4-independence",
+   "label": "T4 Independence of judges and typed heads",
+   "layer": "thread",
+   "definition": "Rule: count independence before counting agreement; correlated votes from one backbone are one vote.",
+   "source": "DEEP_DREAM_4_2026-11-29.md thread map"
+  },
+  {
+   "id": "t5-evidence-drift",
+   "label": "T5 Evidence provenance, staleness, and drift",
+   "layer": "thread",
+   "definition": "Rule: evidence has a provenance and a validity date, and a verdict is only as current as the evidence state it was read on.",
+   "source": "DEEP_DREAM_4_2026-11-29.md thread map"
+  },
+  {
+   "id": "t6-sufficiency",
+   "label": "T6 Sufficiency triggers",
+   "layer": "thread",
+   "definition": "Rule: a trigger must name which insufficiency it detects, and its ceiling is set by label agreement and by which side of the calibration fit its evidence arrived on.",
+   "source": "DEEP_DREAM_4_2026-11-29.md thread map"
+  },
+  {
+   "id": "t7-coherence",
+   "label": "T7 Coherence of typed decisions",
+   "layer": "thread",
+   "definition": "Rule: a typed probability that breaks the probability axioms, or flips under fact-free context, is not a measurement; coherence is a precondition for every other thread's numbers.",
+   "source": "DEEP_DREAM_4_2026-11-29.md thread map"
+  },
+  {
+   "id": "p-refrain",
+   "label": "ReFrain",
+   "layer": "paper",
+   "definition": "Lost-correct accounting in QA: a net change of 0.37 points hiding 62 lost correct answers. Owns leg 2's accounting in its home setting.",
+   "source": "extraction, 2026-11-26 READ pass"
+  },
+  {
+   "id": "p-entropy-alone",
+   "label": "Entropy Alone",
+   "layer": "paper",
+   "definition": "A trigger can post a strong detection score while failing every strict target risk it was tuned to. Owns the stated-target delivery check in short-form QA.",
+   "source": "extraction, 2026-11-26 READ pass"
+  },
+  {
+   "id": "p-messoudi",
+   "label": "Messoudi2026riskbudget",
+   "layer": "paper",
+   "definition": "Naive threshold selection breaks its risk budget in roughly half of settings, against 7.8 percent for Learn Then Test certification. arXiv:2610.19811.",
+   "source": "extractions/messoudi2026riskbudget.md"
+  },
+  {
+   "id": "p-srivastava",
+   "label": "Srivastava2026abstention",
+   "layer": "paper",
+   "definition": "Abstention scores track local label variance more than novelty, and coverage validity hinges on which fold supplied the calibration data. arXiv:2611.01512.",
+   "source": "extractions/srivastava2026abstention.md"
+  },
+  {
+   "id": "p-lan",
+   "label": "Lan2026detectiondecision",
+   "layer": "paper",
+   "definition": "Frozen confirmatory test: native typed probabilities do not beat target-calibrated scores under shift; abstention claims must carry their deferral cost. arXiv:2610.20907.",
+   "source": "extractions/lan2026detectiondecision.md"
+  },
+  {
+   "id": "p-sahoo",
+   "label": "Sahoo2026margin",
+   "layer": "paper",
+   "definition": "Uneven abstention in frozen vision-language models: coverage gaps of 2.5 to 5.5 times at 80 percent coverage under a margin score. arXiv:2611.00026.",
+   "source": "extractions/margin-uneven-abstention.md"
+  },
+  {
+   "id": "p-imam-zuse",
+   "label": "Imam2026zuse",
+   "layer": "paper",
+   "definition": "Pooled ECE understates per-source ECE by about a factor of two, and in-sample automation thresholds do not transfer. arXiv:2611.06238.",
+   "source": "extractions/imam2026zuse.md"
+  },
+  {
+   "id": "p-zhou-jury",
+   "label": "Zhou2026juryprobe",
+   "layer": "paper",
+   "definition": "Agreement between judges is not independent support until a dependence check on labelled data says so. arXiv:2608.20607.",
+   "source": "extractions/zhou2026juryprobe.md"
+  },
+  {
+   "id": "p-hu-conformity",
+   "label": "Hu2026conformity",
+   "layer": "paper",
+   "definition": "Conformity in the context breaks conformal prediction: a certificate's validity is scoped to its scoring context. arXiv:2609.04445.",
+   "source": "extractions/conformity-breaks-conformal.md"
+  },
+  {
+   "id": "p-finveriqa",
+   "label": "Rajpurohit2026finveriqa",
+   "layer": "paper",
+   "definition": "Shared-evidence verification catches 35 percent of errors against 77 percent for independent-evidence verification. arXiv:2611.25071.",
+   "source": "extractions/rajpurohit2026finveriqa.md"
+  },
+  {
+   "id": "p-stalebench",
+   "label": "StaleBench (Murshed2026)",
+   "layer": "paper",
+   "definition": "Top-hit retrieval can rank backwards when stale and current versions of the same material co-occur. arXiv:2611.19752.",
+   "source": "swarm READ pass, 2026-11-27"
+  },
+  {
+   "id": "p-tepa",
+   "label": "Zhou2026tepa",
+   "layer": "paper",
+   "definition": "Evidence validity can be revoked after the fact; verdicts must track the revocation. arXiv:2608.07429.",
+   "source": "extractions/zhou2026tepa.md"
+  },
+  {
+   "id": "p-elbadry",
+   "label": "Elbadry2026forgetting",
+   "layer": "paper",
+   "definition": "Drift is orthogonal to correctness and uncertainty, so confidence cannot flag stale evidence. arXiv:2605.09195.",
+   "source": "swarm READ pass, 2026-11-28"
+  },
+  {
+   "id": "p-humbleprm",
+   "label": "HumblePRM",
+   "layer": "paper",
+   "definition": "A separately supervised sufficiency step raised ambiguous-item abstention from 48.34 to 61.55 where outcome supervision left it flat. arXiv:2611.33452.",
+   "source": "extraction, 2026-11-26 READ pass"
+  },
+  {
+   "id": "p-mmaqa",
+   "label": "MM-AQA",
+   "layer": "paper",
+   "definition": "Abstention behaviour tracks how insufficiency is built: absent evidence refused at 86.4 percent, contradictory evidence at only 37.6 percent. arXiv:2604.14799.",
+   "source": "extraction, 2026-11-26 READ pass"
+  },
+  {
+   "id": "p-bcea",
+   "label": "Xu2026bcea (BCEA)",
+   "layer": "paper",
+   "definition": "Acquiring evidence after calibration breaks the conformal guarantee unless the acquisition is folded into the score. arXiv:2606.16667.",
+   "source": "swarm READ pass, 2026-11-27"
+  },
+  {
+   "id": "p-li-coherence",
+   "label": "Li2026coherence",
+   "layer": "paper",
+   "definition": "A label-free coherence battery for typed decisions; the audited typed model itself is incoherent (partition sum 1.14, yes-no against choice gap 0.09). arXiv:2609.33209.",
+   "source": "extractions/li2026coherence.md"
+  },
+  {
+   "id": "p-delaunay",
+   "label": "Delaunay2026system1audit",
+   "layer": "paper",
+   "definition": "In audited System 1 models the confidence field is a dispersion transform, not accuracy, and bundling questions can flip answers. arXiv:2611.12521.",
+   "source": "extractions/system1-confidence-audit.md"
+  },
+  {
+   "id": "p-wang-lever",
+   "label": "Wang2026lever",
+   "layer": "paper",
+   "definition": "Fact-free comments flip about a third of correct typed decisions; input provenance belongs in the typed-head decision record. arXiv:2611.27016.",
+   "source": "extractions/lever-typed-decision-manipulation.md"
+  },
+  {
+   "id": "p-hasan-lwowski",
+   "label": "Hasan and Lwowski",
+   "layer": "paper",
+   "definition": "Scoring-rule swings of up to 22 points measured on identical outputs across eight multimodal benchmarks. Owns the general decision-rule sensitivity claim; killed candidate N2. arXiv:2611.03377.",
+   "source": "NOVELTY_IDEAS_FROM_REVIEW_2026-11-24.md"
+  },
+  {
+   "id": "h-ha",
+   "label": "H-A: three-leg abstention restatement (final hypothesis v2)",
+   "layer": "hypothesis",
+   "definition": "The standing lead for paper two, verdict SURVIVES REVISED: at least one obtainable named system fails at least one recoverable leg at registered margins, and recoverability is partial (leg 1 under 100 percent, leg 2 under 50 percent of the frozen list). Dies K1 (all pass) or K2 (untestable, lead passes to N1).",
+   "source": "FINAL_HYPOTHESIS_2026-11-26.md; finding f0d2d45b"
+  },
+  {
+   "id": "h-hh",
+   "label": "H-H: one probability-conditioned deliberation loop",
+   "layer": "hypothesis",
+   "definition": "Support one. Exactly one registered second pass re-asks the typed questions with pass-1 probability state; pass 2's read is the decision. Registered legs on the frozen 300 probe; Run 1 is ready and gate-passed but has not run.",
+   "source": "DEEP_CHECK_NOVELTY_2026-11-24.md; avenue be42030d"
+  },
+  {
+   "id": "h-n1",
+   "label": "N1: provenance restatement of the comparison field",
+   "layer": "hypothesis",
+   "definition": "Support two. Re-tag every circulating headline with the split, task arity, and decision rule it was actually measured under; the prediction is that the circulating ordering is partly a provenance artifact. Desk work, $0, ungated.",
+   "source": "NOVELTY_IDEAS_FROM_REVIEW_2026-11-24.md; avenue e2f7f728"
+  },
+  {
+   "id": "h-hc",
+   "label": "H-C: retrieval drift moves verdicts",
+   "layer": "hypothesis",
+   "definition": "Support three. Live retrieval drift at a one-day lag (mean Jaccard 0.2161, already measured) is large enough to flip verdicts beyond the re-judging noise floor. Waits on one approved network window.",
+   "source": "DEEP_CHECK_NOVELTY_2026-11-24.md; avenue 02e7e80d"
+  },
+  {
+   "id": "h-n5",
+   "label": "N5: three-way sufficiency trigger race",
+   "layer": "hypothesis",
+   "definition": "Disagreement signal, sufficiency probability, and a representation probe race as failure predictors and abstention triggers at matched coverage on the frozen probe, under abstention accounting. Gated on the loop test setup and on the carve decision.",
+   "source": "NOVELTY_IDEAS_FROM_REVIEW_2026-11-24.md; avenue f874e11b"
+  },
+  {
+   "id": "h-s1",
+   "label": "S1: calibration expiry under drift",
+   "layer": "hypothesis",
+   "definition": "Sub-hypothesis of H-A: a temperature fitted on the frozen snapshot fails to deliver its stated target risk on one-day-drifted evidence beyond the noise floor, and a split-half refit on the drifted half restores delivery.",
+   "source": "FINAL_HYPOTHESIS_2026-11-26.md"
+  },
+  {
+   "id": "h-s2",
+   "label": "S2: trigger ranking flips by insufficiency slice",
+   "layer": "hypothesis",
+   "definition": "Sub-hypothesis of H-A: in the sufficiency race run per slice, at least one pairwise trigger ranking reverses between the absent-evidence and contradictory-evidence slices, with the interval on the slice difference excluding zero.",
+   "source": "FINAL_HYPOTHESIS_2026-11-26.md"
+  },
+  {
+   "id": "a-g1",
+   "label": "G1: per-class restatement of leg 1",
+   "layer": "avenue",
+   "definition": "Dream 3 survivor: leg 1 read per verdict class against a randomized-score baseline. Challenges the aggregate margin of H-A. Proposed.",
+   "source": "avenue 4c7fe615"
+  },
+  {
+   "id": "a-g2",
+   "label": "G2: independence discount on panel decisions",
+   "layer": "avenue",
+   "definition": "Dream 3 survivor: the effective independent vote count reported beside each panel system's decided fraction. Proposed.",
+   "source": "avenue 43665b75"
+  },
+  {
+   "id": "a-g5",
+   "label": "G5: abstention reason census",
+   "layer": "avenue",
+   "definition": "Dream 3 survivor: LAYA's own abstentions split by evidence state (absent, wrong-entity, fluent but misleading, other) beside the decided fraction. Proposed.",
+   "source": "avenue 29960a74"
+  },
+  {
+   "id": "a-e3",
+   "label": "E3: evidence hygiene gate",
+   "layer": "avenue",
+   "definition": "Dream 2 survivor: before a rival is restated, its evidence condition is graded per stage from its own paper, and the grade travels with the restatement. Proposed.",
+   "source": "avenue 2aeb4fa5"
+  },
+  {
+   "id": "a-e4",
+   "label": "E4: evidence coverage expiry",
+   "layer": "avenue",
+   "definition": "Dream 2 survivor: the evidence set's stated inclusion coverage read on drifted evidence beside S1's temperature read. Proposed.",
+   "source": "avenue c585fb03"
+  },
+  {
+   "id": "a-d4",
+   "label": "D4: temporal validity audit of probe evidence",
+   "layer": "avenue",
+   "definition": "Dream 1 survivor: census of how much frozen probe evidence was published after the claim it judges; removal and re-judging only if timestamps cover a stated majority. Proposed.",
+   "source": "avenue fd744bd3"
+  },
+  {
+   "id": "a-change1",
+   "label": "Change 1 (flagged, unmerged): escalation leg",
+   "layer": "avenue",
+   "definition": "Dream 2 flagged proposal: add a fourth leg to H-A, the escalation fraction, from E2. Recorded as a proposed change only; the hypothesis wording stands until the owner orders a board review of the changes.",
+   "source": "avenue 4c70eb5a"
+  },
+  {
+   "id": "a-change2",
+   "label": "Change 2 (flagged, unmerged): leg 3 provenance condition",
+   "layer": "avenue",
+   "definition": "Dream 2 flagged proposal: a stated target counts toward leg 3 survival only if certified on calibration data disjoint from the reported split; a largest-feasible fit is marked fitted. Proposed change only, unmerged.",
+   "source": "avenue ee64091f"
+  },
+  {
+   "id": "a-coherence-inward",
+   "label": "Coherence battery split by calibration provenance",
+   "layer": "avenue",
+   "definition": "The inward coherence form: LAYA's own typed-head coherence violations (single-label, negated, choice forms) split by same-distribution against training-distribution calibration. Proposed, audit only.",
+   "source": "avenue 30653f08"
+  },
+  {
+   "id": "a-w1-retrain",
+   "label": "Run 3: W1 retrain",
+   "layer": "avenue",
+   "definition": "Board-passed PRD: retrain W1 (245 steps, soft_ce, recorded recipe) with the finished checkpoint header-checked, replacing the lost checkpoint. Gated on the base-provenance confirmation.",
+   "source": "swarm_tests PRD, 2026-11-27"
+  },
+  {
+   "id": "a-loss-masking",
+   "label": "Loss-masking audit (blocked at step 0)",
+   "layer": "avenue",
+   "definition": "Board-passed audit of whether uneven token scoring across question forms left the screen undertrained. Five of six checkpoints verified; the W1 checkpoint is absent, so the audit cannot start.",
+   "source": "swarm_tests/loss-masking-audit/STEP0_GATE_REPORT.md"
+  },
+  {
+   "id": "a-x1",
+   "label": "X1: recoverability forecast",
+   "layer": "avenue",
+   "definition": "Dream 4 survivor 1: per-system, per-leg recoverability forecast from paper provenance and release type, registered before the acquisition window and scored at its close. Proposed.",
+   "source": "avenue fd372757"
+  },
+  {
+   "id": "a-x2",
+   "label": "X2: context-scoped guarantee read",
+   "layer": "avenue",
+   "definition": "Dream 4 survivor 2: a temperature fitted in one evidence context has its delivery read in the other, same items, same day, on stored Stage A scores. Challenges S1's interpretation. Proposed.",
+   "source": "avenue 0570c22b"
+  },
+  {
+   "id": "a-x3",
+   "label": "X3: coherence grade on restated systems",
+   "layer": "avenue",
+   "definition": "Dream 4 survivor 3: the label-free coherence battery run on each obtainable system's released output forms, recorded as a census grade beside release type. Proposed.",
+   "source": "avenue a568fc2b"
+  },
+  {
+   "id": "a-x4",
+   "label": "X4: independence under drift",
+   "layer": "avenue",
+   "definition": "Dream 4 survivor 4: the effective independent vote count re-read on one-day-drifted evidence beside the snapshot read. Proposed.",
+   "source": "avenue 792b1f9d"
+  },
+  {
+   "id": "a-x5",
+   "label": "X5: expiry ledger",
+   "layer": "avenue",
+   "definition": "Dream 4 survivor 5: verdict temperature, evidence coverage, postdating, and trigger ranking read on identical items over one shared drift window; the claim is the independence pattern of the four outcomes. Proposed.",
+   "source": "avenue 29c8a8ac"
+  }
+ ],
+ "edges": [
+  {
+   "from": "r-evidence-win-claimed",
+   "to": "i-scorer-fitted",
+   "type": "caused-by",
+   "justification": "The claimed win was produced by the scorer's fitted thresholds standing in for the registered rule."
+  },
+  {
+   "from": "i-scorer-fitted",
+   "to": "r-pristine-collapse",
+   "type": "explains",
+   "justification": "The audit showed the Stage B headline was a pristine collapse read through a fitted scorer: decided fraction 0.9800, falsified detection zero."
+  },
+  {
+   "from": "i-scorer-fitted",
+   "to": "r-evidence-delta-corrected",
+   "type": "fixed-by",
+   "justification": "The scorer audit replaced the fitted read with the registered rule and produced the corrected cross-stage delta of +0.0500."
+  },
+  {
+   "from": "r-pristine-collapse",
+   "to": "h-ha",
+   "type": "supports",
+   "justification": "The collapse is one of the two worked examples, with total provenance, that the outward audit's method is demonstrated on."
+  },
+  {
+   "from": "r-mirror",
+   "to": "h-ha",
+   "type": "supports",
+   "justification": "The Arm W mirror artifact is the second worked example: the same accounting catches the opposite collapse direction."
+  },
+  {
+   "from": "r-mmf-gain",
+   "to": "r-dataset-conditional",
+   "type": "supports",
+   "justification": "The MMFakeBench gain is the positive leg of the dataset-conditional claim."
+  },
+  {
+   "from": "r-ncp-null",
+   "to": "r-dataset-conditional",
+   "type": "supports",
+   "justification": "The NewsCLIPpings null is the negative leg of the dataset-conditional claim."
+  },
+  {
+   "from": "r-verite-flat",
+   "to": "r-dataset-conditional",
+   "type": "supports",
+   "justification": "The flat VERITE transfer completes the pattern: one gain, two nulls."
+  },
+  {
+   "from": "r-scale-null",
+   "to": "r-dataset-conditional",
+   "type": "supports",
+   "justification": "The scale probe hardens the NewsCLIPpings null at five times the data, ruling out the data-size reading."
+  },
+  {
+   "from": "r-verite-inflated",
+   "to": "r-verite-flat",
+   "type": "explains",
+   "justification": "The inflated full-set number is why the held-out 0.330, not 0.4725, is the VERITE read that governs."
+  },
+  {
+   "from": "r-cal1",
+   "to": "h-s1",
+   "type": "supports",
+   "justification": "CAL-1 is the measured base S1 generalises: a fit from the wrong distribution already harms delivery on held-out data from the same benchmark."
+  },
+  {
+   "from": "r-leakage-ceiling",
+   "to": "h-n1",
+   "type": "supports",
+   "justification": "A metadata-only rule scoring 0.9150 shows measurement conditions, not models, can carry a headline; provenance tagging exists to catch exactly this."
+  },
+  {
+   "from": "i-auc-dispute",
+   "to": "r-phase3",
+   "type": "challenges",
+   "justification": "The stored AUC cannot be reproduced from the stored outputs, so the Phase 3 confirmation read carries a disputed component."
+  },
+  {
+   "from": "i-unverifiable",
+   "to": "h-n1",
+   "type": "supports",
+   "justification": "Two numbers on file cannot be traced to any artifact; they are the local proof that circulating numbers need provenance tags."
+  },
+  {
+   "from": "i-truncated-ckpt",
+   "to": "i-w1-lost",
+   "type": "explains",
+   "justification": "Same failure species: checkpoint state living in one place, on one pod, unverified. Amendment 14 was repaired; W1 was not, because the pod was already gone."
+  },
+  {
+   "from": "i-w1-lost",
+   "to": "a-w1-retrain",
+   "type": "fixed-by",
+   "justification": "The board-passed retrain (245 steps, recorded recipe, header-checked output) is the registered fix for the lost checkpoint."
+  },
+  {
+   "from": "a-w1-retrain",
+   "to": "a-loss-masking",
+   "type": "unblocks",
+   "justification": "The audit's step 0 gate fails only on the missing W1 checkpoint; the retrain supplies it."
+  },
+  {
+   "from": "i-carve-204",
+   "to": "h-n5",
+   "type": "challenges",
+   "justification": "The race cannot be registered honestly until the carve is decided: all 204 items as built, or a stated rule for 200."
+  },
+  {
+   "from": "i-bundle-gap",
+   "to": "h-n1",
+   "type": "supports",
+   "justification": "A load-bearing threshold existing only as docstring prose is the provenance failure N1's discipline exists to prevent, found inside this study's own bundle."
+  },
+  {
+   "from": "i-bundle-gap",
+   "to": "i-scorer-fitted",
+   "type": "explains",
+   "justification": "Both are the same defect at different depths: a fitted or prose-only value standing where a registered, versioned artifact should be."
+  },
+  {
+   "from": "i-colab-gpu",
+   "to": "h-hh",
+   "type": "challenges",
+   "justification": "Run 1 is ready and gate-passed; the Colab route refused the GPU three times, so the loop test has produced no result."
+  },
+  {
+   "from": "i-hub-access",
+   "to": "h-hh",
+   "type": "challenges",
+   "justification": "The replacement route is part-open: the token door rejects every call and the first A100 spawn timed out in queue, so the loop test still waits."
+  },
+  {
+   "from": "i-hub-access",
+   "to": "r-fullsplit",
+   "type": "challenges",
+   "justification": "The full-split run's hub Jobs route needs namespace and kubectl access, which sits behind the same unresolved hub access set."
+  },
+  {
+   "from": "r-fullsplit",
+   "to": "r-scale-null",
+   "type": "would-test",
+   "justification": "The full split is the ladder's top rung: its disagreement read would test whether the scale-probe collapse holds at 70,635 items."
+  },
+  {
+   "from": "i-scorer-fitted",
+   "to": "h-ha",
+   "type": "supports",
+   "justification": "The fitted-read defect is the study's own proof that restatement must take outputs as released and never refit: revision R3 of the hypothesis is this issue, generalised."
+  },
+  {
+   "from": "p-refrain",
+   "to": "t1-abstention-accounting",
+   "type": "supports",
+   "justification": "ReFrain's lost-correct accounting is leg 2's home form."
+  },
+  {
+   "from": "p-entropy-alone",
+   "to": "t1-abstention-accounting",
+   "type": "supports",
+   "justification": "Entropy Alone's strict-target failure is leg 3's home form."
+  },
+  {
+   "from": "p-messoudi",
+   "to": "t1-abstention-accounting",
+   "type": "supports",
+   "justification": "Messoudi prices the threshold-selection rule behind every guarantee in the thread."
+  },
+  {
+   "from": "p-srivastava",
+   "to": "t2-calibration-provenance",
+   "type": "supports",
+   "justification": "Srivastava shows coverage validity hinges on the calibration fold, the thread's central mechanism."
+  },
+  {
+   "from": "p-lan",
+   "to": "t2-calibration-provenance",
+   "type": "supports",
+   "justification": "Lan shows typed probabilities must be re-measured per target distribution; calibration does not travel on its own."
+  },
+  {
+   "from": "p-sahoo",
+   "to": "t3-strata-coverage",
+   "type": "supports",
+   "justification": "Sahoo's margin gaps are the per-stratum failure the thread's rule is built on."
+  },
+  {
+   "from": "p-imam-zuse",
+   "to": "t3-strata-coverage",
+   "type": "supports",
+   "justification": "Imam's factor of two between pooled and per-source ECE is the pooling failure in calibration form."
+  },
+  {
+   "from": "p-srivastava",
+   "to": "t3-strata-coverage",
+   "type": "supports",
+   "justification": "The label-variance result says the pool also hides where the abstention budget is spent."
+  },
+  {
+   "from": "p-zhou-jury",
+   "to": "t4-independence",
+   "type": "supports",
+   "justification": "Zhou supplies the dependence check the thread's rule demands before agreement is counted."
+  },
+  {
+   "from": "p-hu-conformity",
+   "to": "t4-independence",
+   "type": "supports",
+   "justification": "Hu shows context can manufacture the agreement a panel then counts."
+  },
+  {
+   "from": "p-finveriqa",
+   "to": "t4-independence",
+   "type": "supports",
+   "justification": "FinVeriQA prices shared evidence: agreement among readers of one set is worth less than half of independent agreement."
+  },
+  {
+   "from": "p-finveriqa",
+   "to": "t5-evidence-drift",
+   "type": "supports",
+   "justification": "The same result bounds what any verdict read on a shared, ageing evidence set can mean."
+  },
+  {
+   "from": "p-stalebench",
+   "to": "t5-evidence-drift",
+   "type": "supports",
+   "justification": "StaleBench shows the retrieval layer itself can rank the stale version first."
+  },
+  {
+   "from": "p-tepa",
+   "to": "t5-evidence-drift",
+   "type": "supports",
+   "justification": "TEPA adds revocation: evidence can stop being valid after the verdict that used it."
+  },
+  {
+   "from": "p-elbadry",
+   "to": "t5-evidence-drift",
+   "type": "supports",
+   "justification": "Elbadry closes the easy repair: confidence cannot flag the staleness, because drift is orthogonal to uncertainty."
+  },
+  {
+   "from": "p-humbleprm",
+   "to": "t6-sufficiency",
+   "type": "supports",
+   "justification": "HumblePRM shows a supervised sufficiency step is a different instrument from outcome-derived triggers."
+  },
+  {
+   "from": "p-mmaqa",
+   "to": "t6-sufficiency",
+   "type": "supports",
+   "justification": "MM-AQA's refusal rates by insufficiency type are why the race must be read per slice."
+  },
+  {
+   "from": "p-bcea",
+   "to": "t6-sufficiency",
+   "type": "supports",
+   "justification": "BCEA sets the acquisition condition: evidence gathered after calibration must be folded into the score or the guarantee breaks."
+  },
+  {
+   "from": "p-li-coherence",
+   "to": "t7-coherence",
+   "type": "supports",
+   "justification": "Li supplies the battery and the finding that the audited typed model fails it."
+  },
+  {
+   "from": "p-delaunay",
+   "to": "t7-coherence",
+   "type": "supports",
+   "justification": "Delaunay shows the confidence field itself may not be an accuracy signal in System 1 models."
+  },
+  {
+   "from": "p-wang-lever",
+   "to": "t7-coherence",
+   "type": "supports",
+   "justification": "Wang shows the decision record needs input provenance, because fact-free context moves typed decisions."
+  },
+  {
+   "from": "p-wang-lever",
+   "to": "t4-independence",
+   "type": "supports",
+   "justification": "A context that flips a third of correct decisions is a dependence channel between supposedly separate reads."
+  },
+  {
+   "from": "p-hu-conformity",
+   "to": "t2-calibration-provenance",
+   "type": "supports",
+   "justification": "A certificate scoped to its scoring context is a calibration provenance fact: change the context and the fit's provenance no longer matches."
+  },
+  {
+   "from": "p-messoudi",
+   "to": "a-change2",
+   "type": "supports",
+   "justification": "Read 2026-11-29, Messoudi gives the flagged Change 2 a quantitative prior: the largest-feasible fit it would mark is the naive rule whose budget breaks in roughly half of settings."
+  },
+  {
+   "from": "p-hasan-lwowski",
+   "to": "h-n1",
+   "type": "supports",
+   "justification": "Their ownership of the general scoring-rule claim is why, inside N1, the decision rule is a provenance tag and not a separate avenue."
+  },
+  {
+   "from": "t1-abstention-accounting",
+   "to": "h-ha",
+   "type": "supports",
+   "justification": "The three-leg format is this thread's rule turned into an outward instrument."
+  },
+  {
+   "from": "t3-strata-coverage",
+   "to": "h-ha",
+   "type": "challenges",
+   "justification": "G1's point: the aggregate leg 1 margin can pass a class-concentrated abstention it cannot see."
+  },
+  {
+   "from": "t3-strata-coverage",
+   "to": "a-g1",
+   "type": "supports",
+   "justification": "Per-class restatement is the thread's rule applied to leg 1."
+  },
+  {
+   "from": "t4-independence",
+   "to": "a-g2",
+   "type": "supports",
+   "justification": "The independence discount is the thread's rule made into a reported quantity."
+  },
+  {
+   "from": "t4-independence",
+   "to": "h-hh",
+   "type": "challenges",
+   "justification": "If pass 2's lift concentrates where pass 1's forms agreed but stayed uncertain, the loop is re-reading a shared prior, not arbitrating; G4 registers this split before Run 1 runs."
+  },
+  {
+   "from": "t5-evidence-drift",
+   "to": "h-hc",
+   "type": "supports",
+   "justification": "H-C is the thread's claim inside this study: the measured drift is large enough to move verdicts."
+  },
+  {
+   "from": "t5-evidence-drift",
+   "to": "a-e3",
+   "type": "supports",
+   "justification": "The hygiene gate grades each restated system's evidence condition from its own paper."
+  },
+  {
+   "from": "t2-calibration-provenance",
+   "to": "h-s1",
+   "type": "supports",
+   "justification": "S1 is the thread's expiry claim on this study's own temperature."
+  },
+  {
+   "from": "t6-sufficiency",
+   "to": "h-n5",
+   "type": "supports",
+   "justification": "The race is the thread's three trigger classes run under this study's accounting."
+  },
+  {
+   "from": "t6-sufficiency",
+   "to": "h-s2",
+   "type": "supports",
+   "justification": "S2 is the thread's slice claim: MM-AQA's refusal asymmetry predicts the ranking can flip by slice."
+  },
+  {
+   "from": "t7-coherence",
+   "to": "a-coherence-inward",
+   "type": "supports",
+   "justification": "The inward battery is the thread's instrument applied to LAYA's own typed heads."
+  },
+  {
+   "from": "t7-coherence",
+   "to": "h-ha",
+   "type": "challenges",
+   "justification": "Restatement presumes released probabilities obey the axioms the legs assume; Li and Delaunay show they may not, so the legs inherit a precondition nobody has checked outward."
+  },
+  {
+   "from": "h-n1",
+   "to": "h-ha",
+   "type": "supports",
+   "justification": "N1 is H-A's feasible first leg: it restates provenance from papers alone and decides whether the harder acquisition is worth pursuing."
+  },
+  {
+   "from": "h-s1",
+   "to": "h-ha",
+   "type": "supports",
+   "justification": "S1 is H-A stressed along the time axis."
+  },
+  {
+   "from": "h-s2",
+   "to": "h-ha",
+   "type": "supports",
+   "justification": "S2 is H-A stressed along the evidence-type axis."
+  },
+  {
+   "from": "h-hh",
+   "to": "r-scale-null",
+   "type": "would-test",
+   "justification": "Run 1 is the registered test of the scale probe's central anomaly: 274 of 300 uncertain under a one-shot read."
+  },
+  {
+   "from": "h-n5",
+   "to": "h-s2",
+   "type": "would-test",
+   "justification": "The race, run per slice, is the instrument that would test S2's ranking-reversal claim."
+  },
+  {
+   "from": "h-s1",
+   "to": "r-cal1",
+   "type": "would-test",
+   "justification": "S1 would test whether CAL-1's cross-distribution harm extends across time, to drifted evidence for the same items."
+  },
+  {
+   "from": "a-change1",
+   "to": "h-ha",
+   "type": "challenges",
+   "justification": "Change 1 would amend the hypothesis by adding an escalation leg; flagged and unmerged, it stands as a recorded challenge to the registered wording."
+  },
+  {
+   "from": "a-change2",
+   "to": "h-ha",
+   "type": "challenges",
+   "justification": "Change 2 would amend leg 3 with a provenance condition; flagged and unmerged, it stands as a recorded challenge to the registered wording."
+  },
+  {
+   "from": "a-g5",
+   "to": "t5-evidence-drift",
+   "type": "supports",
+   "justification": "The reason census splits abstentions by evidence state, giving the drift thread a per-reason read on this study's own arms."
+  },
+  {
+   "from": "h-n1",
+   "to": "a-x1",
+   "type": "supports",
+   "justification": "The forecast is built from N1's own material: the provenance tags and release types the restatement already extracts from papers."
+  },
+  {
+   "from": "a-x1",
+   "to": "h-ha",
+   "type": "unblocks",
+   "justification": "The forecast's recoverable-but-not-public cells are the author request list in priority order, which is the acquisition the hypothesis is gated on."
+  },
+  {
+   "from": "i-unverifiable",
+   "to": "a-x1",
+   "type": "explains",
+   "justification": "Numbers already circulate with no traceable provenance inside this study; the forecast exists because recoverability, like provenance, should be stated before the fact, not after."
+  },
+  {
+   "from": "r-verite-inflated",
+   "to": "a-x1",
+   "type": "explains",
+   "justification": "A headline whose conditions were hidden by construction is the study's own demonstration that what a paper does not state decides what can be recovered from it."
+  },
+  {
+   "from": "a-x2",
+   "to": "h-s1",
+   "type": "would-test",
+   "justification": "X2 would test S1's interpretation: if cross-context delivery fails with no time passing, part of expiry is context change, not ageing."
+  },
+  {
+   "from": "p-hu-conformity",
+   "to": "a-x2",
+   "type": "supports",
+   "justification": "Hu's context scoping is the mechanism X2 prices on stored scores."
+  },
+  {
+   "from": "r-cal1",
+   "to": "a-x2",
+   "type": "supports",
+   "justification": "CAL-1 supplies the fitted temperature and the held-out harm pattern whose cause X2 separates into context and time."
+  },
+  {
+   "from": "a-coherence-inward",
+   "to": "a-x3",
+   "type": "supports",
+   "justification": "The inward battery is the instrument; X3 is its outward form on restated systems."
+  },
+  {
+   "from": "t7-coherence",
+   "to": "a-x3",
+   "type": "supports",
+   "justification": "The coherence grade is the thread's rule recorded as a census field."
+  },
+  {
+   "from": "a-x3",
+   "to": "h-ha",
+   "type": "supports",
+   "justification": "The grade records a failure kind as evidence beside release type, in the dream 3 companion pattern, and amends no leg."
+  },
+  {
+   "from": "a-g2",
+   "to": "a-x4",
+   "type": "supports",
+   "justification": "X4 is G2's read taken across the drift axis G2 does not cover."
+  },
+  {
+   "from": "h-hc",
+   "to": "a-x4",
+   "type": "unblocks",
+   "justification": "X4's drift half rides the single network window H-C already needs; the paired registration is filed now so the window is spent once."
+  },
+  {
+   "from": "a-x4",
+   "to": "a-g2",
+   "type": "challenges",
+   "justification": "If the effective count falls under drift while agreement holds, G2's static read is evidence about the evidence state, not the panel."
+  },
+  {
+   "from": "a-x5",
+   "to": "h-s1",
+   "type": "supports",
+   "justification": "The ledger gives S1 one shared instrument with the other three expiry layers instead of a private window."
+  },
+  {
+   "from": "a-x5",
+   "to": "h-s2",
+   "type": "supports",
+   "justification": "The trigger ranking read is the ledger's fourth layer, read on the same items and window as S2's own test."
+  },
+  {
+   "from": "h-hc",
+   "to": "a-x5",
+   "type": "unblocks",
+   "justification": "The ledger rides the same window as S1 and H-C and asks for no new approval."
+  },
+  {
+   "from": "i-truncated-ckpt",
+   "to": "a-x5",
+   "type": "explains",
+   "justification": "Amendment 14 is why the ledger is registered as one protocol with verified state before the window opens: four reads on one window cannot be re-aimed after the fact."
+  }
+ ]
+}

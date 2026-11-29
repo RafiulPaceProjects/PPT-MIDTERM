@@ -1,0 +1,39 @@
+# Extraction — CLAIMGATE: Cautious On-Device Checking of Spoken Legal and Clinical Claims (protocol v1.1, §4.2)
+
+1. **Study ID:** Forcha2026claimgate
+2. **Report ID and linked reports:** arXiv:2611.31569v1 (abstract page and secondary full-text summary read 2026-11-29). Single report known.
+3. **Authors:** Peter Forcha, Harshitha Kaje Kusumadhara, Audrey Moguem Souop, Shalom Iboh.
+4. **Year:** 2026.
+5. **Title:** CLAIMGATE: Cautious On-Device Checking of Spoken Legal and Clinical Claims
+6. **Venue and publication type:** arXiv preprint (cs.CL), submitted 23 Nov 2026.
+7. **DOI or arXiv ID and link:** arXiv:2611.31569; https://arxiv.org/abs/2611.31569v1
+8. **Extractor and date:** swarm chair, 2026-11-29 (single extraction, dual extraction fallback declared per protocol §3.3/§4.1).
+9. **Form version:** protocol v1.1 (2026-11-24)
+10. **Extraction status:** Partial. Abstract, system description, and headline tables as summarised in the publisher summary read; full methods and error analysis not read line by line.
+11. **Eligibility confirmation:** Meets I1 (original system with its own results), I2 (RQ1 typed/code-derived decisions, RQ3 fail-to-silence abstention, RQ5 retrieval), I3 as background (no LAYA benchmark), I4 (arXiv, 2026), I5 (English), I6 (full text retrieved in summary form).
+12. **Paper role:** Background. Basis: spoken legal and clinical claims checked against official rule text; no NewsCLIPpings, VERITE, or MMFakeBench result, so no number may sit beside a LAYA number.
+13. **Research question or stated aim:** Can an on-device checker verify spoken legal and clinical claims in real time, keep audio private, and stay silent rather than mislead when it cannot verify?
+14. **Method and design:** A claim gate detects checkable claims in speech windows, retrieves the relevant official rule, and a 4-bit 7B model may cite only retrieved rules; the verdict (supported, contradicted, or not covered, with citation) is derived in code from the claim and the rule the model quotes. Evaluated on traffic stops and medical visits, with ablations for retrieval and for code-derived verdicts.
+15. **System or model described:** CLAIMGATE; 4-bit 7B-parameter language model on an 8 GB consumer GPU; median feedback 1.86 s after a speech window closes; no audio leaves the device.
+16. **Dataset(s) used:** Real official rule text (5,742 Florida and Texas statute subsections; CDC, FDA and MedlinePlus guidance), real transcripts, live speech, and author-written gold-labelled claims. Held-out sets: 141 traffic-stop claims, 148 allergy claims, 30 everyday sentences as an off-topic test.
+17. **Dataset construction and labelling:** Gold claims are author-written; transcripts and rule text are real. Label provenance for the held-out claims is the authors' own labelling, not independently adjudicated in the text read.
+18. **Evaluation split:** Held-out claims, as reported; the split construction is not described in the text read.
+19. **Metrics and metric definitions:** Accuracy, serious errors (a true claim called false or the reverse), claim-gate pass rate, coverage and risk in the summary table.
+20. **Threshold, abstention and decision rule:** Fail towards silence: exits in the pipeline make the system fall silent or abstain instead of guessing. The verdict label is mapped in code from the quoted rule; invented citations are made impossible by a grammar-enforced rule enum in the verifier prompt version described.
+21. **Headline results (as reported):** On 141 held-out traffic-stop claims, 80.1% accuracy; serious errors cut from 20 to 5 against the same model without retrieval, and deriving the verdict in code alone cuts serious errors from 13 to 5 at no cost to accuracy. Full system coverage 0.72, risk 0.049 in the summary table. Claim gate passes 95.7% of held-out claims and rejects all 30 everyday sentences. On 148 allergy claims, 87.8% accuracy with 5 serious errors, against 20 without retrieval.
+22. **Source of each headline result:** Abstract (arXiv page read in full) and the figures and tables summary in the publisher summary read.
+23. **Calibration results and method:** None reported in the text read.
+24. **Abstention and selective prediction results:** Fail-to-silence is the central design: silence and the not-covered label are first-class outcomes, and coverage 0.72 at risk 0.049 is reported for the full system rather than accuracy alone.
+25. **Evidence retrieval: method and results:** Retrieval over official rule text only; the model may cite only retrieved rules. Retrieval is the largest single factor in the serious-error reduction (20 to 5); code-derived verdicts add a further reduction on top of a no-code ablation (13 to 5).
+26. **Key points relevant to LAYA:** (Shown, in its own setting) Deriving the verdict in code from a quoted retrieved rule, rather than letting the model state the verdict, cuts serious errors at no accuracy cost, and restricting citations to retrieved sources makes invented citations structurally impossible. (Inference, labelled) This supports LAYA's typed, code-derived decision design for RQ1, and its RQ5 rule that retrieval quality be judged by what the verdict is allowed to rest on, not by retrieval volume.
+27. **Key points non-relevant but notable:** On-device, privacy-preserving verification with a 1.86 s median response on consumer hardware is a deployment pattern the misinformation field rarely reports; latency and hardware are stated, not hidden.
+28. **Authors' stated conclusions:** A checker that fails towards silence, cites only retrieved official rules, and derives its verdict in code is accurate enough for real-time use and far safer than the same model without retrieval.
+29. **Limitations stated by the authors:** Not stated in the text read.
+30. **Limitations identified by the extractor:** Held-out claims are author-written and small (141 and 148); gold labels are the authors' own; the task is spoken rule claims against a closed official corpus, which is far easier to ground than open-web multimodal misinformation; no calibration reporting.
+31. **Funding and conflicts of interest:** Not reported in the text read.
+32. **Code, data and materials availability:** Not stated in the text read.
+33. **Risk of bias and quality appraisal, by domain:** (a) Selection — Some concerns: author-written held-out claims may favour the system's design. (b) Missing data — Some concerns: abstentions are reported as coverage, which is good practice, but the full accounting was not read line by line. (c) Measurement — Low to some concerns: serious error is defined plainly; accuracy denominators are small. (d) Leakage — Some concerns: split construction not described in the text read. (e) Deviations — Some concerns: partial read.
+34. **Overall quality judgement:** Some concerns for its own claims; usable as an RQ1/RQ3/RQ5 design prior only.
+35. **Comparability verdict:** No, not comparable.
+36. **Comparability scoping note:** No dataset, split, metric set, or decision rule is shared with any LAYA result. Nothing from this paper may sit beside a LAYA number.
+37. **Discrepancies and unresolved disagreements:** None found in the text read. Board pass (chair, 2026-11-29): proponent case (code-derived verdict ablation isolates the design effect: 13 to 5 serious errors at no accuracy cost; citations structurally restricted to retrieved rules) against the skeptic case (author-written small held-out sets, closed official corpus, no LAYA benchmark, no calibration). Outcome: Background only, partial extraction declared. Scoped rule recorded: a verdict derived in code from quoted retrieved evidence is a separable safety component, and its effect must be ablated separately from retrieval itself; silence and not-covered are reported outcomes, never dropped from the accounting.

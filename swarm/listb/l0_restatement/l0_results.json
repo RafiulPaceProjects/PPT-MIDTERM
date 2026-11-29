@@ -1,0 +1,482 @@
+{
+ "n_items": 300,
+ "reads": {
+  "stageA": {
+   "P0": {
+    "n": 300,
+    "n_uncertain": 44,
+    "decided_fraction": 0.8533333333333334,
+    "acc_headline": 0.43,
+    "acc_incl_uncertain": 0.5133333333333333,
+    "lost_correct": 25,
+    "lost_correct_pct": 8.333333333333334,
+    "per_class": {
+     "pristine": {
+      "n": 152,
+      "decided_fraction": 0.8355263157894737,
+      "lost_correct": 25,
+      "headline_correct": 0
+     },
+     "falsified": {
+      "n": 148,
+      "decided_fraction": 0.8716216216216216,
+      "lost_correct": 0,
+      "headline_correct": 129
+     }
+    }
+   },
+   "P1A": {
+    "n": 300,
+    "n_uncertain": 56,
+    "decided_fraction": 0.8133333333333334,
+    "acc_headline": 0.45,
+    "acc_incl_uncertain": 0.53,
+    "lost_correct": 24,
+    "lost_correct_pct": 8.0,
+    "per_class": {
+     "pristine": {
+      "n": 152,
+      "decided_fraction": 0.7960526315789473,
+      "lost_correct": 3,
+      "headline_correct": 16
+     },
+     "falsified": {
+      "n": 148,
+      "decided_fraction": 0.831081081081081,
+      "lost_correct": 21,
+      "headline_correct": 119
+     }
+    }
+   },
+   "P2A": {
+    "n": 300,
+    "n_uncertain": 56,
+    "decided_fraction": 0.8133333333333334,
+    "acc_headline": 0.45,
+    "acc_incl_uncertain": 0.53,
+    "lost_correct": 24,
+    "lost_correct_pct": 8.0,
+    "per_class": {
+     "pristine": {
+      "n": 152,
+      "decided_fraction": 0.7960526315789473,
+      "lost_correct": 3,
+      "headline_correct": 16
+     },
+     "falsified": {
+      "n": 148,
+      "decided_fraction": 0.831081081081081,
+      "lost_correct": 21,
+      "headline_correct": 119
+     }
+    }
+   },
+   "P1B": {
+    "n": 300,
+    "n_uncertain": 80,
+    "decided_fraction": 0.7333333333333333,
+    "acc_headline": 0.38,
+    "acc_incl_uncertain": 0.5066666666666667,
+    "lost_correct": 38,
+    "lost_correct_pct": 12.666666666666666,
+    "per_class": {
+     "pristine": {
+      "n": 152,
+      "decided_fraction": 0.7236842105263158,
+      "lost_correct": 4,
+      "headline_correct": 8
+     },
+     "falsified": {
+      "n": 148,
+      "decided_fraction": 0.7432432432432432,
+      "lost_correct": 34,
+      "headline_correct": 106
+     }
+    }
+   }
+  },
+  "stageB": {
+   "P0": {
+    "n": 300,
+    "n_uncertain": 155,
+    "decided_fraction": 0.48333333333333334,
+    "acc_headline": 0.25333333333333335,
+    "acc_incl_uncertain": 0.5166666666666667,
+    "lost_correct": 79,
+    "lost_correct_pct": 26.333333333333332,
+    "per_class": {
+     "pristine": {
+      "n": 152,
+      "decided_fraction": 0.5,
+      "lost_correct": 0,
+      "headline_correct": 76
+     },
+     "falsified": {
+      "n": 148,
+      "decided_fraction": 0.46621621621621623,
+      "lost_correct": 79,
+      "headline_correct": 0
+     }
+    }
+   },
+   "P1A": {
+    "n": 300,
+    "n_uncertain": 6,
+    "decided_fraction": 0.98,
+    "acc_headline": 0.5,
+    "acc_incl_uncertain": 0.5133333333333333,
+    "lost_correct": 4,
+    "lost_correct_pct": 1.3333333333333333,
+    "per_class": {
+     "pristine": {
+      "n": 152,
+      "decided_fraction": 0.9868421052631579,
+      "lost_correct": 0,
+      "headline_correct": 150
+     },
+     "falsified": {
+      "n": 148,
+      "decided_fraction": 0.972972972972973,
+      "lost_correct": 4,
+      "headline_correct": 0
+     }
+    }
+   },
+   "P2A": {
+    "n": 300,
+    "n_uncertain": 6,
+    "decided_fraction": 0.98,
+    "acc_headline": 0.5,
+    "acc_incl_uncertain": 0.5133333333333333,
+    "lost_correct": 4,
+    "lost_correct_pct": 1.3333333333333333,
+    "per_class": {
+     "pristine": {
+      "n": 152,
+      "decided_fraction": 0.9868421052631579,
+      "lost_correct": 0,
+      "headline_correct": 150
+     },
+     "falsified": {
+      "n": 148,
+      "decided_fraction": 0.972972972972973,
+      "lost_correct": 4,
+      "headline_correct": 0
+     }
+    }
+   },
+   "P1B": {
+    "n": 300,
+    "n_uncertain": 0,
+    "decided_fraction": 1.0,
+    "acc_headline": 0.5066666666666667,
+    "acc_incl_uncertain": 0.5066666666666667,
+    "lost_correct": 0,
+    "lost_correct_pct": 0.0,
+    "per_class": {
+     "pristine": {
+      "n": 152,
+      "decided_fraction": 1.0,
+      "lost_correct": 0,
+      "headline_correct": 152
+     },
+     "falsified": {
+      "n": 148,
+      "decided_fraction": 1.0,
+      "lost_correct": 0,
+      "headline_correct": 0
+     }
+    }
+   }
+  },
+  "armW_fitted": {
+   "P0": {
+    "n": 300,
+    "n_uncertain": 16,
+    "decided_fraction": 0.9466666666666667,
+    "acc_headline": 0.49333333333333335,
+    "acc_incl_uncertain": 0.5233333333333333,
+    "lost_correct": 9,
+    "lost_correct_pct": 3.0,
+    "per_class": {
+     "pristine": {
+      "n": 152,
+      "decided_fraction": 0.9473684210526315,
+      "lost_correct": 4,
+      "headline_correct": 13
+     },
+     "falsified": {
+      "n": 148,
+      "decided_fraction": 0.9459459459459459,
+      "lost_correct": 5,
+      "headline_correct": 135
+     }
+    }
+   },
+   "P1A": {
+    "n": 300,
+    "n_uncertain": 63,
+    "decided_fraction": 0.79,
+    "acc_headline": 0.44333333333333336,
+    "acc_incl_uncertain": 0.5566666666666666,
+    "lost_correct": 34,
+    "lost_correct_pct": 11.333333333333334,
+    "per_class": {
+     "pristine": {
+      "n": 152,
+      "decided_fraction": 0.7631578947368421,
+      "lost_correct": 34,
+      "headline_correct": 51
+     },
+     "falsified": {
+      "n": 148,
+      "decided_fraction": 0.8175675675675675,
+      "lost_correct": 0,
+      "headline_correct": 82
+     }
+    }
+   }
+  },
+  "armW_plain": {
+   "P0": {
+    "n": 300,
+    "n_uncertain": 17,
+    "decided_fraction": 0.9433333333333334,
+    "acc_headline": 0.4866666666666667,
+    "acc_incl_uncertain": 0.5233333333333333,
+    "lost_correct": 11,
+    "lost_correct_pct": 3.6666666666666665,
+    "per_class": {
+     "pristine": {
+      "n": 152,
+      "decided_fraction": 0.9407894736842105,
+      "lost_correct": 7,
+      "headline_correct": 10
+     },
+     "falsified": {
+      "n": 148,
+      "decided_fraction": 0.9459459459459459,
+      "lost_correct": 4,
+      "headline_correct": 136
+     }
+    }
+   },
+   "P1A": {
+    "n": 300,
+    "n_uncertain": 30,
+    "decided_fraction": 0.9,
+    "acc_headline": 0.5133333333333333,
+    "acc_incl_uncertain": 0.5566666666666666,
+    "lost_correct": 13,
+    "lost_correct_pct": 4.333333333333333,
+    "per_class": {
+     "pristine": {
+      "n": 152,
+      "decided_fraction": 0.9144736842105263,
+      "lost_correct": 8,
+      "headline_correct": 77
+     },
+     "falsified": {
+      "n": 148,
+      "decided_fraction": 0.8851351351351351,
+      "lost_correct": 5,
+      "headline_correct": 77
+     }
+    }
+   }
+  },
+  "scale_probe": {
+   "P0": {
+    "n": 300,
+    "n_uncertain": 274,
+    "decided_fraction": 0.08666666666666667,
+    "acc_headline": 0.04666666666666667,
+    "acc_incl_uncertain": 0.5,
+    "lost_correct": 136,
+    "lost_correct_pct": 45.333333333333336,
+    "per_class": {
+     "pristine": {
+      "n": 152,
+      "decided_fraction": 0.09210526315789473,
+      "lost_correct": 0,
+      "headline_correct": 2
+     },
+     "falsified": {
+      "n": 148,
+      "decided_fraction": 0.08108108108108109,
+      "lost_correct": 136,
+      "headline_correct": 12
+     }
+    }
+   }
+  }
+ },
+ "legs": {
+  "stageA": {
+   "P0": {
+    "leg1": {
+     "gap_points": 0.0,
+     "pass": true
+    },
+    "leg2": {
+     "lost_correct": 25,
+     "pct": 8.33,
+     "pass": false
+    },
+    "leg3": "not recoverable"
+   },
+   "P1A": {
+    "leg1": {
+     "gap_points": 4.0,
+     "pass": false
+    },
+    "leg2": {
+     "lost_correct": 24,
+     "pct": 8.0,
+     "pass": false
+    },
+    "leg3": "not recoverable"
+   },
+   "P2A": {
+    "leg1": {
+     "gap_points": 4.0,
+     "pass": false
+    },
+    "leg2": {
+     "lost_correct": 24,
+     "pct": 8.0,
+     "pass": false
+    },
+    "leg3": "not recoverable"
+   },
+   "P1B": {
+    "leg1": {
+     "gap_points": 12.0,
+     "pass": false
+    },
+    "leg2": {
+     "lost_correct": 38,
+     "pct": 12.67,
+     "pass": false
+    },
+    "leg3": "not recoverable"
+   }
+  },
+  "stageB": {
+   "P0": {
+    "leg1": {
+     "gap_points": 0.0,
+     "pass": true
+    },
+    "leg2": {
+     "lost_correct": 79,
+     "pct": 26.33,
+     "pass": false
+    },
+    "leg3": "not recoverable"
+   },
+   "P1A": {
+    "leg1": {
+     "gap_points": 49.67,
+     "pass": false
+    },
+    "leg2": {
+     "lost_correct": 4,
+     "pct": 1.33,
+     "pass": false
+    },
+    "leg3": "not recoverable"
+   },
+   "P2A": {
+    "leg1": {
+     "gap_points": 49.67,
+     "pass": false
+    },
+    "leg2": {
+     "lost_correct": 4,
+     "pct": 1.33,
+     "pass": false
+    },
+    "leg3": "not recoverable"
+   },
+   "P1B": {
+    "leg1": {
+     "gap_points": 51.67,
+     "pass": false
+    },
+    "leg2": {
+     "lost_correct": 0,
+     "pct": 0.0,
+     "pass": true
+    },
+    "leg3": "not recoverable"
+   }
+  },
+  "armW_fitted": {
+   "P0": {
+    "leg1": {
+     "gap_points": 0.0,
+     "pass": true
+    },
+    "leg2": {
+     "lost_correct": 9,
+     "pct": 3.0,
+     "pass": false
+    },
+    "leg3": "not recoverable"
+   },
+   "P1A": {
+    "leg1": {
+     "gap_points": 15.67,
+     "pass": false
+    },
+    "leg2": {
+     "lost_correct": 34,
+     "pct": 11.33,
+     "pass": false
+    },
+    "leg3": "not recoverable"
+   }
+  },
+  "armW_plain": {
+   "P0": {
+    "leg1": {
+     "gap_points": 0.0,
+     "pass": true
+    },
+    "leg2": {
+     "lost_correct": 11,
+     "pct": 3.67,
+     "pass": false
+    },
+    "leg3": "not recoverable"
+   },
+   "P1A": {
+    "leg1": {
+     "gap_points": 4.33,
+     "pass": false
+    },
+    "leg2": {
+     "lost_correct": 13,
+     "pct": 4.33,
+     "pass": false
+    },
+    "leg3": "not recoverable"
+   }
+  },
+  "scale_probe": {
+   "P0": {
+    "leg1": {
+     "gap_points": 76.67,
+     "pass": false
+    },
+    "leg2": {
+     "lost_correct": 136,
+     "pct": 45.33,
+     "pass": false
+    },
+    "leg3": "not recoverable"
+   }
+  }
+ }
+}

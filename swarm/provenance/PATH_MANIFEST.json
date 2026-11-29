@@ -1,0 +1,805 @@
+{
+ "title": "Path manifest: every stored prediction file, its probability path, and its score variable",
+ "date": "2026-11-29",
+ "source": "E-D probability-path census (DEEP_IDEA_MATH_PHYSICS_2026-11-29.md, experiment E-D; exp_d_path_census_out.json)",
+ "finding": "8dd39b68 (census); c6ccc90d (the five paths)",
+ "rule": "Citation rule adopted with this manifest: no probability from this study is quoted without its path (P1 to P5) and, where a threshold is involved, its score variable. P4 (re-tempering a stored P1 probability for AUC and ECE reports) and P5 (the fit-space threshold path) store no prediction rows; their artifacts are v2_probe/noul_report.json (P4) and the two fit files (P5), named in the census output.",
+ "n_files": 53,
+ "counts_by_class": {
+  "P1_predict": 28,
+  "P2_training_tempered": 11,
+  "P3_captured_gap": 13,
+  "UNIDENTIFIABLE": 1
+ },
+ "rows_by_class": {
+  "P1_predict": 19913,
+  "P2_training_tempered": 29892,
+  "P3_captured_gap": 2120,
+  "UNIDENTIFIABLE": 210
+ },
+ "total_rows": 52135,
+ "files_naming_own_path": 0,
+ "entries": [
+  {
+   "n": 1,
+   "file": "v2_probe/runs/noul_drilldown/mmf/preds_tune_B.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/mmf/preds_tune_B.jsonl",
+    "v2_probe/runs/noul_drilldown/mmf/preds_tune_B.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 105,
+   "sha256": "013c40674fd94dfab7c17d2c159a64ff629b4b557bba39509e784504ba6997f2",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 2,
+   "file": "v2_probe/preds_stageB_300.jsonl",
+   "all_copies": [
+    "v2_probe/preds_stageB_300.jsonl",
+    "v2_probe/pulled_pod/preds_stageB_300.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 1200,
+   "sha256": "0305b3b0d77c1d7aae41ae18d87d94a2fa33fb741cf13eb1b9743a9867b257b3",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 3,
+   "file": "mainrun_artifacts/data/processed/midterm/baseline_verite_val_v1/paired.predictions.jsonl",
+   "all_copies": [
+    "mainrun_artifacts/data/processed/midterm/baseline_verite_val_v1/paired.predictions.jsonl"
+   ],
+   "path": "P2, the training-side tempered path",
+   "path_class": "P2_training_tempered",
+   "score_variable": "p = softmax(logits / T_qtype) on label-order logits averaged over orders (collect_logits); T_qtype fitted on a calibration split by LBFGS minimizing soft cross-entropy, clamped to [0.1, 10] (metrics_from)",
+   "rows": 1001,
+   "sha256": "044ec45311ddb3078838afcea0c35178c39123aab4dc052ff3f38ec7298304d6",
+   "copies_verified_same_hash": 1,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 4,
+   "file": "v2_probe/preds_calib_stageb.jsonl",
+   "all_copies": [
+    "v2_probe/preds_calib_stageb.jsonl",
+    "v2_probe/pulled_pod/preds_calib_stageb.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 200,
+   "sha256": "04a42ea1312ae66882bfe1099a3d9db1741fe71e0918bed7f99e6717d03966c6",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 5,
+   "file": "v2_probe/verite_out/preds_transfer.jsonl",
+   "all_copies": [
+    "v2_probe/verite_out/preds_transfer.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 200,
+   "sha256": "0519fd74263ea393ceaec2d2affc984dc4474339dc5989f41db7864d687cfeb4",
+   "copies_verified_same_hash": 1,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 6,
+   "file": "v2_probe/runs/noul_drilldown/mmf/preds_tune_S.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/mmf/preds_tune_S.jsonl",
+    "v2_probe/runs/noul_drilldown/mmf/preds_tune_S.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 105,
+   "sha256": "0dfab1a0c8fac8201449b331bb5d0ded5d3bfac63a962b5ebf4ad57c5fe86a6c",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 7,
+   "file": "v2_probe/runs/noul_drilldown/mmf/capture_tune_base.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/mmf/capture_tune_base.jsonl",
+    "v2_probe/runs/noul_drilldown/mmf/capture_tune_base.jsonl"
+   ],
+   "path": "P3, the captured-gap path",
+   "path_class": "P3_captured_gap",
+   "score_variable": "stored gap g = z[1] - z[0] on pre-temperature, permutation-averaged (k = 2) noul logits captured outside predict, with p_T1 = sigmoid(g); scored probability p = sigmoid(g / T), T fitted per variant by selection-set NLL (drill_score2)",
+   "rows": 210,
+   "sha256": "294d1feaccc448c61872d5aea7a75721b2556713ae953082432fa95b4fa6efd3",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 8,
+   "file": "v2_probe/uplift/preds_verite_full_adapted.jsonl",
+   "all_copies": [
+    "v2_probe/uplift/preds_verite_full_adapted.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 1001,
+   "sha256": "30081681fbb2c700fc53ee322936d9bf6c5358b84ba607f0fc2a0bb476c24092",
+   "copies_verified_same_hash": 1,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 9,
+   "file": "v2_probe/runs/noul_drilldown/ncp/preds_probe_B.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/ncp/preds_probe_B.jsonl",
+    "v2_probe/runs/noul_drilldown/ncp/preds_probe_B.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 300,
+   "sha256": "301ea647273f0526c2e1008afc50ac36801144da3839d87f7e866004cbbb1f36",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 10,
+   "file": "mainrun_artifacts/data/processed/midterm/baseline_mmfakebench_val_v1/paired.predictions.jsonl",
+   "all_copies": [
+    "mainrun_artifacts/data/processed/midterm/baseline_mmfakebench_val_v1/paired.predictions.jsonl"
+   ],
+   "path": "P2, the training-side tempered path",
+   "path_class": "P2_training_tempered",
+   "score_variable": "p = softmax(logits / T_qtype) on label-order logits averaged over orders (collect_logits); T_qtype fitted on a calibration split by LBFGS minimizing soft cross-entropy, clamped to [0.1, 10] (metrics_from)",
+   "rows": 1000,
+   "sha256": "33d2e5306cd65fb6575f6c989f48fdba5994cf6c5337cd2067d49fd4958b229f",
+   "copies_verified_same_hash": 1,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 11,
+   "file": "v2_probe/runs/noul_drilldown/ncp/capture_tune_S.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/ncp/capture_tune_S.jsonl",
+    "v2_probe/runs/noul_drilldown/ncp/capture_tune_S.jsonl"
+   ],
+   "path": "P3, the captured-gap path",
+   "path_class": "P3_captured_gap",
+   "score_variable": "stored gap g = z[1] - z[0] on pre-temperature, permutation-averaged (k = 2) noul logits captured outside predict, with p_T1 = sigmoid(g); scored probability p = sigmoid(g / T), T fitted per variant by selection-set NLL (drill_score2)",
+   "rows": 100,
+   "sha256": "472658a17a63ceb2c29442f0286cb6a091bbbc8dd03c8f33bb6b92aa3a06e5ca",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 12,
+   "file": "v2_probe/runs/noul_drilldown/ncp/capture_tune_base.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/ncp/capture_tune_base.jsonl",
+    "v2_probe/runs/noul_drilldown/ncp/capture_tune_base.jsonl"
+   ],
+   "path": "P3, the captured-gap path",
+   "path_class": "P3_captured_gap",
+   "score_variable": "stored gap g = z[1] - z[0] on pre-temperature, permutation-averaged (k = 2) noul logits captured outside predict, with p_T1 = sigmoid(g); scored probability p = sigmoid(g / T), T fitted per variant by selection-set NLL (drill_score2)",
+   "rows": 100,
+   "sha256": "4bed4e6373062316593ef310df09db87bf64c5587afd10adfd243da29766404e",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 13,
+   "file": "v2_probe/preds_calib_wiki.jsonl",
+   "all_copies": [
+    "v2_probe/preds_calib_wiki.jsonl",
+    "v2_probe/pulled_pod/preds_calib_wiki.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 200,
+   "sha256": "5017c08fbd402eac4712de4665a3d964c8182efe05aec7721adec54747fccbe3",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 14,
+   "file": "mainrun_artifacts/data/processed/midterm/trained_newsclippings_val_v1/paired.predictions.jsonl",
+   "all_copies": [
+    "mainrun_artifacts/data/processed/midterm/trained_newsclippings_val_v1/paired.predictions.jsonl"
+   ],
+   "path": "P2, the training-side tempered path",
+   "path_class": "P2_training_tempered",
+   "score_variable": "p = softmax(logits / T_qtype) on label-order logits averaged over orders (collect_logits); T_qtype fitted on a calibration split by LBFGS minimizing soft cross-entropy, clamped to [0.1, 10] (metrics_from)",
+   "rows": 7024,
+   "sha256": "54d9db8a2c6ca3f4a92a42eb926c445f9d5c466f5f2f7c990fabe475405ed946",
+   "copies_verified_same_hash": 1,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 15,
+   "file": "mainrun_artifacts/data/processed/midterm/trained_verite_val_v1/paired.predictions.jsonl",
+   "all_copies": [
+    "mainrun_artifacts/data/processed/midterm/trained_verite_val_v1/paired.predictions.jsonl",
+    "mainrun_artifacts/data/processed/midterm/trained_verite_winner_v1/paired.predictions.jsonl"
+   ],
+   "path": "P2, the training-side tempered path",
+   "path_class": "P2_training_tempered",
+   "score_variable": "p = softmax(logits / T_qtype) on label-order logits averaged over orders (collect_logits); T_qtype fitted on a calibration split by LBFGS minimizing soft cross-entropy, clamped to [0.1, 10] (metrics_from)",
+   "rows": 1001,
+   "sha256": "55652f2af209a3708594a548e112f5f535981add69e8885b22ae3a08904cd2ec",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 16,
+   "file": "v2_probe/runs/noul_drilldown/ncp/preds_tune_S.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/ncp/preds_tune_S.jsonl",
+    "v2_probe/runs/noul_drilldown/ncp/preds_tune_S.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 100,
+   "sha256": "59690aca171a516d8e1d4a8e2b8854b608a780399bfd95db0190f83bf89b79ed",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 17,
+   "file": "v2_probe/uplift/preds_stageb_tune.jsonl",
+   "all_copies": [
+    "v2_probe/uplift/preds_stageb_tune.jsonl",
+    "v2_probe/uplift/pulled_uplift/uplift_out/preds_stageb_tune.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 200,
+   "sha256": "5b4bb9572c5e92610034d48b6d05ca6b3face36112b101e03a556213299abb16",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 18,
+   "file": "v2_probe/runs/noul_drilldown/verite/capture_test_S.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/verite/capture_test_S.jsonl",
+    "v2_probe/runs/noul_drilldown/verite/capture_test_S.jsonl"
+   ],
+   "path": "P3, the captured-gap path",
+   "path_class": "P3_captured_gap",
+   "score_variable": "stored gap g = z[1] - z[0] on pre-temperature, permutation-averaged (k = 2) noul logits captured outside predict, with p_T1 = sigmoid(g); scored probability p = sigmoid(g / T), T fitted per variant by selection-set NLL (drill_score2)",
+   "rows": 200,
+   "sha256": "5c82b2735ddf57e200f82982530d469b20d7eaf88d849e7927c1344181b5df28",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 19,
+   "file": "v2_probe/runs/noul_drilldown/verite/capture_tune_B.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/verite/capture_tune_B.jsonl",
+    "v2_probe/runs/noul_drilldown/verite/capture_tune_B.jsonl"
+   ],
+   "path": "P3, the captured-gap path",
+   "path_class": "P3_captured_gap",
+   "score_variable": "stored gap g = z[1] - z[0] on pre-temperature, permutation-averaged (k = 2) noul logits captured outside predict, with p_T1 = sigmoid(g); scored probability p = sigmoid(g / T), T fitted per variant by selection-set NLL (drill_score2)",
+   "rows": 100,
+   "sha256": "62d14689eba44d4229c2f7b85e166fceb9988daed8359e234edb061b3c648f4a",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 20,
+   "file": "v2_probe/runs/noul_drilldown/verite/preds_tune_S.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/verite/preds_tune_S.jsonl",
+    "v2_probe/runs/noul_drilldown/verite/preds_tune_S.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 100,
+   "sha256": "6662e58afcbaecd2592fae3cc62cdd211e755414422dc4fdb9600b1c54dc92ea",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 21,
+   "file": "mainrun_artifacts/data/processed/midterm/trained_mmfakebench_test_v1/paired.predictions.jsonl",
+   "all_copies": [
+    "mainrun_artifacts/data/processed/midterm/trained_mmfakebench_test_v1/paired.predictions.jsonl"
+   ],
+   "path": "P2, the training-side tempered path",
+   "path_class": "P2_training_tempered",
+   "score_variable": "p = softmax(logits / T_qtype) on label-order logits averaged over orders (collect_logits); T_qtype fitted on a calibration split by LBFGS minimizing soft cross-entropy, clamped to [0.1, 10] (metrics_from)",
+   "rows": 10000,
+   "sha256": "668b9ccd78a2c6a8084200bd3ca96604e382d005f3b70d23b04c271a31f55c71",
+   "copies_verified_same_hash": 1,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 22,
+   "file": "v2_probe/verite_out/preds_base.jsonl",
+   "all_copies": [
+    "v2_probe/verite_out/preds_base.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 200,
+   "sha256": "6a89565f3c6294057d798f6bf931f69f402baeb30abdeba12b1d8315813789c1",
+   "copies_verified_same_hash": 1,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 23,
+   "file": "v2_probe/uplift/preds_verite_full_base.jsonl",
+   "all_copies": [
+    "v2_probe/uplift/preds_verite_full_base.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 1001,
+   "sha256": "6f8db68c80acf2e4053d21d18a5472ae8c8826c6c0136f31c7e5b99e86d258fd",
+   "copies_verified_same_hash": 1,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 24,
+   "file": "v2_probe/runs/noul_drilldown/verite/capture_tune_base.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/verite/capture_tune_base.jsonl",
+    "v2_probe/runs/noul_drilldown/verite/capture_tune_base.jsonl"
+   ],
+   "path": "P3, the captured-gap path",
+   "path_class": "P3_captured_gap",
+   "score_variable": "stored gap g = z[1] - z[0] on pre-temperature, permutation-averaged (k = 2) noul logits captured outside predict, with p_T1 = sigmoid(g); scored probability p = sigmoid(g / T), T fitted per variant by selection-set NLL (drill_score2)",
+   "rows": 100,
+   "sha256": "706bfa82d25bbfaacc9440b839d2a9c12f96b9e47e0b897960fae9dd082d8135",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 25,
+   "file": "v2_probe/runs/noul_drilldown/ncp/capture_tune_B.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/ncp/capture_tune_B.jsonl",
+    "v2_probe/runs/noul_drilldown/ncp/capture_tune_B.jsonl"
+   ],
+   "path": "P3, the captured-gap path",
+   "path_class": "P3_captured_gap",
+   "score_variable": "stored gap g = z[1] - z[0] on pre-temperature, permutation-averaged (k = 2) noul logits captured outside predict, with p_T1 = sigmoid(g); scored probability p = sigmoid(g / T), T fitted per variant by selection-set NLL (drill_score2)",
+   "rows": 100,
+   "sha256": "7338213bfd0ef4fc6eeb2efae79c164701ccdbdddb56c7c7b5c9f20f4bf57015",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 26,
+   "file": "mainrun_artifacts/data/processed/midterm/pack_verite_val_v1/paired.predictions.jsonl",
+   "all_copies": [
+    "mainrun_artifacts/data/processed/midterm/pack_verite_val_v1/paired.predictions.jsonl"
+   ],
+   "path": "P2, the training-side tempered path",
+   "path_class": "P2_training_tempered",
+   "score_variable": "p = softmax(logits / T_qtype) on label-order logits averaged over orders (collect_logits); T_qtype fitted on a calibration split by LBFGS minimizing soft cross-entropy, clamped to [0.1, 10] (metrics_from)",
+   "rows": 1001,
+   "sha256": "741063422cebcd19a823911d2ece216b4a6465a62efd9ad2d3fed2ba7a4a050c",
+   "copies_verified_same_hash": 1,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 27,
+   "file": "v2_probe/runs/noul_drilldown/ncp/preds_tune_B.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/ncp/preds_tune_B.jsonl",
+    "v2_probe/runs/noul_drilldown/ncp/preds_tune_B.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 100,
+   "sha256": "7426930a6fc557995304155cd655e38ea4dfb2cfedfa230f0f67e021a078bb96",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 28,
+   "file": "mainrun_artifacts/data/processed/midterm/trained_mmfakebench_val_v1/paired.predictions.jsonl",
+   "all_copies": [
+    "mainrun_artifacts/data/processed/midterm/trained_mmfakebench_val_v1/paired.predictions.jsonl"
+   ],
+   "path": "P2, the training-side tempered path",
+   "path_class": "P2_training_tempered",
+   "score_variable": "p = softmax(logits / T_qtype) on label-order logits averaged over orders (collect_logits); T_qtype fitted on a calibration split by LBFGS minimizing soft cross-entropy, clamped to [0.1, 10] (metrics_from)",
+   "rows": 1000,
+   "sha256": "7f29e1c046c60b6d534e9fd38079cefcea0652d28600af696ddfc786720106aa",
+   "copies_verified_same_hash": 1,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 29,
+   "file": "mainrun_artifacts/data/processed/midterm/verite_winner_smoke_v1/paired.predictions.jsonl",
+   "all_copies": [
+    "mainrun_artifacts/data/processed/midterm/verite_winner_smoke_v1/paired.predictions.jsonl"
+   ],
+   "path": "P2, the training-side tempered path",
+   "path_class": "P2_training_tempered",
+   "score_variable": "p = softmax(logits / T_qtype) on label-order logits averaged over orders (collect_logits); T_qtype fitted on a calibration split by LBFGS minimizing soft cross-entropy, clamped to [0.1, 10] (metrics_from)",
+   "rows": 12,
+   "sha256": "7ff01d804f549341e7c00cc1f5a7711f1ce81719334618bbece0536488ef63ad",
+   "copies_verified_same_hash": 1,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 30,
+   "file": "v2_probe/verite_out/preds_adapted.jsonl",
+   "all_copies": [
+    "v2_probe/verite_out/preds_adapted.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 200,
+   "sha256": "8703189b5bf547d10c9b8459da84aa56e325aa4618444616ff16d799a2afa741",
+   "copies_verified_same_hash": 1,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 31,
+   "file": "v2_probe/uplift/preds_adapted_r200.jsonl",
+   "all_copies": [
+    "v2_probe/uplift/preds_adapted_r200.jsonl",
+    "v2_probe/uplift/pulled_uplift/verite/preds_adapted_r200.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 200,
+   "sha256": "8d50dcdb47769618386be6ce13540f6292724bffe43aa140deae997a957932dc",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 32,
+   "file": "v2_probe/uplift/preds_adapted245r_tune.jsonl",
+   "all_copies": [
+    "v2_probe/uplift/preds_adapted245r_tune.jsonl",
+    "v2_probe/uplift/pulled_uplift/verite/preds_adapted245r_tune.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 100,
+   "sha256": "8d626d23b37b58e6a98b6e1ba3a3d0feb673bc9aac34a4f83019aa50ed34e49d",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 33,
+   "file": "v2_probe/runs/noul_drilldown/mmf/capture_tune_S.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/mmf/capture_tune_S.jsonl",
+    "v2_probe/runs/noul_drilldown/mmf/capture_tune_S.jsonl"
+   ],
+   "path": "P3, the captured-gap path",
+   "path_class": "P3_captured_gap",
+   "score_variable": "stored gap g = z[1] - z[0] on pre-temperature, permutation-averaged (k = 2) noul logits captured outside predict, with p_T1 = sigmoid(g); scored probability p = sigmoid(g / T), T fitted per variant by selection-set NLL (drill_score2)",
+   "rows": 105,
+   "sha256": "935ee6e9bb1765bd1f667f10556495282458e322f442c71f5038e61c298a6603",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 34,
+   "file": "hub_transfer/run1/inputs/preds_stageA_300.jsonl",
+   "all_copies": [
+    "hub_transfer/run1/inputs/preds_stageA_300.jsonl",
+    "swarm_tests/colab/staging/inputs/preds_stageA_300.jsonl",
+    "v2_probe/preds_stageA_300.jsonl",
+    "v2_probe/pulled_pod/preds_stageA_300.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 1500,
+   "sha256": "9551933d206f0656812c4e2c82052f27cdf5b9730498f691cb5c7bbaf48c8caa",
+   "copies_verified_same_hash": 4,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 35,
+   "file": "v2_probe/verite_out/preds_evidence.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/preds_evidence.jsonl",
+    "v2_probe/verite_out/preds_evidence.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 200,
+   "sha256": "99ba179d6ec8fd5bfb830a8e6b5aa1f382ed42cb712644c2309920c1f075987a",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 36,
+   "file": "hub_transfer/run1/inputs/preds_scale_probe_300.jsonl",
+   "all_copies": [
+    "hub_transfer/run1/inputs/preds_scale_probe_300.jsonl",
+    "swarm_tests/colab/staging/inputs/preds_scale_probe_300.jsonl",
+    "v2_probe/uplift/preds_scale_probe_300.jsonl",
+    "v2_probe/uplift/pulled_uplift/uplift_out/preds_scale_probe_300.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 300,
+   "sha256": "9a775cac5b8dc9295a81017700775be2c50add260561f54acc355f84a2c23d64",
+   "copies_verified_same_hash": 4,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 37,
+   "file": "v2_probe/preds_wiki_300.jsonl",
+   "all_copies": [
+    "v2_probe/preds_wiki_300.jsonl",
+    "v2_probe/pulled_pod/preds_wiki_300.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 600,
+   "sha256": "9ae4fdc5bf4eaa2056a60f8ec24b921b0882f395edbbe29e836fec8b09eda912",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 38,
+   "file": "v2_probe/preds_pilot30.jsonl",
+   "all_copies": [
+    "v2_probe/preds_pilot30.jsonl",
+    "v2_probe/pulled_pod/preds_pilot30.jsonl"
+   ],
+   "path": "unidentifiable (no probability fields)",
+   "path_class": "UNIDENTIFIABLE",
+   "score_variable": "none: the file carries no probability fields",
+   "rows": 210,
+   "sha256": "9afa29bd316449b6430aa8c0c88e5320e95821efcc98b071c9f4a7aab36d364c",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 39,
+   "file": "v2_probe/uplift/preds_verite_full_transfer.jsonl",
+   "all_copies": [
+    "v2_probe/uplift/preds_verite_full_transfer.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 1001,
+   "sha256": "a8ba77bab4e94d74a8593d5103d13944d800158475d897426803bc6126b1f1e1",
+   "copies_verified_same_hash": 1,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 40,
+   "file": "v2_probe/runs/noul_drilldown/ncp/capture_probe_B.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/ncp/capture_probe_B.jsonl",
+    "v2_probe/runs/noul_drilldown/ncp/capture_probe_B.jsonl"
+   ],
+   "path": "P3, the captured-gap path",
+   "path_class": "P3_captured_gap",
+   "score_variable": "stored gap g = z[1] - z[0] on pre-temperature, permutation-averaged (k = 2) noul logits captured outside predict, with p_T1 = sigmoid(g); scored probability p = sigmoid(g / T), T fitted per variant by selection-set NLL (drill_score2)",
+   "rows": 300,
+   "sha256": "ad4c98af4108a9034b9d3159acad6e2d119ec475cda9cb21b051fbbb536178cd",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 41,
+   "file": "v2_probe/runs/noul_drilldown/verite/preds_test_S.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/verite/preds_test_S.jsonl",
+    "v2_probe/runs/noul_drilldown/verite/preds_test_S.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 200,
+   "sha256": "b03dbeafccd537afa9e23778c7f7e9b847c46621387436c06124fef58f40ede1",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 42,
+   "file": "v2_probe/verite_out/preds_adapted490_tune.jsonl",
+   "all_copies": [
+    "v2_probe/verite_out/preds_adapted490_tune.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 100,
+   "sha256": "b30d773f0243e3810bb44d9b669226940e6f7edd8dfdb5774d8812493a8b1412",
+   "copies_verified_same_hash": 1,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 43,
+   "file": "mainrun_artifacts/data/reports/ablation_test_paired.predictions.jsonl",
+   "all_copies": [
+    "mainrun_artifacts/data/reports/ablation_test_paired.predictions.jsonl",
+    "mainrun_stage/ablation_test_paired.predictions.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 10000,
+   "sha256": "be8de10ed938b16d7fcdcbd517ba8bf4439fe2c89191ff51fe86ffa04f30130f",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 44,
+   "file": "mainrun_artifacts/data/processed/midterm/pass2_equivalence_gate_v1/paired.predictions.jsonl",
+   "all_copies": [
+    "mainrun_artifacts/data/processed/midterm/pass2_equivalence_gate_v1/paired.predictions.jsonl"
+   ],
+   "path": "P2, the training-side tempered path",
+   "path_class": "P2_training_tempered",
+   "score_variable": "p = softmax(logits / T_qtype) on label-order logits averaged over orders (collect_logits); T_qtype fitted on a calibration split by LBFGS minimizing soft cross-entropy, clamped to [0.1, 10] (metrics_from)",
+   "rows": 120,
+   "sha256": "c61f538e6391bc37cb7e440851762a3a2cf05a462cf442182fb342c9837c9c8c",
+   "copies_verified_same_hash": 1,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 45,
+   "file": "v2_probe/runs/noul_drilldown/mmf/capture_tune_B.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/mmf/capture_tune_B.jsonl",
+    "v2_probe/runs/noul_drilldown/mmf/capture_tune_B.jsonl"
+   ],
+   "path": "P3, the captured-gap path",
+   "path_class": "P3_captured_gap",
+   "score_variable": "stored gap g = z[1] - z[0] on pre-temperature, permutation-averaged (k = 2) noul logits captured outside predict, with p_T1 = sigmoid(g); scored probability p = sigmoid(g / T), T fitted per variant by selection-set NLL (drill_score2)",
+   "rows": 105,
+   "sha256": "c64fa6972d7614db1c519f406ae7f49fe9a9e1b25324d1389948599b471214d1",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 46,
+   "file": "v2_probe/runs/noul_drilldown/verite/capture_tune_S.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/verite/capture_tune_S.jsonl",
+    "v2_probe/runs/noul_drilldown/verite/capture_tune_S.jsonl"
+   ],
+   "path": "P3, the captured-gap path",
+   "path_class": "P3_captured_gap",
+   "score_variable": "stored gap g = z[1] - z[0] on pre-temperature, permutation-averaged (k = 2) noul logits captured outside predict, with p_T1 = sigmoid(g); scored probability p = sigmoid(g / T), T fitted per variant by selection-set NLL (drill_score2)",
+   "rows": 100,
+   "sha256": "cb573d9f4a1d9e50120f7e4ce9520e19ed01f318733ac3b20005d515b7f2f0cd",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 47,
+   "file": "v2_probe/runs/noul_drilldown/mmf/capture_val_S.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/mmf/capture_val_S.jsonl",
+    "v2_probe/runs/noul_drilldown/mmf/capture_val_S.jsonl"
+   ],
+   "path": "P3, the captured-gap path",
+   "path_class": "P3_captured_gap",
+   "score_variable": "stored gap g = z[1] - z[0] on pre-temperature, permutation-averaged (k = 2) noul logits captured outside predict, with p_T1 = sigmoid(g); scored probability p = sigmoid(g / T), T fitted per variant by selection-set NLL (drill_score2)",
+   "rows": 300,
+   "sha256": "d8e237e431a70fb9798d3cedf647172e1fb8c5eb0a45be8df388f3ac4141af00",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 48,
+   "file": "v2_probe/runs/noul_drilldown/verite/preds_tune_B.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/verite/preds_tune_B.jsonl",
+    "v2_probe/runs/noul_drilldown/verite/preds_tune_B.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 100,
+   "sha256": "df321a7b24f066e4b8ebf683e79c7baabf38c18f71991deb27e01c172ccbc7b6",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 49,
+   "file": "v2_probe/verite_out/preds_adapted245_tune.jsonl",
+   "all_copies": [
+    "v2_probe/verite_out/preds_adapted245_tune.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 100,
+   "sha256": "e0b64b8ddb6d2dc2917b8a596e204b42ceaa180a5396e5896c3783204be96648",
+   "copies_verified_same_hash": 1,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 50,
+   "file": "v2_probe/runs/noul_drilldown/mmf/capture_val_base_G12.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/mmf/capture_val_base_G12.jsonl",
+    "v2_probe/runs/noul_drilldown/mmf/capture_val_base_G12.jsonl"
+   ],
+   "path": "P3, the captured-gap path",
+   "path_class": "P3_captured_gap",
+   "score_variable": "stored gap g = z[1] - z[0] on pre-temperature, permutation-averaged (k = 2) noul logits captured outside predict, with p_T1 = sigmoid(g); scored probability p = sigmoid(g / T), T fitted per variant by selection-set NLL (drill_score2)",
+   "rows": 300,
+   "sha256": "e2cfed77e67ffb6dd9cf1206c29e0dc570560dd35f3bf865c016c781c2800af7",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 51,
+   "file": "mainrun_artifacts/data/processed/midterm/trained_newsclippings_val_v1_serial_partial/paired.predictions.jsonl",
+   "all_copies": [
+    "mainrun_artifacts/data/processed/midterm/trained_newsclippings_val_v1_serial_partial/paired.predictions.jsonl"
+   ],
+   "path": "P2, the training-side tempered path",
+   "path_class": "P2_training_tempered",
+   "score_variable": "p = softmax(logits / T_qtype) on label-order logits averaged over orders (collect_logits); T_qtype fitted on a calibration split by LBFGS minimizing soft cross-entropy, clamped to [0.1, 10] (metrics_from)",
+   "rows": 709,
+   "sha256": "e62d815732e0902b0595a274fc7a2c102424b0b095dfd333bdb53bc794d5c2c0",
+   "copies_verified_same_hash": 1,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 52,
+   "file": "mainrun_artifacts/data/processed/midterm/baseline_newsclippings_val_v1/paired.predictions.jsonl",
+   "all_copies": [
+    "mainrun_artifacts/data/processed/midterm/baseline_newsclippings_val_v1/paired.predictions.jsonl"
+   ],
+   "path": "P2, the training-side tempered path",
+   "path_class": "P2_training_tempered",
+   "score_variable": "p = softmax(logits / T_qtype) on label-order logits averaged over orders (collect_logits); T_qtype fitted on a calibration split by LBFGS minimizing soft cross-entropy, clamped to [0.1, 10] (metrics_from)",
+   "rows": 7024,
+   "sha256": "ef6a8905b69b5ed1d9e0fb1cdecc5daacc1be36c5562efaad3edb9021caf2797",
+   "copies_verified_same_hash": 1,
+   "names_own_path_in_file": false
+  },
+  {
+   "n": 53,
+   "file": "v2_probe/runs/noul_drilldown/mmf/preds_val_S.jsonl",
+   "all_copies": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/mmf/preds_val_S.jsonl",
+    "v2_probe/runs/noul_drilldown/mmf/preds_val_S.jsonl"
+   ],
+   "path": "P1, the predict path",
+   "path_class": "P1_predict",
+   "score_variable": "choice probabilities: softmax over permutation-averaged logits at per-type temperatures forced to 1.0 (stored field: probabilities; argmax stored as predicted_label). fake_probability: the noul question's p[1], at T = 1 equal to sigmoid(z_true - z_false)",
+   "rows": 300,
+   "sha256": "ff0c311dfa7cdea70392735e736579ccadad6cdd0d095aa79bd55820048ffeff",
+   "copies_verified_same_hash": 2,
+   "names_own_path_in_file": false
+  }
+ ]
+}

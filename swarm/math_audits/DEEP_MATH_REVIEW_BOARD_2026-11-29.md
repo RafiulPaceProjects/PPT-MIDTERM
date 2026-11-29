@@ -37,7 +37,7 @@ guards against.
 | 3. Verdict formation (audit_scorer.py, verdict function) | uncertain(i) = [ (choice label = falsified) differs from (q_i >= thr) ]; headline correctness = 1 if label = gold and not uncertain, else 0 | One code path recomputes every stored read; thresholds explicit per stage, never a mutated global | Done. The scorer audit recomputes Stage A and Stage B field by field through audit_scorer.py. The F2 cross-stage bug (thresholds in a mutated global) is the failure this check caught, and the corrected cross-stage P1A delta is +0.0500 with interval [-0.0533, +0.1533] | A read scored under another stage's thresholds and reported as its own |
 | 4. EvidenceGate routing (score_stageb.py, rebuilt in gate_knob.py) | fire(i) = [ top-2 choice margin m_i < knob ] OR [ uncertain(i) at P0 ]; routed items take the evidence arm's row | Rebuild at the registered knob reproduces the stored gated mode field by field; knob sensitivity swept | Done, and the sweep is the finding: fire rate 1.0 at every knob from 0.05 to 0.50 in both stages (GATE_KNOB.md), because the largest P0 margin on the probe is 0.0128 (Stage B) and 0.0064 (Stage A), under the grid's smallest point | A routing rule believed to select items while selecting all of them |
 | 5. Arbitration, the S2.3 flip policy (scalars in gate_knob.py, copied from score_stageb.py) | Passages clustered by token-set Jaccard >= 0.5; agree_scalar = (supports clusters - contradicts clusters) / clusters; a routed flip to pristine is allowed only with a binding cluster whose stance is not contradicts; a flip to falsified only with a binding contradiction or (independent clusters >= 2 AND agree_scalar <= -0.5); a blocked flip becomes uncertain | Flip counts and flip precision reported; the three internal cutoffs (0.5, -0.5, 2) swept or at least priced | Partial. Outcomes are reported (Stage B: 122 flips blocked, 29 allowed; Stage A: 50 blocked, 3 allowed, from the verified rebuild). The cutoffs themselves have never been swept, priced, or registered anywhere | An arbitration layer whose own alphas are invisible because they sit inside a step described as bookkeeping |
-| 6. Calibration fits (stageb_calib_fit.json; CAL-1 in LAYA_FINAL_RECORD.md section 2.3) | Thresholds fitted by balanced accuracy on a 100-item-per-form calibration slice (fit balanced accuracy 0.63 pair-only, 0.58 evidence); temperatures fitted by ECE minimisation on a calibration split (CAL-1 T = 8.4214 on 105 items) | Every fit read back on data that played no part in fitting or selection, on the quantity the fit governs | Partial. Done after the fact, in the fitting-cost ledger (COMPRESSION_FITTING.md): CAL-1 held-out ECE 0.1060 plain against 0.3955 fitted; THR_B's governed numbers priced plain beside fitted. Not done at fit time, and not a gate any fit must pass before its read may headline | A fit that improves its own split and degrades every read it governs, discovered a study later |
+| 6. Calibration fits (stageb_calib_fit.json; CAL-1 in LAYA_FINAL_RECORD.md section 2.3) | Thresholds fitted by balanced accuracy on a 100-item-per-form calibration slice (fit balanced accuracy 0.63 pair-only, 0.58 evidence); temperatures fitted by ECE minimisation on a calibration split (CAL-1 T = 8.4214 on 210 items) | Every fit read back on data that played no part in fitting or selection, on the quantity the fit governs | Partial. Done after the fact, in the fitting-cost ledger (COMPRESSION_FITTING.md): CAL-1 held-out ECE 0.1060 plain against 0.3955 fitted; THR_B's governed numbers priced plain beside fitted. Not done at fit time, and not a gate any fit must pass before its read may headline | A fit that improves its own split and degrades every read it governs, discovered a study later |
 | 7. Scoring (audit_scorer.py acc, boot_delta, coverage_table) | headline = mean of headline correctness; including-uncertain = mean of label correctness ignoring uncertain; selective risk = wrong among decided / decided; accuracy among decided = headline / decided fraction; paired delta interval from 10,000 resamples, seed 20261122 | Stored reads reproduce exactly under the one code path, same seed, same call order | Done for accuracy-family numbers. Missing for ECE: audit_scorer.py contains no ECE implementation, so the study's ECE values (record section 2.3) enter through a path this board could not audit | A calibration claim resting on code nobody can re-run |
 | 8. Reproduction gate (loop-test PRD step 1) | Session read must match stored read: headline within tolerance, uncertain within 2, deviations listed by item | Tolerance at least one item quantum, 1/n; agreement leg stated as a count | Failed as written, repaired in writing. The PRD tolerance was 0.0033, strictly under 1/300 = 0.003333 repeating; the session missed by exactly one item (0.0433 against 0.0467, agreement 297 of 300). The board note's corrected gate (within exactly 1/300 AND agreement at least 297 of 300) is the template every gate below adopts | A gate that fails by construction on any runtime and is then read as evidence about the runtime |
 | 9. Hypothesis legs (FINAL_HYPOTHESIS_2026-11-26.md, R1; Amendment 1) | Leg 1: decided-fraction gap in points against the 2.00 survival line and the graded band; leg 2: lost-correct count against under 1 percent of items; leg 3: delivered selective risk against a stated target, inside its paired resampling interval | On released outputs the legs are exact counts and need no interval; on any leg requiring fresh judging, the margin must clear the re-judging noise floor of 2.1 to 2.4 points (finding 743f3fce, carried in R4) | Partial. Exact-count discipline holds outward. Inward, leg 1's 2.00-point line sits under the noise floor, and leg 2's bar at n = 300 admits at most 2 items (under 1 percent of 300 is under 3 items), less than the deviation count the reproduction attempt produced (3 of 300). Amendment 1 grades leg 1 failures; it does not move either bar | Bars set inside the measurement noise, so a leg fires or clears on jitter and the firing is reported as a property of the system |
@@ -214,7 +214,7 @@ S8 and the CAL-1 rule), overriding the checkpoint's published
 temperatures, with the override provenance-checked on the
 first result. This alpha is stated, registered, and checked:
 the one clean case in the inventory. (b) Fitted temperatures:
-CAL-1's T = 8.4214, fitted by ECE minimisation on a 105-item
+CAL-1's T = 8.4214, fitted by ECE minimisation on a 210-item
 calibration split drawn from the training distribution;
 held-out ECE 0.1060 plain against 0.3955 fitted, a cost of
 0.2899, with the split-half repair at T = 1.65 restoring 0.021
@@ -226,7 +226,7 @@ that no stored read applies. Four steps: (1) claim, a fitted
 temperature controls calibration error; (2) evidence, the one
 fit taken on a different distribution than its read cost 3.7
 times the plain error on the only fully held-out read in the
-ledger; (3) mechanism, ECE minimisation on 105 items fits the
+ledger; (3) mechanism, ECE minimisation on 210 items fits the
 split's bin counts, and a one-parameter fit can still overfit
 when the read distribution shifts; (4) consequence, temperature
 is an alpha whose check exists (held-out ECE) and was run, and
@@ -988,6 +988,16 @@ Recorded in this supplement, not edited in place:
 11. The CAL-1 fit split (105 in the board, 210 in math
     audit 1) and the CAL-1 cost figure (0.2899, computed
     from the uncorrected ECE) flagged (S5).
+12. Correction applied 2026-11-29 under the owner's fix
+    order, closing the first half of item 11: the board's
+    three statements of the CAL-1 fit split (must-check
+    row 6 and section A7, two places) now read 210 items,
+    the value in the run's own calibration.json
+    (n_calib 210, mainrun_artifacts/runs/
+    full_soft_ce_735_calibrated/calibration.json) and in
+    math audit 1. The 105 figure was the tune partition
+    size carried into the wrong sentences. The cost
+    figure's flag in item 11 stands as flagged.
 
 What survives, unchanged: every proposal in charges 3
 and 4 and the accuracy section, every must-check item

@@ -42,7 +42,7 @@ written:
 | K1 | An abstention-accounting instrument (decided fraction, lost-correct, delivered risk) with a measured operating characteristic | F4 constructed controls; F2 self-restatement | no |
 | K2 | Two documented ways a headline is manufactured: abstention collapse (Stage B, Arm W) and fit-space mismatch (tempered rescoring) | record 3.6, 5.3; TEMPERED_RESCORING | yes |
 | K3 | Ranking diagnosis: the decision layer cannot create an ordering the scores lack | autopsy section 6; E3 frozen probe; E4 ranking arms | partly |
-| K4 | Recoverability census: the field's released results cannot be restated | ACQUISITION_CENSUS; K2 declaration | yes, as a negative census |
+| K4 | Desk recoverability census: no per-item releases are documented for the frozen eight-system list | ACQUISITION_CENSUS; F10 human verification; acquisition-window results for any obtainability claim | provisional desk check only |
 
 Section plan: I Introduction. II Related work (selective
 classification, risk-coverage, calibration, preregistration,

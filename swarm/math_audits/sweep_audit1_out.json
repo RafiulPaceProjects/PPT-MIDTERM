@@ -1,0 +1,128 @@
+{
+ "T6_phase3_citation": {
+  "n_capture": 300,
+  "n_preds": 300,
+  "capture_score_line": {
+   "auc": 0.873,
+   "acc_at_tau": 0.7967,
+   "alpha_at_tau": 0.2556,
+   "ece": 0.0713
+  },
+  "stored_capture_line": {
+   "auc": 0.873,
+   "acc_at_tau": 0.7967,
+   "alpha_at_tau": 0.2556,
+   "ece": 0.0713
+  },
+  "preds_column_line": {
+   "auc": 0.8775,
+   "acc_at_tau": 0.8,
+   "alpha_at_tau": 0.3889,
+   "ece": 0.1044
+  },
+  "stored_preds_line": {
+   "auc": 0.8775,
+   "acc_at_tau": 0.8,
+   "alpha_at_tau": 0.3889,
+   "ece": 0.1044
+  }
+ },
+ "T9_g12_drill_intervals_10000": {
+  "n": 300,
+  "variants": {
+   "W1": {
+    "point": -0.1533,
+    "ci95_10000": [
+     -0.2433,
+     -0.06
+    ],
+    "stored_point": -0.1533,
+    "stored_ci95_2000": [
+     -0.2433,
+     -0.0633
+    ],
+    "same_side": true,
+    "point_matches": true
+   },
+   "W2": {
+    "point": -0.1867,
+    "ci95_10000": [
+     -0.2867,
+     -0.0867
+    ],
+    "stored_point": -0.1867,
+    "stored_ci95_2000": [
+     -0.2833,
+     -0.09
+    ],
+    "same_side": true,
+    "point_matches": true
+   },
+   "W3": {
+    "point": -0.2067,
+    "ci95_10000": [
+     -0.31,
+     -0.1033
+    ],
+    "stored_point": -0.2067,
+    "stored_ci95_2000": [
+     -0.3067,
+     -0.11
+    ],
+    "same_side": true,
+    "point_matches": true
+   },
+   "W4": {
+    "point": -0.1267,
+    "ci95_10000": [
+     -0.23,
+     -0.0233
+    ],
+    "stored_point": -0.1267,
+    "stored_ci95_2000": [
+     -0.2267,
+     -0.03
+    ],
+    "same_side": true,
+    "point_matches": true
+   },
+   "W5": {
+    "point": -0.2033,
+    "ci95_10000": [
+     -0.3067,
+     -0.1
+    ],
+    "stored_point": -0.2033,
+    "stored_ci95_2000": [
+     -0.3033,
+     -0.1067
+    ],
+    "same_side": true,
+    "point_matches": true
+   }
+  },
+  "no_verdict_changes_side": true
+ },
+ "T12_test_delta_interval": {
+  "n_pairs": 9999,
+  "winner_macroF1": 0.602,
+  "baseline_macroF1": 0.2037,
+  "point": 0.3983,
+  "ci95": [
+   0.3853,
+   0.4109
+  ],
+  "stored": {
+   "point": 0.3983,
+   "ci95": [
+    0.3853,
+    0.4108
+   ]
+  },
+  "endpoint_deviations": [
+   0.0,
+   0.0001
+  ],
+  "holds": true
+ }
+}

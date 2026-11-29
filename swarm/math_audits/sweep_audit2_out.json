@@ -1,0 +1,245 @@
+{
+ "T14_extended_range_refit": {
+  "stageB_pair_only": {
+   "n": 100,
+   "stored_T": 0.0328,
+   "extended_argmin_T": 0.0333,
+   "extended_argmin_nll": 0.6897,
+   "nll_at_stored_T": 0.6897,
+   "nll_at_0.005": 0.7837,
+   "nll_at_50": 0.6931,
+   "interior_optimum_in_range": true,
+   "wall_claim_holds": false
+  },
+  "stageB_evidence": {
+   "n": 100,
+   "stored_T": 0.03,
+   "extended_argmin_T": 0.0159,
+   "extended_argmin_nll": 0.6877,
+   "nll_at_stored_T": 0.6889,
+   "nll_at_0.005": 0.7107,
+   "nll_at_50": 0.6931,
+   "interior_optimum_in_range": true,
+   "wall_claim_holds": false
+  },
+  "armW_pair_only": {
+   "n": 100,
+   "stored_T": 5.02,
+   "extended_argmin_T": 11.3698,
+   "extended_argmin_nll": 0.6861,
+   "nll_at_stored_T": 0.6962,
+   "nll_at_0.005": 12.1578,
+   "nll_at_50": 0.6904,
+   "interior_optimum_in_range": true,
+   "wall_claim_holds": true
+  },
+  "armW_evidence": {
+   "n": 100,
+   "stored_T": 5.02,
+   "extended_argmin_T": 50.0,
+   "extended_argmin_nll": 0.6984,
+   "nll_at_stored_T": 0.7729,
+   "nll_at_0.005": 15.0839,
+   "nll_at_50": 0.6984,
+   "interior_optimum_in_range": false,
+   "wall_claim_holds": true
+  }
+ },
+ "T15_split_half_threshold_transfer": {
+  "stageB_pair_only": {
+   "n_per_half": [
+    50,
+    50
+   ],
+   "directions": [
+    {
+     "fit_T": 0.03,
+     "fit_thr": 0.5498,
+     "ba_in_sample": 0.68,
+     "ba_fitted_held": 0.58,
+     "ba_plain_held": 0.48,
+     "fitted_beats_plain": true
+    },
+    {
+     "fit_T": 0.4357,
+     "fit_thr": 0.5034,
+     "ba_in_sample": 0.58,
+     "ba_fitted_held": 0.68,
+     "ba_plain_held": 0.52,
+     "fitted_beats_plain": true
+    }
+   ],
+   "operating_point_holds": true
+  },
+  "stageB_evidence": {
+   "n_per_half": [
+    50,
+    50
+   ],
+   "directions": [
+    {
+     "fit_T": 0.03,
+     "fit_thr": 0.51,
+     "ba_in_sample": 0.58,
+     "ba_fitted_held": 0.58,
+     "ba_plain_held": 0.52,
+     "fitted_beats_plain": true
+    },
+    {
+     "fit_T": 0.03,
+     "fit_thr": 0.52,
+     "ba_in_sample": 0.62,
+     "ba_fitted_held": 0.54,
+     "ba_plain_held": 0.5,
+     "fitted_beats_plain": true
+    }
+   ],
+   "operating_point_holds": true
+  },
+  "armW_pair_only": {
+   "n_per_half": [
+    50,
+    50
+   ],
+   "directions": [
+    {
+     "fit_T": 5.02,
+     "fit_thr": 0.5691,
+     "ba_in_sample": 0.62,
+     "ba_fitted_held": 0.56,
+     "ba_plain_held": 0.54,
+     "fitted_beats_plain": true
+    },
+    {
+     "fit_T": 5.02,
+     "fit_thr": 0.6472,
+     "ba_in_sample": 0.6,
+     "ba_fitted_held": 0.58,
+     "ba_plain_held": 0.58,
+     "fitted_beats_plain": false
+    }
+   ],
+   "operating_point_holds": false
+  },
+  "armW_evidence": {
+   "n_per_half": [
+    50,
+    50
+   ],
+   "directions": [
+    {
+     "fit_T": 5.02,
+     "fit_thr": 0.6917,
+     "ba_in_sample": 0.52,
+     "ba_fitted_held": 0.5,
+     "ba_plain_held": 0.48,
+     "fitted_beats_plain": true
+    },
+    {
+     "fit_T": 5.02,
+     "fit_thr": 0.2981,
+     "ba_in_sample": 0.52,
+     "ba_fitted_held": 0.5,
+     "ba_plain_held": 0.4,
+     "fitted_beats_plain": true
+    }
+   ],
+   "operating_point_holds": true
+  }
+ },
+ "T18_artifact_self_consistency": {
+  "stageB_pair_only": {
+   "stored_T": 0.0328,
+   "stored_thr": 0.5456,
+   "reported_ba": 0.63,
+   "recomputed_ba_from_stored_values": 0.63,
+   "matches": true
+  },
+  "stageB_evidence": {
+   "stored_T": 0.03,
+   "stored_thr": 0.52,
+   "reported_ba": 0.58,
+   "recomputed_ba_from_stored_values": 0.55,
+   "matches": false
+  },
+  "armW_pair_only": {
+   "stored_T": 5.02,
+   "stored_thr": 0.5849,
+   "reported_ba": 0.61,
+   "recomputed_ba_from_stored_values": 0.6,
+   "matches": false
+  },
+  "armW_evidence": {
+   "stored_T": 5.02,
+   "stored_thr": 0.2981,
+   "reported_ba": 0.51,
+   "recomputed_ba_from_stored_values": 0.5,
+   "matches": false
+  }
+ },
+ "T19_armW_knob_sweep": {
+  "margin_median": 0.6566000000000001,
+  "margin_max": 0.948,
+  "n_margin_under_0.013": 4,
+  "sweep": {
+   "0.0": {
+    "fired_fitted_uncertain_leg": 16,
+    "fired_plain_uncertain_leg": 17,
+    "margin_leg_only": 0
+   },
+   "0.05": {
+    "fired_fitted_uncertain_leg": 20,
+    "fired_plain_uncertain_leg": 20,
+    "margin_leg_only": 5
+   },
+   "0.1": {
+    "fired_fitted_uncertain_leg": 22,
+    "fired_plain_uncertain_leg": 22,
+    "margin_leg_only": 10
+   },
+   "0.15": {
+    "fired_fitted_uncertain_leg": 26,
+    "fired_plain_uncertain_leg": 25,
+    "margin_leg_only": 15
+   },
+   "0.2": {
+    "fired_fitted_uncertain_leg": 33,
+    "fired_plain_uncertain_leg": 31,
+    "margin_leg_only": 24
+   },
+   "0.25": {
+    "fired_fitted_uncertain_leg": 42,
+    "fired_plain_uncertain_leg": 41,
+    "margin_leg_only": 37
+   },
+   "0.3": {
+    "fired_fitted_uncertain_leg": 47,
+    "fired_plain_uncertain_leg": 46,
+    "margin_leg_only": 42
+   },
+   "0.35": {
+    "fired_fitted_uncertain_leg": 58,
+    "fired_plain_uncertain_leg": 57,
+    "margin_leg_only": 55
+   },
+   "0.4": {
+    "fired_fitted_uncertain_leg": 68,
+    "fired_plain_uncertain_leg": 67,
+    "margin_leg_only": 66
+   },
+   "0.45": {
+    "fired_fitted_uncertain_leg": 75,
+    "fired_plain_uncertain_leg": 75,
+    "margin_leg_only": 74
+   },
+   "0.5": {
+    "fired_fitted_uncertain_leg": 88,
+    "fired_plain_uncertain_leg": 88,
+    "margin_leg_only": 87
+   }
+  },
+  "fire_0.50_minus_0.05_fitted": 68,
+  "working_range_holds": true,
+  "note": "Delivered-risk half untestable at desk: no gated mode is stored for Arm W (wiki_results.json carries per-arm accounting only)."
+ }
+}

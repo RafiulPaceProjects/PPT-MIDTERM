@@ -400,14 +400,14 @@ not replace it.
 - What happened: the Amendment 15 carve as the study built it holds 204 tune items, but the sufficiency race registration and its PRD state exactly 200, and the Colab notebook asserts 200. All 204 were staged.
 - Why: the carve was built first and counted later; the registration froze a round number the build did not match.
 - Solution: none applied yet, on purpose. Picking a 200 subset would invent a selection rule after the fact, so the honest fix is a registration decision: register all 204, or state a rule for 200, before Run 2 scores anything.
-- Status: open. It waits on the owner's registration decision (finding a556613a). Run 2 does not start until it is answered.
+- Status: closed 2026-11-29. The owner decided on 2026-11-29 at 14:10 ET: the race fits on all 204 items. The amendment is filed in writing before any race output exists (swarm_tests/sufficiency-race/AMENDMENT_204_2026-11-29.md), with a descriptive sensitivity refit on the 204 minus the last 4 items by item-ID order; if the winner flips between the two fits, the race result is reported as fit-set-sensitive. Finding a556613a resolved; changes row 71634433-b8af-4468-8d48-8bd244ff4c33.
 
 ## W1 base-provenance question (2026-11-27)
 
 - What happened: the W1 retrain PRD bans substitute bases and names the public thaitea/laya-vision repo as an example of what may not be used. But mainrun_log.md records the original run's base as exactly that repo, "Base checkpoint snapshot (thaitea/laya-vision @ f2fe3c1)", and the downloaded file at that revision matches the repo hash and every value the Run 3 identity gate checks.
 - Why: the PRD line was written to ban look-alike bases and other revisions, but as written it also names the recorded original.
 - Solution: the evidence is assembled in the bundle manifest (log line, revision f2fe3c12cb6d04c59d8a190250bf3fb40fc828dc, matching sha256, matching config), and the gate now rests on that recorded evidence. The owner's word is recorded as the decision to accept the evidence, not as the evidence itself.
-- Status: open. It waits on Rafiul's confirmation of that reading before Run 3 relies on it (finding f014ad3e).
+- Status: closed 2026-11-29. The owner decided on 2026-11-29 at 14:10 ET: thaitea/laya-vision @ f2fe3c1 is accepted as the original base on the recorded evidence (the mainrun_log.md line, the full sha256 verified in the JupyterHub pod today on the 804,696,880 byte file, the config match, and trainable count 114,728,323). Run 3 output is named "recipe-recovered from the recorded base", per plan v2. Finding f014ad3e resolved; changes row 69ee9c8d-31e5-4f7e-b0a1-de0725347ad2.
 
 ## Dest-map basename flattening bug (2026-11-27)
 

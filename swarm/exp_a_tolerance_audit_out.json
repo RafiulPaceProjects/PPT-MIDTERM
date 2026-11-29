@@ -1,0 +1,225 @@
+{
+ "n_bars": 17,
+ "n_sub_quantum": 1,
+ "n_non_integer": 7,
+ "n_inside_floor": 10,
+ "n_flagged_any": 14,
+ "rows": [
+  {
+   "name": "Loop PRD reproduction tolerance, headline",
+   "source": "swarm_tests/loop-test/PRD.md step 1",
+   "n": 300,
+   "items": 0.99,
+   "distance_items": null,
+   "flags": [
+    "SUB_QUANTUM",
+    "NON_INTEGER",
+    "INSIDE_FLOOR"
+   ],
+   "note": "stated 'within one item (0.0033)'; 0.0033 x 300 = 0.99 items"
+  },
+  {
+   "name": "Loop PRD reproduction tolerance, uncertain count",
+   "source": "swarm_tests/loop-test/PRD.md step 1",
+   "n": 300,
+   "items": 2.0,
+   "distance_items": null,
+   "flags": [
+    "INSIDE_FLOOR"
+   ],
+   "note": "uncertain count within 2"
+  },
+  {
+   "name": "Board corrected gate, headline (board note 2026-11-29)",
+   "source": "BOARD_NOTE_GATE_TOLERANCE_2026-11-29.md",
+   "n": 300,
+   "items": 1.0,
+   "distance_items": null,
+   "flags": [
+    "INSIDE_FLOOR"
+   ],
+   "note": "within exactly 1/300; quantum-clean, written after the failure"
+  },
+  {
+   "name": "Board corrected gate, agreement (board note 2026-11-29)",
+   "source": "BOARD_NOTE_GATE_TOLERANCE_2026-11-29.md",
+   "n": 300,
+   "items": 3.0,
+   "distance_items": null,
+   "flags": [
+    "INSIDE_FLOOR"
+   ],
+   "note": "agreement at least 297 of 300 allows 3 deviations"
+  },
+  {
+   "name": "Leg 1 survival line, 2.00 points",
+   "source": "FINAL_HYPOTHESIS_2026-11-26.md leg 1; Amendment 1 zone A edge",
+   "n": 300,
+   "items": 6.0,
+   "distance_items": null,
+   "flags": [
+    "INSIDE_FLOOR"
+   ],
+   "note": "board must-check row 9: sits under the 2.1 to 2.4 point floor"
+  },
+  {
+   "name": "Leg 1 band lower edge, 12.00 points",
+   "source": "FINAL_HYPOTHESIS_AMENDMENT_1_2026-11-29.md",
+   "n": 300,
+   "items": 36.0,
+   "distance_items": null,
+   "flags": [],
+   "note": "largest ordinary-arm gap, Stage A P1B"
+  },
+  {
+   "name": "Leg 1 band collapse edge, 15.67 points",
+   "source": "FINAL_HYPOTHESIS_AMENDMENT_1_2026-11-29.md",
+   "n": 300,
+   "items": 47.01,
+   "distance_items": null,
+   "flags": [
+    "NON_INTEGER"
+   ],
+   "note": "smallest collapse gap, Arm W fitted; 47 items is 15.6667 points"
+  },
+  {
+   "name": "Leg 2 bar, under 1 percent of items",
+   "source": "FINAL_HYPOTHESIS_2026-11-26.md leg 2; Amendment 1 item 4",
+   "n": 300,
+   "items": 2.0,
+   "distance_items": null,
+   "flags": [
+    "INSIDE_FLOOR"
+   ],
+   "note": "under 1 percent of 300 is under 3 items, admits at most 2"
+  },
+  {
+   "name": "H-H leg 1, pass-2 uncertain below 137",
+   "source": "swarm_tests/loop-test/PRD.md legs",
+   "n": 300,
+   "items": 137.0,
+   "distance_items": 137.0,
+   "flags": [],
+   "note": "count line; the stored pass-1 count is 274, so the leg requires a movement of 137 items"
+  },
+  {
+   "name": "H-H leg 2, pass-2 headline above pass 1 (point leg)",
+   "source": "swarm_tests/loop-test/PRD.md legs",
+   "n": 300,
+   "items": 14.01,
+   "distance_items": 1.0,
+   "flags": [
+    "NON_INTEGER",
+    "INSIDE_FLOOR"
+   ],
+   "note": "the stored pass-1 headline is 14 items (0.0467 is its rounded decimal); the point leg is crossed by a 1-item lift, distance to line 1 item; the paired interval leg is registered beside it"
+  },
+  {
+   "name": "H-H leg 3, including-uncertain at or above 0.5000",
+   "source": "swarm_tests/loop-test/PRD.md legs",
+   "n": 300,
+   "items": 150.0,
+   "distance_items": 0.0,
+   "flags": [
+    "INSIDE_FLOOR"
+   ],
+   "note": "the stored pass-1 value is exactly 0.5000 (150 items): the leg requires holding a value that sits on its line, distance to line 0 items"
+  },
+  {
+   "name": "H-H leg 4, falsified headline at or above 0.0811",
+   "source": "swarm_tests/loop-test/PRD.md legs",
+   "n": 148,
+   "items": 12.0028,
+   "distance_items": 0.0,
+   "flags": [
+    "NON_INTEGER",
+    "DISTANCE_ZERO_FLOOR_UNMEASURED"
+   ],
+   "note": "the stored pass-1 falsified headline is exactly 12 of 148 (0.0811 is its rounded decimal): distance to line 0 items at n = 148, where the jitter floor is unmeasured"
+  },
+  {
+   "name": "H-H strong form, headline at or above 0.4300",
+   "source": "swarm_tests/loop-test/PRD.md legs",
+   "n": 300,
+   "items": 129.0,
+   "distance_items": 115.0,
+   "flags": [],
+   "note": "129 items; the stored pass-1 headline is 14 items, so the leg requires a movement of 115 items"
+  },
+  {
+   "name": "W1 retrain smoke band, tune macro-F1 within 0.05",
+   "source": "swarm_tests/w1-retrain/PRD.md step 4",
+   "n": 105,
+   "items": 5.25,
+   "distance_items": null,
+   "flags": [
+    "NON_INTEGER"
+   ],
+   "note": "macro-F1 is not a count proportion; math audit 3: the accuracy gap inside the band was exactly 4 items"
+  },
+  {
+   "name": "Sufficiency race tie, curves within 0.005 accuracy",
+   "source": "swarm_tests/sufficiency-race/PRD.md kill conditions",
+   "n": 300,
+   "items": 1.5,
+   "distance_items": null,
+   "flags": [
+    "NON_INTEGER",
+    "INSIDE_FLOOR"
+   ],
+   "note": "0.005 x 300 = 1.5 items at every grid point 0.25 to 0.75"
+  },
+  {
+   "name": "Sufficiency race tie, top-quartile overlap above 0.95",
+   "source": "swarm_tests/sufficiency-race/PRD.md kill conditions",
+   "n": 75,
+   "items": 71.25,
+   "distance_items": null,
+   "flags": [
+    "NON_INTEGER"
+   ],
+   "note": "quartile set is 75 items; 0.95 x 75 = 71.25 items"
+  },
+  {
+   "name": "Ranking Gate 2 as first written, worsening over 3 of 300",
+   "source": "swarm_tests/ranking-fix/RANKING_FIX_REGISTRATION.md sec. 5",
+   "n": 300,
+   "items": 3.0,
+   "distance_items": null,
+   "flags": [
+    "INSIDE_FLOOR"
+   ],
+   "note": "errata of 2026-11-29 tightened to over 2 of 300; both versions sit inside the floor"
+  }
+ ],
+ "thresholds_out_of_species": [
+  [
+   "THR_A 0.5 / 0.5",
+   "registered plain thresholds, probability space"
+  ],
+  [
+   "THR_B 0.5456 / 0.52",
+   "fitted, tempered space, applied raw (P5)"
+  ],
+  [
+   "THR_W 0.5849 / 0.2981",
+   "fitted, tempered space, applied raw (P5)"
+  ],
+  [
+   "Phase 3 tau 0.65",
+   "on the captured-gap score, P3"
+  ],
+  [
+   "EvidenceGate margin knob 0.20",
+   "grid 0.05 to 0.50; every probe margin sits under 0.0128, so the knob range never meets the data"
+  ],
+  [
+   "Ranking Gate 1 line, AUC 0.70",
+   "AUC species; its interval legs carry the bar, not an item count"
+  ],
+  [
+   "Gated-mode target risk 0.40",
+   "stated target (draft registration), a target, not a tolerance"
+  ]
+ ]
+}

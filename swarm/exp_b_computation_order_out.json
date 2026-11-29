@@ -1,0 +1,284 @@
+{
+ "auc_reads": [
+  {
+   "name": "Stage A P0 probe",
+   "n": 300,
+   "recorded": 0.516,
+   "variants": {
+    "A_mean_full_halfeven": 0.516,
+    "B_roundfirst_halfup": 0.516,
+    "C_pooled": 0.5089,
+    "D_mean_full_halfup": 0.516
+   },
+   "per_class": {
+    "falsified": 0.516,
+    "pristine": 0.516
+   },
+   "moves": true
+  },
+  {
+   "name": "Scale probe P0",
+   "n": 300,
+   "recorded": 0.5164,
+   "variants": {
+    "A_mean_full_halfeven": 0.5164,
+    "B_roundfirst_halfup": 0.5164,
+    "C_pooled": 0.5017,
+    "D_mean_full_halfup": 0.5164
+   },
+   "per_class": {
+    "falsified": 0.5164,
+    "pristine": 0.5164
+   },
+   "moves": true
+  },
+  {
+   "name": "MMFakeBench winner validation",
+   "n": 1000,
+   "recorded": 0.9303,
+   "variants": {
+    "A_mean_full_halfeven": 0.9302,
+    "B_roundfirst_halfup": 0.9303,
+    "C_pooled": 0.9399,
+    "D_mean_full_halfup": 0.9302
+   },
+   "per_class": {
+    "mismatch": 0.8875,
+    "original": 0.9052,
+    "textual_veracity_distortion": 0.9778,
+    "visual_veracity_distortion": 0.9505
+   },
+   "moves": true
+  },
+  {
+   "name": "MMFakeBench winner test",
+   "n": 9999,
+   "recorded": 0.8372,
+   "variants": {
+    "A_mean_full_halfeven": 0.8372,
+    "B_roundfirst_halfup": 0.8372,
+    "C_pooled": 0.8596,
+    "D_mean_full_halfup": 0.8372
+   },
+   "per_class": {
+    "mismatch": 0.74,
+    "original": 0.7709,
+    "textual_veracity_distortion": 0.9397,
+    "visual_veracity_distortion": 0.8983
+   },
+   "moves": true
+  },
+  {
+   "name": "MMFakeBench baseline validation",
+   "n": 1000,
+   "recorded": 0.5755,
+   "variants": {
+    "A_mean_full_halfeven": 0.5755,
+    "B_roundfirst_halfup": 0.5755,
+    "C_pooled": 0.5196,
+    "D_mean_full_halfup": 0.5755
+   },
+   "per_class": {
+    "mismatch": 0.5564,
+    "original": 0.4222,
+    "textual_veracity_distortion": 0.6243,
+    "visual_veracity_distortion": 0.6992
+   },
+   "moves": true
+  },
+  {
+   "name": "VERITE base",
+   "n": 200,
+   "recorded": 0.4723,
+   "variants": {
+    "A_mean_full_halfeven": 0.4723,
+    "B_roundfirst_halfup": 0.4723,
+    "C_pooled": 0.4793,
+    "D_mean_full_halfup": 0.4723
+   },
+   "per_class": {
+    "miscaptioned": 0.5208,
+    "out-of-context": 0.4351,
+    "true": 0.4609
+   },
+   "moves": true
+  },
+  {
+   "name": "VERITE transfer",
+   "n": 200,
+   "recorded": 0.4818,
+   "variants": {
+    "A_mean_full_halfeven": 0.4818,
+    "B_roundfirst_halfup": 0.4818,
+    "C_pooled": 0.4839,
+    "D_mean_full_halfup": 0.4818
+   },
+   "per_class": {
+    "miscaptioned": 0.5932,
+    "out-of-context": 0.392,
+    "true": 0.4603
+   },
+   "moves": true
+  },
+  {
+   "name": "VERITE evidence",
+   "n": 200,
+   "recorded": 0.5114,
+   "variants": {
+    "A_mean_full_halfeven": 0.5114,
+    "B_roundfirst_halfup": 0.5114,
+    "C_pooled": 0.5105,
+    "D_mean_full_halfup": 0.5114
+   },
+   "per_class": {
+    "miscaptioned": 0.57,
+    "out-of-context": 0.4692,
+    "true": 0.4949
+   },
+   "moves": true
+  },
+  {
+   "name": "VERITE adapted",
+   "n": 200,
+   "recorded": 0.4762,
+   "variants": {
+    "A_mean_full_halfeven": 0.4762,
+    "B_roundfirst_halfup": 0.4762,
+    "C_pooled": 0.4795,
+    "D_mean_full_halfup": 0.4762
+   },
+   "per_class": {
+    "miscaptioned": 0.5801,
+    "out-of-context": 0.381,
+    "true": 0.4674
+   },
+   "moves": true
+  }
+ ],
+ "screen_auc_reads": [
+  {
+   "name": "noul screen stageA pair_only",
+   "n": 300,
+   "recorded": 0.5911,
+   "half_even": 0.5911,
+   "half_up": 0.5911,
+   "moves": false
+  },
+  {
+   "name": "noul screen stageA evidence",
+   "n": 300,
+   "recorded": 0.5819,
+   "half_even": 0.5819,
+   "half_up": 0.5819,
+   "moves": false
+  },
+  {
+   "name": "noul screen stageB pair_only",
+   "n": 300,
+   "recorded": 0.5917,
+   "half_even": 0.5917,
+   "half_up": 0.5917,
+   "moves": false
+  },
+  {
+   "name": "noul screen stageB evidence",
+   "n": 300,
+   "recorded": 0.5798,
+   "half_even": 0.5798,
+   "half_up": 0.5798,
+   "moves": false
+  }
+ ],
+ "ece_reads": [
+  {
+   "name": "noul ECE stageA pair_only",
+   "n": 300,
+   "recorded": 0.0131,
+   "variants": {
+    "intbin": 0.0131,
+    "rangebin": 0.0131,
+    "equalmass": 0.103
+   },
+   "moves": true
+  },
+  {
+   "name": "noul ECE stageA evidence",
+   "n": 300,
+   "recorded": 0.0542,
+   "variants": {
+    "intbin": 0.0542,
+    "rangebin": 0.0542,
+    "equalmass": 0.0984
+   },
+   "moves": true
+  },
+  {
+   "name": "noul ECE stageB pair_only",
+   "n": 300,
+   "recorded": 0.0182,
+   "variants": {
+    "intbin": 0.0182,
+    "rangebin": 0.0182,
+    "equalmass": 0.1126
+   },
+   "moves": true
+  },
+  {
+   "name": "noul ECE stageB evidence",
+   "n": 300,
+   "recorded": 0.0425,
+   "variants": {
+    "intbin": 0.0425,
+    "rangebin": 0.0425,
+    "equalmass": 0.0927
+   },
+   "moves": true
+  },
+  {
+   "name": "CAL-1 held-out raw ECE",
+   "n": 1000,
+   "recorded": 0.1056,
+   "variants": {
+    "intbin": 0.106,
+    "rangebin": 0.106,
+    "equalmass": 0.1048
+   },
+   "moves": true,
+   "note": "recorded raw value is the finding's 0.1056; the stored metrics value is 0.1060 (math audit 1, Flag 3)"
+  },
+  {
+   "name": "CAL-1 held-out tempered ECE (T=8.4214)",
+   "n": 1000,
+   "recorded": 0.3955,
+   "variants": {
+    "intbin": 0.3955,
+    "rangebin": 0.3955,
+    "equalmass": 0.3955
+   },
+   "moves": false,
+   "note": "recorded from the CAL-1 finding as carried in the final record"
+  }
+ ],
+ "summary": {
+  "n_auc_reads": 9,
+  "n_screen_reads": 4,
+  "n_ece_reads": 6,
+  "n_moving": 14,
+  "moving_names": [
+   "Stage A P0 probe",
+   "Scale probe P0",
+   "MMFakeBench winner validation",
+   "MMFakeBench winner test",
+   "MMFakeBench baseline validation",
+   "VERITE base",
+   "VERITE transfer",
+   "VERITE evidence",
+   "VERITE adapted",
+   "noul ECE stageA pair_only",
+   "noul ECE stageA evidence",
+   "noul ECE stageB pair_only",
+   "noul ECE stageB evidence",
+   "CAL-1 held-out raw ECE"
+  ]
+ }
+}

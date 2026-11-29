@@ -1,0 +1,490 @@
+{
+ "n_unique_files": 53,
+ "counts_by_class": {
+  "P1_predict": 28,
+  "P2_training_tempered": 11,
+  "P3_captured_gap": 13,
+  "UNIDENTIFIABLE": 1
+ },
+ "rows_by_class": {
+  "P1_predict": 19913,
+  "P2_training_tempered": 29892,
+  "P3_captured_gap": 2120,
+  "UNIDENTIFIABLE": 210
+ },
+ "n_files_naming_own_path": 0,
+ "share_naming_own_path": 0.0,
+ "p4_artifacts": [
+  "v2_probe/noul_report.json (report, no prediction rows)"
+ ],
+ "p5_artifacts": [
+  "v2_probe/stageb_calib_fit.json",
+  "v2_probe/wiki_calib_fit.json",
+  "(fit files; P5 stores no predictions, its reads live in result files)"
+ ],
+ "files": [
+  {
+   "class": "P1_predict",
+   "rows": 105,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/mmf/preds_tune_B.jsonl",
+    "v2_probe/runs/noul_drilldown/mmf/preds_tune_B.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 1200,
+   "paths": [
+    "v2_probe/preds_stageB_300.jsonl",
+    "v2_probe/pulled_pod/preds_stageB_300.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P2_training_tempered",
+   "rows": 1001,
+   "paths": [
+    "mainrun_artifacts/data/processed/midterm/baseline_verite_val_v1/paired.predictions.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 200,
+   "paths": [
+    "v2_probe/preds_calib_stageb.jsonl",
+    "v2_probe/pulled_pod/preds_calib_stageb.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 200,
+   "paths": [
+    "v2_probe/verite_out/preds_transfer.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 105,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/mmf/preds_tune_S.jsonl",
+    "v2_probe/runs/noul_drilldown/mmf/preds_tune_S.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P3_captured_gap",
+   "rows": 210,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/mmf/capture_tune_base.jsonl",
+    "v2_probe/runs/noul_drilldown/mmf/capture_tune_base.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 1001,
+   "paths": [
+    "v2_probe/uplift/preds_verite_full_adapted.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 300,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/ncp/preds_probe_B.jsonl",
+    "v2_probe/runs/noul_drilldown/ncp/preds_probe_B.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P2_training_tempered",
+   "rows": 1000,
+   "paths": [
+    "mainrun_artifacts/data/processed/midterm/baseline_mmfakebench_val_v1/paired.predictions.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P3_captured_gap",
+   "rows": 100,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/ncp/capture_tune_S.jsonl",
+    "v2_probe/runs/noul_drilldown/ncp/capture_tune_S.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P3_captured_gap",
+   "rows": 100,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/ncp/capture_tune_base.jsonl",
+    "v2_probe/runs/noul_drilldown/ncp/capture_tune_base.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 200,
+   "paths": [
+    "v2_probe/preds_calib_wiki.jsonl",
+    "v2_probe/pulled_pod/preds_calib_wiki.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P2_training_tempered",
+   "rows": 7024,
+   "paths": [
+    "mainrun_artifacts/data/processed/midterm/trained_newsclippings_val_v1/paired.predictions.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P2_training_tempered",
+   "rows": 1001,
+   "paths": [
+    "mainrun_artifacts/data/processed/midterm/trained_verite_val_v1/paired.predictions.jsonl",
+    "mainrun_artifacts/data/processed/midterm/trained_verite_winner_v1/paired.predictions.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 100,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/ncp/preds_tune_S.jsonl",
+    "v2_probe/runs/noul_drilldown/ncp/preds_tune_S.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 200,
+   "paths": [
+    "v2_probe/uplift/preds_stageb_tune.jsonl",
+    "v2_probe/uplift/pulled_uplift/uplift_out/preds_stageb_tune.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P3_captured_gap",
+   "rows": 200,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/verite/capture_test_S.jsonl",
+    "v2_probe/runs/noul_drilldown/verite/capture_test_S.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P3_captured_gap",
+   "rows": 100,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/verite/capture_tune_B.jsonl",
+    "v2_probe/runs/noul_drilldown/verite/capture_tune_B.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 100,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/verite/preds_tune_S.jsonl",
+    "v2_probe/runs/noul_drilldown/verite/preds_tune_S.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P2_training_tempered",
+   "rows": 10000,
+   "paths": [
+    "mainrun_artifacts/data/processed/midterm/trained_mmfakebench_test_v1/paired.predictions.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 200,
+   "paths": [
+    "v2_probe/verite_out/preds_base.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 1001,
+   "paths": [
+    "v2_probe/uplift/preds_verite_full_base.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P3_captured_gap",
+   "rows": 100,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/verite/capture_tune_base.jsonl",
+    "v2_probe/runs/noul_drilldown/verite/capture_tune_base.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P3_captured_gap",
+   "rows": 100,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/ncp/capture_tune_B.jsonl",
+    "v2_probe/runs/noul_drilldown/ncp/capture_tune_B.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P2_training_tempered",
+   "rows": 1001,
+   "paths": [
+    "mainrun_artifacts/data/processed/midterm/pack_verite_val_v1/paired.predictions.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 100,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/ncp/preds_tune_B.jsonl",
+    "v2_probe/runs/noul_drilldown/ncp/preds_tune_B.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P2_training_tempered",
+   "rows": 1000,
+   "paths": [
+    "mainrun_artifacts/data/processed/midterm/trained_mmfakebench_val_v1/paired.predictions.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P2_training_tempered",
+   "rows": 12,
+   "paths": [
+    "mainrun_artifacts/data/processed/midterm/verite_winner_smoke_v1/paired.predictions.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 200,
+   "paths": [
+    "v2_probe/verite_out/preds_adapted.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 200,
+   "paths": [
+    "v2_probe/uplift/preds_adapted_r200.jsonl",
+    "v2_probe/uplift/pulled_uplift/verite/preds_adapted_r200.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 100,
+   "paths": [
+    "v2_probe/uplift/preds_adapted245r_tune.jsonl",
+    "v2_probe/uplift/pulled_uplift/verite/preds_adapted245r_tune.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P3_captured_gap",
+   "rows": 105,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/mmf/capture_tune_S.jsonl",
+    "v2_probe/runs/noul_drilldown/mmf/capture_tune_S.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 1500,
+   "paths": [
+    "hub_transfer/run1/inputs/preds_stageA_300.jsonl",
+    "swarm_tests/colab/staging/inputs/preds_stageA_300.jsonl",
+    "v2_probe/preds_stageA_300.jsonl",
+    "v2_probe/pulled_pod/preds_stageA_300.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 200,
+   "paths": [
+    "v2_probe/pulled_pod/preds_evidence.jsonl",
+    "v2_probe/verite_out/preds_evidence.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 300,
+   "paths": [
+    "hub_transfer/run1/inputs/preds_scale_probe_300.jsonl",
+    "swarm_tests/colab/staging/inputs/preds_scale_probe_300.jsonl",
+    "v2_probe/uplift/preds_scale_probe_300.jsonl",
+    "v2_probe/uplift/pulled_uplift/uplift_out/preds_scale_probe_300.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 600,
+   "paths": [
+    "v2_probe/preds_wiki_300.jsonl",
+    "v2_probe/pulled_pod/preds_wiki_300.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "UNIDENTIFIABLE",
+   "rows": 210,
+   "paths": [
+    "v2_probe/preds_pilot30.jsonl",
+    "v2_probe/pulled_pod/preds_pilot30.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 1001,
+   "paths": [
+    "v2_probe/uplift/preds_verite_full_transfer.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P3_captured_gap",
+   "rows": 300,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/ncp/capture_probe_B.jsonl",
+    "v2_probe/runs/noul_drilldown/ncp/capture_probe_B.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 200,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/verite/preds_test_S.jsonl",
+    "v2_probe/runs/noul_drilldown/verite/preds_test_S.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 100,
+   "paths": [
+    "v2_probe/verite_out/preds_adapted490_tune.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 10000,
+   "paths": [
+    "mainrun_artifacts/data/reports/ablation_test_paired.predictions.jsonl",
+    "mainrun_stage/ablation_test_paired.predictions.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P2_training_tempered",
+   "rows": 120,
+   "paths": [
+    "mainrun_artifacts/data/processed/midterm/pass2_equivalence_gate_v1/paired.predictions.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P3_captured_gap",
+   "rows": 105,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/mmf/capture_tune_B.jsonl",
+    "v2_probe/runs/noul_drilldown/mmf/capture_tune_B.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P3_captured_gap",
+   "rows": 100,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/verite/capture_tune_S.jsonl",
+    "v2_probe/runs/noul_drilldown/verite/capture_tune_S.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P3_captured_gap",
+   "rows": 300,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/mmf/capture_val_S.jsonl",
+    "v2_probe/runs/noul_drilldown/mmf/capture_val_S.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 100,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/verite/preds_tune_B.jsonl",
+    "v2_probe/runs/noul_drilldown/verite/preds_tune_B.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 100,
+   "paths": [
+    "v2_probe/verite_out/preds_adapted245_tune.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P3_captured_gap",
+   "rows": 300,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/mmf/capture_val_base_G12.jsonl",
+    "v2_probe/runs/noul_drilldown/mmf/capture_val_base_G12.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P2_training_tempered",
+   "rows": 709,
+   "paths": [
+    "mainrun_artifacts/data/processed/midterm/trained_newsclippings_val_v1_serial_partial/paired.predictions.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P2_training_tempered",
+   "rows": 7024,
+   "paths": [
+    "mainrun_artifacts/data/processed/midterm/baseline_newsclippings_val_v1/paired.predictions.jsonl"
+   ],
+   "names_own_path": false
+  },
+  {
+   "class": "P1_predict",
+   "rows": 300,
+   "paths": [
+    "v2_probe/pulled_pod/runs/noul_drilldown/mmf/preds_val_S.jsonl",
+    "v2_probe/runs/noul_drilldown/mmf/preds_val_S.jsonl"
+   ],
+   "names_own_path": false
+  }
+ ]
+}

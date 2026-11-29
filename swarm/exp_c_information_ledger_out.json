@@ -1,0 +1,129 @@
+{
+ "chains": {
+  "stageA_P0_plain": {
+   "n": 300,
+   "forced_correct": 154,
+   "headline_correct": 129,
+   "n_uncertain": 44,
+   "verdict_stage_loss": 25
+  },
+  "scale_probe_P0_plain": {
+   "n": 300,
+   "forced_correct": 150,
+   "headline_correct": 14,
+   "n_uncertain": 274,
+   "verdict_stage_loss": 136
+  },
+  "stageB_P0_applied": {
+   "n": 300,
+   "forced_correct": 155,
+   "headline_correct": 76,
+   "n_uncertain": 155,
+   "verdict_stage_loss": 79
+  },
+  "stageB_P1A_applied": {
+   "n": 300,
+   "forced_correct": 154,
+   "headline_correct": 150,
+   "n_uncertain": 6,
+   "verdict_stage_loss": 4
+  },
+  "stageB_P1A_specified": {
+   "n": 300,
+   "forced_correct": 154,
+   "headline_correct": 96,
+   "n_uncertain": 128,
+   "verdict_stage_loss": 58
+  },
+  "stageB_P0_specified": {
+   "n": 300,
+   "forced_correct": 155,
+   "headline_correct": 80,
+   "n_uncertain": 150,
+   "verdict_stage_loss": 75
+  },
+  "armW_P1A_applied": {
+   "n": 300,
+   "forced_correct": 167,
+   "headline_correct": 133,
+   "n_uncertain": 63,
+   "verdict_stage_loss": 34
+  },
+  "armW_P1A_specified": {
+   "n": 300,
+   "forced_correct": 167,
+   "headline_correct": 88,
+   "n_uncertain": 136,
+   "verdict_stage_loss": 79
+  }
+ },
+ "gate": {
+  "stageA": {
+   "n_decided": 204,
+   "delivered_correct": 111,
+   "entering_forced_correct": 154,
+   "gate_stage_loss": 43,
+   "selective_risk": 0.45588235294117646
+  },
+  "stageB": {
+   "n_decided": 173,
+   "delivered_correct": 90,
+   "entering_forced_correct": 155,
+   "gate_stage_loss": 65,
+   "selective_risk": 0.4797687861271676
+  }
+ },
+ "fitting": {
+  "stageB_P1A": {
+   "apparent_loss_applied": 4,
+   "loss_specified": 58,
+   "concealed_by_applied_rule": 54,
+   "phantom_headline_correct": 54
+  },
+  "armW_P1A": {
+   "apparent_loss_applied": 34,
+   "loss_specified": 79,
+   "concealed_by_applied_rule": 45,
+   "phantom_headline_correct": 45
+  }
+ },
+ "stage_losses_ranked": [
+  [
+   "verdict stage, scale probe P0 (plain)",
+   136
+  ],
+  [
+   "verdict stage, Arm W P1A (specified rule)",
+   79
+  ],
+  [
+   "verdict stage, Stage B P0 (specified rule)",
+   75
+  ],
+  [
+   "gate stage, Stage B P0",
+   65
+  ],
+  [
+   "verdict stage, Stage B P1A (specified rule)",
+   58
+  ],
+  [
+   "gate stage, Stage A P0",
+   43
+  ],
+  [
+   "verdict stage, Stage A P0 (plain)",
+   25
+  ]
+ ],
+ "largest_single_stage_loss": [
+  "verdict stage, scale probe P0 (plain)",
+  136
+ ],
+ "unique_maximum": true,
+ "boundary_mass_stageB_P1A": {
+  "n_items_at_stored_0.5006": 21,
+  "note": "these items read differently under the raw-equivalent threshold and under the specified tempering rule; the tempering read governs and is what the chains above use"
+ }
+}

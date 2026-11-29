@@ -1,0 +1,71 @@
+{
+ "inventory": [
+  {
+   "number": "CAL-1 temperature 8.4214 (winner choice)",
+   "fit_n": 210,
+   "source": "runs/full_soft_ce_735_calibrated/calibration.json; math audit 1",
+   "fate": "FAILED held out: ECE 0.1060 raw to 0.3955 tempered on the never-fitted validation read; the study shipped T = 1.0 instead"
+  },
+  {
+   "number": "Split-half temperature near 1.65 (CAL-1 repair)",
+   "fit_n": 105,
+   "source": "math audit 1 cal1_splithalf; S1 test",
+   "fate": "HELD on its split-half read (ECE 0.0994 to 0.021, same distribution); never headlined a verdict"
+  },
+  {
+   "number": "THR_B 0.5456 / 0.52 with temperatures 0.0328 / 0.03",
+   "fit_n": 100,
+   "source": "stageb_calib_fit.json (n per form); math audit 2 Flag 3",
+   "fate": "DEMOTED: fitted in tempered space, applied to raw scores; under the specified rule the favourable headline delta halves and the collapse grades move out of zone D"
+  },
+  {
+   "number": "THR_W 0.5849 / 0.2981 with temperature 5.02",
+   "fit_n": 100,
+   "source": "wiki_calib_fit.json; math audit 2",
+   "fate": "DEMOTED with THR_B: same space mismatch; the evidence threshold is the end of a flat ridge (balanced accuracy 0.51 from raw 0.0134 to 0.9951), so the fitted value is unidentified by its own fit"
+  },
+  {
+   "number": "Phase 3 temperature 2.4617, tau 0.65",
+   "fit_n": null,
+   "source": "frozen_phase3.json; math audit 1",
+   "fate": "HELD as a frozen point, with the score-variable caveat: alpha at tau reads 0.2556 on the captured score and 0.3889 on the stored fake_probability column; the verdict (fine-tune carries discrimination) holds under both"
+  },
+  {
+   "number": "NCP pack temperature 3.857",
+   "fit_n": null,
+   "source": "S1 test per-number ledger",
+   "fate": "HELD: held-out ECE cost 0.0007"
+  },
+  {
+   "number": "Stage B fit NLL surface itself",
+   "fit_n": 100,
+   "source": "math audit 2",
+   "fate": "CHANCE-LEVEL: raw NLL 0.6929 against the coin-flip ln 2 = 0.6931; total fitted gain 0.0032 to 0.0041 nats, so the fit had almost nothing to fit"
+  }
+ ],
+ "transfer": {
+  "n_total": 200,
+  "n_half": 100,
+  "full_fit": {
+   "T": 0.03,
+   "threshold": 0.5498,
+   "bal_acc_in_sample": 0.58
+  },
+  "A_to_B": {
+   "T": 0.03,
+   "threshold": 0.5498,
+   "bal_acc_in_sample": 0.6032,
+   "bal_acc_held": 0.5564,
+   "plain_rule_held": 0.4738,
+   "full_fit_rule_held": 0.5564
+  },
+  "B_to_A": {
+   "T": 5.02,
+   "threshold": 0.5003,
+   "bal_acc_in_sample": 0.5564,
+   "bal_acc_held": 0.6032,
+   "plain_rule_held": 0.5356,
+   "full_fit_rule_held": 0.6032
+  }
+ }
+}

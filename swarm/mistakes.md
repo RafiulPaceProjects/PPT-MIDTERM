@@ -508,6 +508,52 @@ not replace it.
 - Solution: no retry was attempted. Plan v2 allows one reproduction-gate attempt per runtime per day, and a second attempt needs a prior board note. The resolution path is that board note, on tolerance versus runtime, before any second attempt on any runtime.
 - Status: open, waiting on the board note.
 
+## Internal review findings logged the day they were found (2026-11-29)
+
+Source for every entry below: swarm/consult/REVIEW_FINDINGS_2026-11-29.md.
+
+### Amendment 1 makes kill condition K2 certain
+- What happened: the design-pass precondition marks 6 of the 8 frozen systems design-pass on legs 1 and 2, and no system on the list states a target risk (leg 3). At most 2 systems (SCPO, MERIT), both on MMFakeBench, can ever fail a leg; the coverage floor requires 3 systems across 2 benchmarks.
+- Why: the precondition and the frozen list were adopted separately; nobody composed them against K2.
+- Solution: owner decision to record K2 as met by construction and move the lead as K2 prescribes (N1 provenance restatement, inward audit). Drafted in the route file, not adopted.
+- Status: open, owner decision.
+
+### The leg 1 band is calibrated on the uncitable table
+- What happened: the band edges (12.00, 15.67) were copied from applied-rule reads. Under the specified rule the Stage B collapse grades zone B (7.33) and the edge-setting arm grades zone C (15.33).
+- Why: the band was adopted before the tempered rescoring landed, and the rescoring did not re-open it.
+- Solution: validate legs 1 and 2 on constructed controls (oracle abstention, matched random abstention, a synthetic collapse ladder) and report an operating characteristic. The survival line of 2.00 points is unchanged.
+- Status: open, desk work, $0.
+
+### The successor control cannot fire
+- What happened: the no-arbitration forced read has lost-correct zero by definition, so it tests code paths, not leg 2's false-alarm rate on benign abstention.
+- Why: "clean by construction" was satisfied by removing the mechanism, which also removes the test.
+- Solution: add constructed benign-abstention controls beside it (same entry as above).
+- Status: open, desk work.
+
+### CAL-1 raw ECE 0.1056 printed where stored files give 0.1060
+- What happened: record sections 2.3 and 7, paper v0.5.0 line 321 and the short paper print 0.1056.
+- Why: the value came from the finding text, not the stored metrics file.
+- Solution: errata appended to swarm/LAYA_FINAL_RECORD.md; paper two and any paper-one errata page cite 0.1060.
+- Status: closed in the record; open in the papers.
+
+### Winner tune read does not reproduce
+- What happened: receipt 0.7389 (78 of 105) against 0.6261 (67 of 105) for the same checkpoint on the same items in the paired pass.
+- Why: not settled; no per-item file behind the receipt.
+- Solution: re-judge the winner on the 105 tune items in the next GPU session (tune is outside the test closure), writing per-item predictions.
+- Status: open, GPU session.
+
+### Ranking registration text defects
+- What happened: Gate 1 clause 3 tests AUC against 1.0 as written; two outcomes are unassigned; ranking arms see about 0.5 cross-class pairs per step; Gate 2 cuts a shift-invariant score at 0.5. The registration also does not cite the October frozen-feature probe (NewsCLIPpings test AUC 0.598).
+- Why: written in one pass on 2026-11-29 without a pair-count check.
+- Solution: errata 2 appended to the registration naming the defects; repairs drafted in the route file for owner amendment before any run.
+- Status: open, owner decision before the run.
+
+### Board errata corrected in place
+- What happened: DEEP_MATH_REVIEW_BOARD_2026-11-29.md errata items 1 to 6 were "corrected in place in the original text", against the standing rule.
+- Why: the supplement treated numeric corrections as typo fixes.
+- Solution: the original strings are recoverable from git history (commit before d2a00db); no further in-place edits.
+- Status: closed by disclosure; recorded here.
+
 ## How this log is kept
 
 Every new issue in a run gets an entry in this file the same day,

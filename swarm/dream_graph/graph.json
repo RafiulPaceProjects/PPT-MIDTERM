@@ -8,7 +8,10 @@
   "caused-by",
   "fixed-by",
   "unblocks",
-  "would-test"
+  "would-test",
+  "speaks-to",
+  "lives-in",
+  "worked-on-by"
  ],
  "layers": [
   "result",
@@ -16,7 +19,8 @@
   "thread",
   "paper",
   "hypothesis",
-  "avenue"
+  "avenue",
+  "architecture"
  ],
  "nodes": [
   {
@@ -529,6 +533,55 @@
    "layer": "avenue",
    "definition": "Dream 4 survivor 5: verdict temperature, evidence coverage, postdating, and trigger ranking read on identical items over one shared drift window; the claim is the independence pattern of the four outcomes. Proposed.",
    "source": "avenue 29c8a8ac"
+  },
+  {
+   "id": "arch-vision-tower",
+   "label": "Frozen vision tower",
+   "layer": "architecture",
+   "definition": "The image encoder, frozen throughout. No gradient ever touches it; every result in the study was produced on top of its fixed features.",
+   "source": "LAYA_FINAL_RECORD.md; finals/code/laya_trainer.py"
+  },
+  {
+   "id": "arch-trainable-core",
+   "label": "Trainable encoder plus head (about 115M of 201M parameters)",
+   "layer": "architecture",
+   "definition": "The part that training moves: the language encoder and the classification head. Full fine-tuning or LoRA r16; r32 collapsed. soft_ce beat rlcd. This is where every checkpoint lives.",
+   "source": "LAYA_FINAL_RECORD.md; finals/code/laya_trainer.py"
+  },
+  {
+   "id": "arch-typed-questions",
+   "label": "Typed-question layer (native choice plus noul screen)",
+   "layer": "architecture",
+   "definition": "Each item is answered by typed questions that return probabilities in one pass: the native choice form over the label set, and the noul screen P(Fake). The choice headline and the screen read are the two forms whose disagreement arbitration reads.",
+   "source": "LAYA_FINAL_RECORD.md; finals/code/PSEUDOCODE.md"
+  },
+  {
+   "id": "arch-question-packs",
+   "label": "Per-dataset question packs",
+   "layer": "architecture",
+   "definition": "The study shell's per-dataset configuration: the question texts, label sets, and gate config for MMFakeBench, NewsCLIPpings, and VERITE. Registered and frozen per dataset; the same model is a different instrument under each pack.",
+   "source": "LAYA_FINAL_RECORD.md; finals/code/PSEUDOCODE.md section 3"
+  },
+  {
+   "id": "arch-evidence-gate",
+   "label": "EvidenceGate (intake, route, judge, arbitrate)",
+   "layer": "architecture",
+   "definition": "The v2 state machine around the v1 judgement. Intake verifies the item, route decides pair-only or retrieve (mode auto fires on margin under 0.20 or choice and screen disagreement), judge reads the pair with its evidence bundle, arbitrate headlines the choice verdict and turns choice and screen disagreement into uncertain. Abstain is a separate unscored terminal.",
+   "source": "finals/code/PSEUDOCODE.md section 3; v2_probe/EVIDENCEGATE_DESIGN.md"
+  },
+  {
+   "id": "arch-calibration",
+   "label": "Calibration stage",
+   "layer": "architecture",
+   "definition": "Where fitted numbers enter the read: temperature scaling and fitted thresholds applied to the typed probabilities before any coverage, risk, or abstention number is stated. The stage where CAL-1 happened: a fitted temperature of 8.4214 worsened held-out ECE from 0.1056 to 0.3955, and a split-half fit near 1.65 repaired it to 0.021.",
+   "source": "LAYA_FINAL_RECORD.md (CAL-1)"
+  },
+  {
+   "id": "arch-frozen-evidence",
+   "label": "Frozen evidence store (retrieved once, no live search)",
+   "layer": "architecture",
+   "definition": "Evidence was retrieved once, at probe build, and frozen into per-item bundles with a snapshot hash. There is no live search at runtime; a bundle that fails its hash check is never judged on. Every drift question in the programme is a question about this store ageing.",
+   "source": "LAYA_FINAL_RECORD.md; finals/code/PSEUDOCODE.md section 3"
   }
  ],
  "edges": [
@@ -1059,6 +1112,216 @@
    "to": "a-x5",
    "type": "explains",
    "justification": "Amendment 14 is why the ledger is registered as one protocol with verified state before the window opens: four reads on one window cannot be re-aimed after the fact."
+  },
+  {
+   "from": "t7-coherence",
+   "to": "arch-typed-questions",
+   "type": "speaks-to",
+   "justification": "The coherence battery and the System 1 audit read exactly this layer's outputs: whether its probabilities obey the axioms and whether its confidence field measures anything."
+  },
+  {
+   "from": "t4-independence",
+   "to": "arch-typed-questions",
+   "type": "speaks-to",
+   "justification": "The per-question probability reads are the panel whose agreement T4 refuses to count as independent support without a dependence check."
+  },
+  {
+   "from": "t4-independence",
+   "to": "arch-evidence-gate",
+   "type": "speaks-to",
+   "justification": "Arbitration is where agreement between the choice form and the screen is converted into a verdict or an uncertain; T4's rule governs what that agreement is worth."
+  },
+  {
+   "from": "t1-abstention-accounting",
+   "to": "arch-evidence-gate",
+   "type": "speaks-to",
+   "justification": "The decided fraction and the uncertain count that T1's three numbers are read from are produced at arbitration, the gate's last step."
+  },
+  {
+   "from": "t1-abstention-accounting",
+   "to": "arch-calibration",
+   "type": "speaks-to",
+   "justification": "Delivery of a stated target risk, leg 3's read, is taken on calibrated outputs; T1's rule that a guarantee is only as good as its threshold rule is a rule about this stage."
+  },
+  {
+   "from": "t2-calibration-provenance",
+   "to": "arch-calibration",
+   "type": "speaks-to",
+   "justification": "T2 is this stage's thread entire: a calibration number is valid only for the distribution and the fold that fitted it."
+  },
+  {
+   "from": "t3-strata-coverage",
+   "to": "arch-question-packs",
+   "type": "speaks-to",
+   "justification": "The strata T3 re-reads guarantees on, source and verdict class, are defined per dataset, and the pack is where each dataset's label set and sources are fixed."
+  },
+  {
+   "from": "t3-strata-coverage",
+   "to": "arch-calibration",
+   "type": "speaks-to",
+   "justification": "Per-source ECE, Imam2026zuse's factor of two over the pooled figure, is a calibration-stage read taken per stratum instead of pooled."
+  },
+  {
+   "from": "t5-evidence-drift",
+   "to": "arch-frozen-evidence",
+   "type": "speaks-to",
+   "justification": "Drift, staleness, and revocation are properties of this store: evidence with a provenance and a validity date, frozen at probe build."
+  },
+  {
+   "from": "t5-evidence-drift",
+   "to": "arch-evidence-gate",
+   "type": "speaks-to",
+   "justification": "The gate is where the store meets a live item: retrieve assembles the bundle, and the hash guard refuses to judge on unverified evidence."
+  },
+  {
+   "from": "t6-sufficiency",
+   "to": "arch-evidence-gate",
+   "type": "speaks-to",
+   "justification": "The sufficiency trigger is the gate's route step: margin under 0.20 or form disagreement fires retrieval, and T6's rule is that a trigger must name which insufficiency it detects."
+  },
+  {
+   "from": "i-scorer-fitted",
+   "to": "arch-calibration",
+   "type": "lives-in",
+   "justification": "The defect was fitted thresholds standing where the registered rule should be: a calibration-stage value doing a registered artifact's job."
+  },
+  {
+   "from": "i-bundle-gap",
+   "to": "arch-calibration",
+   "type": "lives-in",
+   "justification": "stageb_calib_fit.json, the file holding the fitted thresholds, was missing from the bundle; the values survived only in a docstring."
+  },
+  {
+   "from": "i-unverifiable",
+   "to": "arch-calibration",
+   "type": "lives-in",
+   "justification": "One of the two unverifiable numbers is a calibration number, the Phase 3 ECE of 0.0421, which no stored artifact on file reproduces."
+  },
+  {
+   "from": "i-truncated-ckpt",
+   "to": "arch-trainable-core",
+   "type": "lives-in",
+   "justification": "The truncated file was a checkpoint of this component's weights, caught by the header check before it could be read as a model."
+  },
+  {
+   "from": "i-w1-lost",
+   "to": "arch-trainable-core",
+   "type": "lives-in",
+   "justification": "The lost W1 weights were this component's trained state, held only on a terminated pod."
+  },
+  {
+   "from": "i-auc-dispute",
+   "to": "arch-trainable-core",
+   "type": "lives-in",
+   "justification": "The disputed AUC is a read on this component's Phase 3 scores: stored 0.8730 against a recompute of 0.8775 from the same trained model."
+  },
+  {
+   "from": "i-carve-204",
+   "to": "arch-question-packs",
+   "type": "lives-in",
+   "justification": "The 204 against 200 question is about the per-dataset tune carve the pack's split discipline defines; which items the pack's tune side holds is a pack-level fact."
+  },
+  {
+   "from": "arch-typed-questions",
+   "to": "h-hh",
+   "type": "worked-on-by",
+   "justification": "The loop re-asks this layer's questions with pass 1's full probability state as input; the layer is the instrument the loop plays twice."
+  },
+  {
+   "from": "arch-typed-questions",
+   "to": "a-coherence-inward",
+   "type": "worked-on-by",
+   "justification": "The inward coherence battery re-asks this layer's items in single-label, negated, and choice forms and splits its violations by calibration provenance."
+  },
+  {
+   "from": "arch-typed-questions",
+   "to": "a-x3",
+   "type": "worked-on-by",
+   "justification": "The outward coherence grade runs the same battery on restated systems' released forms of this layer's outputs."
+  },
+  {
+   "from": "arch-evidence-gate",
+   "to": "h-n5",
+   "type": "worked-on-by",
+   "justification": "The sufficiency race is a race between trigger rules for this gate's route step, read on the items pass 1 failed."
+  },
+  {
+   "from": "arch-evidence-gate",
+   "to": "a-g5",
+   "type": "worked-on-by",
+   "justification": "The abstention reason census classifies this gate's uncertain and abstain outcomes into absent, wrong-entity, and misleading evidence."
+  },
+  {
+   "from": "arch-evidence-gate",
+   "to": "a-e3",
+   "type": "worked-on-by",
+   "justification": "The hygiene gate grades the evidence this gate retrieves and judges on, before any verdict read on it is trusted."
+  },
+  {
+   "from": "arch-calibration",
+   "to": "h-s1",
+   "type": "worked-on-by",
+   "justification": "Calibration expiry is this stage's fitted temperature read again after drift; S1 is a claim about this stage ageing."
+  },
+  {
+   "from": "arch-calibration",
+   "to": "a-x2",
+   "type": "worked-on-by",
+   "justification": "The context-scoped read fits this stage's temperature in one evidence context and reads its delivery in the other."
+  },
+  {
+   "from": "arch-calibration",
+   "to": "a-x5",
+   "type": "worked-on-by",
+   "justification": "The expiry ledger's first layer is this stage's temperature, read on the same window as the other three layers."
+  },
+  {
+   "from": "arch-calibration",
+   "to": "a-change2",
+   "type": "worked-on-by",
+   "justification": "The flagged leg 3 provenance condition is a rule about this stage: fitted targets are marked fitted and cannot carry survival."
+  },
+  {
+   "from": "arch-frozen-evidence",
+   "to": "h-hc",
+   "type": "worked-on-by",
+   "justification": "The drift study re-retrieves against this store's snapshot at a one-day lag and measures how verdicts move."
+  },
+  {
+   "from": "arch-frozen-evidence",
+   "to": "a-e4",
+   "type": "worked-on-by",
+   "justification": "Evidence coverage expiry reads whether this store's stated inclusion coverage still holds as the web moves."
+  },
+  {
+   "from": "arch-frozen-evidence",
+   "to": "a-d4",
+   "type": "worked-on-by",
+   "justification": "The temporal validity audit censuses this store's bundles for postdating and missing timestamps."
+  },
+  {
+   "from": "arch-frozen-evidence",
+   "to": "a-x4",
+   "type": "worked-on-by",
+   "justification": "Independence under drift re-reads the panel's effective vote count on this store's evidence after it has drifted."
+  },
+  {
+   "from": "arch-question-packs",
+   "to": "h-s2",
+   "type": "worked-on-by",
+   "justification": "Trigger ranking reversal is read per insufficiency slice, and the slices are defined by each pack's dataset and evidence state."
+  },
+  {
+   "from": "arch-trainable-core",
+   "to": "a-w1-retrain",
+   "type": "worked-on-by",
+   "justification": "The retrain rebuilds this component's lost W1 state under the board-passed identity gate."
+  },
+  {
+   "from": "arch-trainable-core",
+   "to": "a-loss-masking",
+   "type": "worked-on-by",
+   "justification": "The loss-masking audit reads this component's checkpoints, including the retrained W1, for what the training loss hid."
   }
  ]
 }

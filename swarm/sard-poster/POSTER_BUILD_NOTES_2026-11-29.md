@@ -8,7 +8,7 @@ Research Day, December 11, 2026.
 
 - Build source: `poster_2026-11-29.py` (matplotlib), beside this file.
 - Print file: `poster_2026-11-29.pdf`, 48 x 36 in landscape, one page,
-  about 52 KB, vector text.
+  about 49 KB, vector text.
 - Preview rendered and read during the build: `preview_2026-11-29-1.png`.
 - The earlier draft is preserved untouched: `poster.tex` and
   `poster.pdf` (2026-11-25). The new build keeps its layout family

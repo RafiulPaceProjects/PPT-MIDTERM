@@ -15,8 +15,9 @@ prediction files.
 
 The missing nature is label-aligned ranking in the choice scores,
 measured as the macro one-vs-rest AUC of the stored choice probabilities
-on a held-out read. The system has it on MMFakeBench (winner 0.9303
-validation, 0.8372 test, weakest test class 0.7400) and lacks it on the
+on a held-out read. The system has it on MMFakeBench (winner 0.8387
+on the clean confirmation 300 of the validation split, DeLong interval
+0.8044 to 0.8731; 0.8372 test, weakest test class 0.7400) and lacks it on the
 other two datasets in every read on file:
 
 - NewsCLIPpings: 0.5160 to 0.5437 across the baseline, the v1 trained
@@ -57,7 +58,7 @@ the ranking the classification objective did not, at matched items and
 matched steps, so the objective is the only variable. Success is
 measured first by the autopsy's own quantity: macro one-vs-rest AUC on
 held-out reads, against the registered line of 0.70, which sits in the
-empty stretch between the two observed clusters (0.5437 to 0.8372) and
+empty stretch between the two observed clusters (0.5437 to 0.8372 on the test read; the clean validation anchor is 0.8387 on the confirmation 300, per the MJ1 restatement of 2026-11-29) and
 changes no existing verdict wherever it is placed inside that stretch.
 
 ## 3. The ranked score and the loss, specified exactly
@@ -90,7 +91,10 @@ autopsy computed it, by the same code path
 
 Recipe constants, held identical across all arms so the objective is
 the only moving part: full fine-tuning, vision tower frozen, batch 4
-(the study's standing batch, 980 records per 245 steps), learning
+(the arms' registered batch, chosen so the class-balanced batch of 4
+the ranking loss is defined over is the training batch itself; it is
+not the study's standing batch, which is 8: see the batch errata,
+swarm/reviewer_response_2026-11-30/mj3/BATCH_ERRATA.md), learning
 rates lr_encoder 1e-5 and lr_head 1e-3, seed 0, temperature 1.0
 everywhere, no fitted thresholds anywhere in this registration. The
 probe legs in section 5 use THR_A (0.5 / 0.5) only, as the registered
@@ -105,8 +109,12 @@ the source of the scale probe's 10,040 items) by a seed 20261122
 shuffle, first 2,001 taken. Membership is written to
 `ranking_fix_items.json` in this folder BEFORE training and frozen.
 Records: 2 per item by the existing record builder, 4,002 records.
-Step budget: 1,000 steps at batch 4 (4,000 records, one epoch, the
-rounding stated here so nobody has to reverse it later).
+Step budget: 1,000 steps at batch 4 (4,000 draws, one epoch, the
+rounding stated here so nobody has to reverse it later). The winner
+whose reads anchor section 1 ran 735 steps at the study's standing
+batch 8, which is 5,880 draws; the arms see fewer draws at matched
+steps, and R1 against C1 stays the decisive comparison because the
+two arms are matched to each other in steps, batch and draws.
 
 - **Arm R1, ranking from base.** Init: thaitea/laya-vision at f2fe3c1
   (the recorded base, owner-accepted 2026-11-29). Loss: section 3.
@@ -354,3 +362,31 @@ these repairs lowers a bar.
 
 Everything not named here stands as registered: the arms, the loss,
 Gate 1's other clauses, the kill condition, and every other term.
+
+## Amendment, 2026-11-29 (second-round referee response, MJ1 and MJ3)
+
+Three corrections, applied in the text above and recorded here so
+the original wording stays traceable:
+
+1. MJ1: the winner's validation anchor is restated on clean reads
+   only. The 0.9302 (recorded 0.9303) full validation read includes
+   the 490 training items and is retired as a held-out anchor. The
+   clean anchors are 0.8387 on the confirmation 300 (DeLong
+   interval 0.8044 to 0.8731) and 0.8372 on test. The referee's
+   condition for withdrawing the 0.70 line (a confirmation read
+   between 0.5437 and 0.70) is not triggered; the line stands, in
+   the stretch between the NewsCLIPpings cluster's top (0.5437)
+   and the clean reads. Evidence:
+   swarm/reviewer_response_2026-11-30/mj1/RESULTS.md.
+2. MJ3: batch 4 is this registration's own batch for its arms,
+   never the study's standing batch (which is 8). Draws are now
+   stated wherever steps are: the arms' 1,000 steps at batch 4 are
+   4,000 draws; the winner's 735 steps at batch 8 are 5,880 draws.
+   Evidence: swarm/reviewer_response_2026-11-30/mj3/BATCH_ERRATA.md.
+3. Receipt spec, binding on every run under this registration from
+   this date: each run's receipt (result.json) records, beside
+   steps, the batch_size, samples_seen (steps times batch_size),
+   the library commit, the torch and transformers versions, and
+   the sha256 of every input file the run consumed. A receipt
+   missing any of these is incomplete and the run is reported as
+   receipt-incomplete wherever it is cited.

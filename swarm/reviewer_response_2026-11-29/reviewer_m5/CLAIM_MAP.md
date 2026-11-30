@@ -15,6 +15,15 @@ calibration, and abstention are never pooled into one row.
 Counts at the end: orphan claims 1, pooled claims 1 underlying
 claim in 2 wordings.
 
+> **Resolution banner, 2026-11-29 (desk pass 3).** Both flags
+> recorded in this map are resolved by documentation in
+> `CLAIM_MAP_RESOLUTION.md` (same directory): the S11 orphan
+> by replacement with the verified 0.9500 accuracy form, and
+> the S8 / R2 pooled claim by de-pooling in the short paper
+> plus a dated erratum appended to the final record. The
+> flags below stand as written, as history. Whether M5 is
+> closed is the reviewer's call, pending their confirmation.
+
 ## Short paper claims
 
 S1. MMFakeBench test macro-F1 0.6020 against baseline 0.2037,

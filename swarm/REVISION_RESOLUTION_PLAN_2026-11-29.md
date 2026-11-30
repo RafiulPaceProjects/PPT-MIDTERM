@@ -435,3 +435,70 @@ M6's remaining evidence need is also recorded: the plan's
 "corrected before execution" claim is fully evidenced only when
 the session's timestamped runlog, naming the revised rule, is in
 the capture. That runlog is part of Session 1's capture list.
+
+## Addendum, 2026-11-29: the reviewer's updated assessment (19:58 ET)
+
+The reviewer re-checked main at e339a1b, focused on the M1 to
+M8 evidence, and kept the recommendation at MAJOR REVISION:
+"the paper still needs major revision" until the remaining
+blockers resolve. The updated state, item by item:
+
+- M1: evidence assembled; wording revised. The ledger
+  separates the 700 development items from the 300
+  confirmation items, the paper labels the CAL-1
+  full-validation read as mixed-population with a disjoint
+  confirmation result beside it, and the October test read is
+  disclosed. Remaining check named by the reviewer: no
+  unqualified "held-out" claims in the final paper. That
+  sweep ran in desk pass 3 tonight
+  (reviewer_m1/HELDOUT_SWEEP.md): 15 instances, 2 fixed, 13
+  passing as written.
+- M2: repaired copies and tests added; the original files
+  remain untouched as historical evidence. The tests
+  reproduce the old defects and pass against the corrected
+  implementations. The stored-data exercise stops at the
+  probe because its feature file is missing, so the fixes
+  are demonstrated but there is no repaired probe result
+  yet. Standing rule adopted from this item: future analyses
+  use the repaired code, and the old code is preserved as
+  historical evidence.
+- M3: still open. No E1 results artifact exists yet; the
+  paper labels the tune values receipt-grade meanwhile,
+  which the reviewer calls the right caveat.
+- M4: much improved, not fully closed. The strict verifier
+  has missing-input proof runs; the bundle manifest traces
+  22 headline entries (16 verified, 4 exceptions, 2
+  missing); availability and reproduction are correctly
+  distinguished. The missing entries and whether the full
+  bundle enables independent reproduction still matter.
+- M5: paper revised and compiled; the claim map separates
+  result types and the wording changes are documented. The
+  map's two open items, one orphan claim and one pooled
+  claim in two wordings, were resolved by documentation in
+  desk pass 3 tonight (replacement and de-pooling,
+  reviewer_m5/CLAIM_MAP_RESOLUTION.md, with a dated erratum
+  appended to the final record), pending the reviewer's
+  confirmation.
+- M6: closed as a protocol correction. The paired
+  AUC-difference rule governs E3; an interval covering zero
+  is inconclusive.
+- M7: partly passed; an important limitation is established.
+  The hard oracle control and the random-control behaviour
+  pass; the legitimate margin policy fails the registered
+  discrimination ordering in Stage B under the specified
+  convention, which limits the instrument's demonstrated
+  scope.
+- M8: the reviewer directs the narrower claim for now. The
+  evidence supports a reporting and accounting standard and
+  a bounded case study; it does not support calling the
+  instrument broadly validated, and the broader variant
+  should not be used unless its stated criteria are met.
+  The draft already carries the narrower claim (Variant B).
+
+The reviewer's three remaining blockers: E1's result and
+checkpoint identity; the missing M5 claim-map items (resolved
+tonight, above, awaiting confirmation); and a completed
+reproducibility bundle for every headline claim. The
+MMFakeBench adaptation result remains promising in the
+reviewer's reading; broad transfer and a generally validated
+abstention-audit method remain unestablished.

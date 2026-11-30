@@ -1,0 +1,92 @@
+{
+ "macro_auc": 0.8387235449735451,
+ "macro_delong_se": 0.01751995705478805,
+ "macro_delong_ci95": [
+  0.8043850601354721,
+  0.8730620298116181
+ ],
+ "per_class": {
+  "mismatch": {
+   "auc": 0.7524603174603175,
+   "n_pos": 90,
+   "n_neg": 210,
+   "delong_se": 0.028738987723519294,
+   "delong_ci95": [
+    0.6961329365700809,
+    0.8087876983505541
+   ],
+   "if_variance": 0.0008190173247429483
+  },
+  "original": {
+   "auc": 0.7864285714285715,
+   "n_pos": 90,
+   "n_neg": 210,
+   "delong_se": 0.027120201507044337,
+   "delong_ci95": [
+    0.7332739532212957,
+    0.8395831896358472
+   ],
+   "if_variance": 0.000729392174271237
+  },
+  "textual_veracity_distortion": {
+   "auc": 0.9284126984126985,
+   "n_pos": 90,
+   "n_neg": 210,
+   "delong_se": 0.018595037938553154,
+   "delong_ci95": [
+    0.8919670937619784,
+    0.9648583030634186
+   ],
+   "if_variance": 0.00034216627274072473
+  },
+  "visual_veracity_distortion": {
+   "auc": 0.8875925925925926,
+   "n_pos": 30,
+   "n_neg": 270,
+   "delong_se": 0.037528966866843455,
+   "delong_ci95": [
+    0.8140371691565824,
+    0.9611480160286028
+   ],
+   "if_variance": 0.0013641200528374741
+  }
+ },
+ "covariance": {
+  "mismatch": {
+   "mismatch": 0.0008190173247429483,
+   "original": 0.0004051675475486799,
+   "textual_veracity_distortion": 8.270447632035652e-05,
+   "visual_veracity_distortion": 9.04556972918721e-05
+  },
+  "original": {
+   "mismatch": 0.0004051675475486799,
+   "original": 0.000729392174271237,
+   "textual_veracity_distortion": 6.8962856887667e-05,
+   "visual_veracity_distortion": 0.00014081199771479996
+  },
+  "textual_veracity_distortion": {
+   "mismatch": 8.270447632035652e-05,
+   "original": 6.8962856887667e-05,
+   "textual_veracity_distortion": 0.00034216627274072473,
+   "visual_veracity_distortion": 4.014067355337198e-05
+  },
+  "visual_veracity_distortion": {
+   "mismatch": 9.04556972918721e-05,
+   "original": 0.00014081199771479996,
+   "textual_veracity_distortion": 4.014067355337198e-05,
+   "visual_veracity_distortion": 0.0013641200528374741
+  }
+ },
+ "jackknife_macro_se_crosscheck": 0.01776957661446055,
+ "source_file": "/home/hatch/workspace/misinfo_run/mainrun_artifacts/data/processed/midterm/trained_mmfakebench_val_v1/paired.predictions.jsonl",
+ "reproduction_gates": {
+  "full_1000_macro_auc": 0.9302285714285714,
+  "full_1000_macro_auc_round4": 0.9302,
+  "gate_full_auc_0.9302": true,
+  "confirmation_n": 300,
+  "confirmation_accuracy": 0.6066666666666667,
+  "confirmation_accuracy_round4": 0.6067,
+  "gate_confirmation_accuracy_0.6067": true
+ },
+ "status": "OK"
+}

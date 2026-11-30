@@ -32,13 +32,21 @@ Reads and their stored files:
 
 A read whose file is absent is named as absent, never skipped
 silently.
+
+Modes (added 2026-11-29, revision plan M4, reviewer item R09):
+the default inventory mode keeps the behaviour above and exits
+0. With --strict, any absent required input prints one
+machine-readable JSON line with status "unavailable" and the
+process exits 2 before computing anything: a missing input is
+a failed verification, not a footnote. --data-root PATH reads
+the same relative layout under PATH instead of the default
+root, which is how the strict fixture is run.
 """
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path.home() / "workspace/misinfo_run"
-V2 = ROOT / "v2_probe"
-MID = ROOT / "mainrun_artifacts/data/processed/midterm"
 
 
 def load(p):
@@ -75,22 +83,38 @@ def macro_ovr_auc(rows):
     return macro, per_class
 
 
-READS = [
-    ("Stage A P0", V2 / "preds_stageA_300.jsonl",
-     lambda rows: [r for r in rows if r.get("arm") == "P0"], 0.5160),
-    ("scale probe P0", V2 / "uplift/preds_scale_probe_300.jsonl",
-     lambda rows: rows, 0.5164),
-    ("MMFakeBench winner validation",
-     MID / "trained_mmfakebench_val_v1/paired.predictions.jsonl",
-     lambda rows: rows, 0.9303),
-    ("MMFakeBench winner test",
-     MID / "trained_mmfakebench_test_v1/paired.predictions.jsonl",
-     lambda rows: [r for r in rows if r.get("status") == "ok"], 0.8372),
-]
+def build_reads(root):
+    v2 = root / "v2_probe"
+    mid = root / "mainrun_artifacts/data/processed/midterm"
+    return [
+        ("Stage A P0", v2 / "preds_stageA_300.jsonl",
+         lambda rows: [r for r in rows if r.get("arm") == "P0"], 0.5160),
+        ("scale probe P0", v2 / "uplift/preds_scale_probe_300.jsonl",
+         lambda rows: rows, 0.5164),
+        ("MMFakeBench winner validation",
+         mid / "trained_mmfakebench_val_v1/paired.predictions.jsonl",
+         lambda rows: rows, 0.9303),
+        ("MMFakeBench winner test",
+         mid / "trained_mmfakebench_test_v1/paired.predictions.jsonl",
+         lambda rows: [r for r in rows if r.get("status") == "ok"], 0.8372),
+    ]
 
 
 def main():
-    for name, path, select, autopsy in READS:
+    argv = sys.argv[1:]
+    strict = "--strict" in argv
+    root = ROOT
+    if "--data-root" in argv:
+        root = Path(argv[argv.index("--data-root") + 1])
+    reads = build_reads(root)
+    if strict:
+        missing = [str(p) for _, p, _, _ in reads if not p.exists()]
+        if missing:
+            print(json.dumps({"status": "unavailable",
+                              "script": "auc_recompute.py",
+                              "missing": missing}))
+            return 2
+    for name, path, select, autopsy in reads:
         if not path.exists():
             print(f"{name}: FILE ABSENT ({path}) - read not computed")
             continue
@@ -101,7 +125,8 @@ def main():
         print(f"{name}: n={len(rows)} macro OvR AUC = {macro:.4f} "
               f"(autopsy {autopsy:.4f}, {match})")
         print(f"  per-class: {detail}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

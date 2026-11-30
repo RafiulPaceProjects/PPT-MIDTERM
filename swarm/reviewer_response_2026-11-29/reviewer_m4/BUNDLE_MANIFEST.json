@@ -1,0 +1,396 @@
+{
+ "title": "Bundle manifest v1: headline metrics traced to artifacts",
+ "date": "2026-11-29",
+ "plan_item": "Revision resolution plan M4, piece two (reviewer items R11, R12)",
+ "rule": "Every entry names the executed script, the verification script and its commit where one exists, the environment, the checkpoint identity and hash, the population roster, and the per-item file with its sha256 from swarm/provenance/PATH_MANIFEST.md. A gap is stated as an exception or missing with its reason; no gap is filled with a plausible value. Availability is not reproduction (plan addendum, requirement 6).",
+ "counts": {
+  "verified": 16,
+  "exception": 4,
+  "missing": 2,
+  "total": 22
+ },
+ "entries": [
+  {
+   "id": "mmf_test_winner_macro_f1",
+   "metric": "MMFakeBench test macro-F1, winner 0.6020 vs baseline 0.2037",
+   "executed_script": "main run judging (notebook run; laya_trainer.py, misinfo_run, not repo-tracked)",
+   "verification_script": "swarm/math_audits/mmfb_resim.py @ e0c0357; swarm/math_audits/recompute_scoring.py @ 74e4ebc",
+   "environment": "RunPod RTX 4090 pod; laya package r33drichards/laya-vision @ 9e1e2419d855ad3e1a2af4d4bd1ef6be5418842c; torch 2.14.1 / transformers 5.19.0 / peft 0.22.0 (recorded in laya_trainer.py)",
+   "checkpoint": {
+    "name": "MMFakeBench winner (full, soft_ce, 735 steps, seed 20261122)",
+    "sha256": null,
+    "identity": "weights file is not in this VM's staging set; identity rests on the run receipts and the surviving per-item predictions"
+   },
+   "population": "official test, 9,999 comparable of 10,000 attempted (row test:3824 undecodable)",
+   "per_item_file": "mainrun_artifacts/data/processed/midterm/trained_mmfakebench_test_v1/paired.predictions.jsonl",
+   "per_item_sha256": "668b9ccd78a2c6a8084200bd3ca96604e382d005f3b70d23b04c271a31f55c71",
+   "paired_baseline_file": "mainrun_artifacts/data/reports/ablation_test_paired.predictions.jsonl",
+   "paired_baseline_sha256": "be8de10ed938b16d7fcdcbd517ba8bf4439fe2c89191ff51fe86ffa04f30130f",
+   "status": "verified",
+   "notes": "test scored exactly once; recompute reproduces 0.6020 (0.60203) from the stored file"
+  },
+  {
+   "id": "mmf_test_delta",
+   "metric": "MMFakeBench test paired delta +0.3983 macro-F1 [+0.3853, +0.4109], accuracy +0.3487 [+0.3367, +0.3605]",
+   "executed_script": "main run judging",
+   "verification_script": "swarm/math_audits/mmfb_resim.py @ e0c0357",
+   "environment": "RunPod RTX 4090 pod; laya package r33drichards/laya-vision @ 9e1e2419d855ad3e1a2af4d4bd1ef6be5418842c; torch 2.14.1 / transformers 5.19.0 / peft 0.22.0 (recorded in laya_trainer.py)",
+   "checkpoint": {
+    "name": "MMFakeBench winner (full, soft_ce, 735 steps, seed 20261122)",
+    "sha256": null,
+    "identity": "weights file is not in this VM's staging set; identity rests on the run receipts and the surviving per-item predictions"
+   },
+   "population": "same 9,999 paired rows",
+   "per_item_file": "mainrun_artifacts/data/processed/midterm/trained_mmfakebench_test_v1/paired.predictions.jsonl",
+   "per_item_sha256": "668b9ccd78a2c6a8084200bd3ca96604e382d005f3b70d23b04c271a31f55c71",
+   "paired_baseline_file": "mainrun_artifacts/data/reports/ablation_test_paired.predictions.jsonl",
+   "paired_baseline_sha256": "be8de10ed938b16d7fcdcbd517ba8bf4439fe2c89191ff51fe86ffa04f30130f",
+   "status": "verified",
+   "notes": "paired resampling, 10,000 resamples, seed 20261122, numpy PCG64 stream (named in the resimulation); recorded interval upper endpoint 0.4108 vs resimulated 0.4109, one interval position under the draw stream"
+  },
+  {
+   "id": "mmf_test_accuracy",
+   "metric": "MMFakeBench test accuracy, winner 0.6130 vs baseline 0.2642",
+   "executed_script": "main run judging",
+   "verification_script": "swarm/math_audits/recompute_scoring.py @ 74e4ebc",
+   "environment": "RunPod RTX 4090 pod; laya package r33drichards/laya-vision @ 9e1e2419d855ad3e1a2af4d4bd1ef6be5418842c; torch 2.14.1 / transformers 5.19.0 / peft 0.22.0 (recorded in laya_trainer.py)",
+   "checkpoint": {
+    "name": "MMFakeBench winner (full, soft_ce, 735 steps, seed 20261122)",
+    "sha256": null,
+    "identity": "weights file is not in this VM's staging set; identity rests on the run receipts and the surviving per-item predictions"
+   },
+   "population": "9,999 paired rows",
+   "per_item_file": "mainrun_artifacts/data/processed/midterm/trained_mmfakebench_test_v1/paired.predictions.jsonl",
+   "per_item_sha256": "668b9ccd78a2c6a8084200bd3ca96604e382d005f3b70d23b04c271a31f55c71",
+   "paired_baseline_file": "mainrun_artifacts/data/reports/ablation_test_paired.predictions.jsonl",
+   "paired_baseline_sha256": "be8de10ed938b16d7fcdcbd517ba8bf4439fe2c89191ff51fe86ffa04f30130f",
+   "status": "verified",
+   "notes": "recompute gives 0.61296 accuracy and 0.60203 macro-F1"
+  },
+  {
+   "id": "mmf_val_winner_read",
+   "metric": "MMFakeBench full-validation winner accuracy 0.7690, macro-F1 0.7571",
+   "executed_script": "main run judging",
+   "verification_script": "swarm/math_audits/mmfb_resim.py @ e0c0357; reviewer_m1 exposure ledger recompute",
+   "environment": "RunPod RTX 4090 pod; laya package r33drichards/laya-vision @ 9e1e2419d855ad3e1a2af4d4bd1ef6be5418842c; torch 2.14.1 / transformers 5.19.0 / peft 0.22.0 (recorded in laya_trainer.py)",
+   "checkpoint": {
+    "name": "MMFakeBench winner (full, soft_ce, 735 steps, seed 20261122)",
+    "sha256": null,
+    "identity": "weights file is not in this VM's staging set; identity rests on the run receipts and the surviving per-item predictions"
+   },
+   "population": "MIXED by role (M1 ledger): 490 train + 105 tune + 105 calib + 300 confirmation of the 1,000 validation items; per-partition accuracy train 0.9306, tune 0.6381, calib 0.6095, confirmation 0.6067. A mixed-population diagnostic, not a held-out headline",
+   "per_item_file": "mainrun_artifacts/data/processed/midterm/trained_mmfakebench_val_v1/paired.predictions.jsonl",
+   "per_item_sha256": "7f29e1c046c60b6d534e9fd38079cefcea0652d28600af696ddfc786720106aa",
+   "paired_baseline_file": "mainrun_artifacts/data/processed/midterm/baseline_mmfakebench_val_v1/paired.predictions.jsonl",
+   "paired_baseline_sha256": "33d2e5306cd65fb6575f6c989f48fdba5994cf6c5337cd2067d49fd4958b229f",
+   "status": "verified",
+   "notes": "value recomputes exactly; the population label is the M1 correction and travels with the number"
+  },
+  {
+   "id": "mmf_val_auc_winner",
+   "metric": "MMFakeBench validation macro one-vs-rest AUC, winner 0.9302",
+   "executed_script": "comparative autopsy compute (WHY_MMF_WON)",
+   "verification_script": "swarm/math_audits/auc_recompute.py @ 20476a0 (exact-fraction confirmed)",
+   "environment": "This VM, desk recompute from stored files (stdlib / numpy), no new judging",
+   "checkpoint": {
+    "name": "MMFakeBench winner (full, soft_ce, 735 steps, seed 20261122)",
+    "sha256": null,
+    "identity": "weights file is not in this VM's staging set; identity rests on the run receipts and the surviving per-item predictions"
+   },
+   "population": "full validation 1,000 (mixed by role, see mmf_val_winner_read)",
+   "per_item_file": "mainrun_artifacts/data/processed/midterm/trained_mmfakebench_val_v1/paired.predictions.jsonl",
+   "per_item_sha256": "7f29e1c046c60b6d534e9fd38079cefcea0652d28600af696ddfc786720106aa",
+   "status": "verified",
+   "notes": "the autopsy's recorded 0.9303 is a rounding-order artifact (round each per-class AUC first); the exact stored-file value 0.9302 governs claims; the recorded value stands unedited with its errata"
+  },
+  {
+   "id": "mmf_tune_winner_receipt",
+   "metric": "Winner tune macro-F1 0.7389 (selection read, 105 tune items)",
+   "executed_script": "main run grid selection",
+   "verification_script": null,
+   "environment": "RunPod RTX 4090 pod; laya package r33drichards/laya-vision @ 9e1e2419d855ad3e1a2af4d4bd1ef6be5418842c; torch 2.14.1 / transformers 5.19.0 / peft 0.22.0 (recorded in laya_trainer.py)",
+   "checkpoint": {
+    "name": "MMFakeBench winner (full, soft_ce, 735 steps, seed 20261122)",
+    "sha256": null,
+    "identity": "weights file is not in this VM's staging set; identity rests on the run receipts and the surviving per-item predictions"
+   },
+   "population": "tune partition, 105 items",
+   "per_item_file": null,
+   "per_item_sha256": null,
+   "status": "missing",
+   "notes": "receipt-only: result.json is internally consistent (recalls sum to 78) but no per-item tune prediction file survives on this VM; a paired-path read of the same 105 items gives 0.6261; the registered E1 re-judge (Session 1, Step 2) exists to settle it"
+  },
+  {
+   "id": "ncp_part1_val_accuracy",
+   "metric": "NewsCLIPpings Part I validation accuracy, trained 0.5104 vs baseline 0.5141 (H2 NOT MET)",
+   "executed_script": "main run judging",
+   "verification_script": "swarm/math_audits/recompute_scoring.py @ 74e4ebc",
+   "environment": "RunPod RTX 4090 pod; laya package r33drichards/laya-vision @ 9e1e2419d855ad3e1a2af4d4bd1ef6be5418842c; torch 2.14.1 / transformers 5.19.0 / peft 0.22.0 (recorded in laya_trainer.py)",
+   "checkpoint": {
+    "name": "Stage A NewsCLIPpings winner (stagea_winner)",
+    "sha256": "9009d385f2fbc37f5309b71367be57aff008435fb381dcd66e64de88cce0146c",
+    "identity": "HF repo RafiulHaiderbro/laya-vision-fullft-newsclippings; staging copy hash-verified"
+   },
+   "population": "validation 7,024 rows; trained arm's 2,001 train items drawn from the train split",
+   "per_item_file": "mainrun_artifacts/data/processed/midterm/trained_newsclippings_val_v1/paired.predictions.jsonl",
+   "per_item_sha256": "54d9db8a2c6ca3f4a92a42eb926c445f9d5c466f5f2f7c990fabe475405ed946",
+   "paired_baseline_file": "mainrun_artifacts/data/processed/midterm/baseline_newsclippings_val_v1/paired.predictions.jsonl",
+   "paired_baseline_sha256": "ef6a8905b69b5ed1d9e0fb1cdecc5daacc1be36c5562efaad3edb9021caf2797",
+   "status": "exception",
+   "notes": "the read recomputes from surviving per-item files; exception because the 2,001-item training roster does not survive as a standalone file (M1 ledger), so train/eval disjointness rests on the source splits' construction, not a roster check"
+  },
+  {
+   "id": "probe_stageA_reads",
+   "metric": "Probe Stage A: P0 headline 0.4300, P1A 0.4500, paired delta +0.0200 [-0.0267, +0.0667] (NOT POSITIVE)",
+   "executed_script": "v2_probe/audit_scorer.py (misinfo_run, not repo-tracked)",
+   "verification_script": "swarm/math_audits/recompute_scoring.py @ 74e4ebc",
+   "environment": "RunPod probe pods; frozen evidence snapshots",
+   "checkpoint": {
+    "name": "Stage A NewsCLIPpings winner (stagea_winner)",
+    "sha256": "9009d385f2fbc37f5309b71367be57aff008435fb381dcd66e64de88cce0146c",
+    "identity": "HF repo RafiulHaiderbro/laya-vision-fullft-newsclippings; staging copy hash-verified"
+   },
+   "population": "frozen 300 probe (152 pristine, 148 falsified), NewsCLIPpings validation ids",
+   "per_item_file": "v2_probe/preds_stageA_300.jsonl",
+   "per_item_sha256": "9551933d206f0656812c4e2c82052f27cdf5b9730498f691cb5c7bbaf48c8caa",
+   "status": "verified",
+   "notes": "probe images were streamed from the VisualNews origin and not stored, by design; the evidence sets are frozen and hashed"
+  },
+  {
+   "id": "probe_stageB_p1a",
+   "metric": "Probe Stage B P1A headline: recorded 0.5000 under the applied rule; 0.3200 under the specified (tempered) rule",
+   "executed_script": "v2_probe/audit_scorer.py",
+   "verification_script": "swarm/math_audits/tempered_rescoring.py @ 3100886",
+   "environment": "RunPod probe pods; frozen evidence snapshots",
+   "checkpoint": {
+    "name": "Stage B evidence-trained checkpoint (stageb)",
+    "sha256": "a598f41d1a1254b6db3bd68657b48c35905d4dc78c3a15b78d4690a11ff1aa13",
+    "identity": "staging copy hash-verified"
+   },
+   "population": "frozen 300 probe",
+   "per_item_file": "v2_probe/preds_stageB_300.jsonl",
+   "per_item_sha256": "0305b3b0d77c1d7aae41ae18d87d94a2fa33fb741cf13eb1b9743a9867b257b3",
+   "status": "verified",
+   "notes": "both rows verified; only the specified-rule row may be cited as the fitted read (finding e1332992); fit files now carry the adopted raw-equivalent thresholds with the tempered originals preserved as .orig"
+  },
+  {
+   "id": "scale_probe_pass1",
+   "metric": "Scale probe pass 1: headline 0.0467, including-uncertain 0.5000, uncertain 274 of 300",
+   "executed_script": "v2_probe/audit_scorer.py (Amendment 15 read)",
+   "verification_script": "swarm/math_audits/recompute_scoring.py @ 74e4ebc (recomputed exactly in the 2026-11-29 strict run)",
+   "environment": "RunPod probe pods",
+   "checkpoint": {
+    "name": "Scale probe checkpoint (10,040 items, 4,900 steps)",
+    "sha256": "7f2566dcff5d02f0766e54eac9c9ba8e19e3e9bf87c3e6e295700e34c8e8c130f",
+    "identity": "staging copy hash-verified"
+   },
+   "population": "frozen 300 probe; probe trained on 10,040 train items, tune roster 204 survives",
+   "per_item_file": "v2_probe/uplift/preds_scale_probe_300.jsonl",
+   "per_item_sha256": "9a775cac5b8dc9295a81017700775be2c50add260561f54acc355f84a2c23d64",
+   "status": "verified",
+   "notes": "delta against Stage A P0: -0.3833 [-0.4433, -0.3267]"
+  },
+  {
+   "id": "cal1_fit_split",
+   "metric": "CAL-1 fit-split ECE 0.2664 to 0.0865 at T = 8.4214 (calib partition)",
+   "executed_script": "main run calibration (calibration.json)",
+   "verification_script": "swarm/math_audits/recompute_scoring.py @ 74e4ebc (cal1 block, full-validation form)",
+   "environment": "RunPod RTX 4090 pod; laya package r33drichards/laya-vision @ 9e1e2419d855ad3e1a2af4d4bd1ef6be5418842c; torch 2.14.1 / transformers 5.19.0 / peft 0.22.0 (recorded in laya_trainer.py)",
+   "checkpoint": {
+    "name": "MMFakeBench winner (full, soft_ce, 735 steps, seed 20261122)",
+    "sha256": null,
+    "identity": "weights file is not in this VM's staging set; identity rests on the run receipts and the surviving per-item predictions"
+   },
+   "population": "calib partition, 105 items (210 records)",
+   "per_item_file": "mainrun_artifacts/data/processed/midterm/trained_mmfakebench_val_v1/paired.predictions.jsonl",
+   "per_item_sha256": "7f29e1c046c60b6d534e9fd38079cefcea0652d28600af696ddfc786720106aa",
+   "status": "verified",
+   "notes": "fit value and fit-split reads are the calibration record's; the temperature was fitted on this partition, so this is a fit read, not an evaluation"
+  },
+  {
+   "id": "cal1_full_validation",
+   "metric": "CAL-1 full-validation ECE 0.1060 raw to 0.3955 at T = 8.4214",
+   "executed_script": "main run calibration evaluation",
+   "verification_script": "swarm/math_audits/recompute_scoring.py @ 74e4ebc (0.10602 and 0.39551 recomputed 2026-11-29)",
+   "environment": "RunPod RTX 4090 pod; laya package r33drichards/laya-vision @ 9e1e2419d855ad3e1a2af4d4bd1ef6be5418842c; torch 2.14.1 / transformers 5.19.0 / peft 0.22.0 (recorded in laya_trainer.py)",
+   "checkpoint": {
+    "name": "MMFakeBench winner (full, soft_ce, 735 steps, seed 20261122)",
+    "sha256": null,
+    "identity": "weights file is not in this VM's staging set; identity rests on the run receipts and the surviving per-item predictions"
+   },
+   "population": "MIXED by role (M1 ledger): all 1,000 validation items, of which 490 trained the winner, 105 selected it, 105 fitted the temperature; the record's 'held-out' wording for this read is contradicted by the ledger",
+   "per_item_file": "mainrun_artifacts/data/processed/midterm/trained_mmfakebench_val_v1/paired.predictions.jsonl",
+   "per_item_sha256": "7f29e1c046c60b6d534e9fd38079cefcea0652d28600af696ddfc786720106aa",
+   "status": "verified",
+   "notes": "the recorded 0.1056 in some texts is superseded by the stored-file value 0.1060; the harm direction survives on the disjoint slice at about an eighth of the size (next entry)"
+  },
+  {
+   "id": "cal1_confirmation_slice",
+   "metric": "CAL-1 on the disjoint confirmation 300: ECE 0.2143 raw to 0.2506 at T = 8.4214",
+   "executed_script": "reviewer_m1 exposure ledger recompute, 2026-11-29",
+   "verification_script": "swarm/reviewer_response_2026-11-29/reviewer_m1/EXPOSURE_LEDGER.md",
+   "environment": "This VM, desk recompute from stored files (stdlib / numpy), no new judging",
+   "checkpoint": {
+    "name": "MMFakeBench winner (full, soft_ce, 735 steps, seed 20261122)",
+    "sha256": null,
+    "identity": "weights file is not in this VM's staging set; identity rests on the run receipts and the surviving per-item predictions"
+   },
+   "population": "confirmation partition, 300 items: the only slice the winner neither trained on, nor was selected on, nor had its temperature fitted on (roster-verified); October baseline work had read the full validation population, so the slice is disjoint from the November roles, not unread before November",
+   "per_item_file": "mainrun_artifacts/data/processed/midterm/trained_mmfakebench_val_v1/paired.predictions.jsonl",
+   "per_item_sha256": "7f29e1c046c60b6d534e9fd38079cefcea0652d28600af696ddfc786720106aa",
+   "status": "verified",
+   "notes": "harm 0.0363 against the recorded 0.2895 on the mixed population"
+  },
+  {
+   "id": "cal1_splithalf_repair",
+   "metric": "Split-half refit T about 1.65: ECE 0.0994 to 0.021",
+   "executed_script": "main run calibration (split-half)",
+   "verification_script": "S1 desk test 2026-11-29 (f34a800d): held as a same-distribution split-half result",
+   "environment": "RunPod RTX 4090 pod; laya package r33drichards/laya-vision @ 9e1e2419d855ad3e1a2af4d4bd1ef6be5418842c; torch 2.14.1 / transformers 5.19.0 / peft 0.22.0 (recorded in laya_trainer.py)",
+   "checkpoint": {
+    "name": "MMFakeBench winner (full, soft_ce, 735 steps, seed 20261122)",
+    "sha256": null,
+    "identity": "weights file is not in this VM's staging set; identity rests on the run receipts and the surviving per-item predictions"
+   },
+   "population": "halves of the same mixed 1,000 validation items; a same-population repair, not a drift or held-out result",
+   "per_item_file": "mainrun_artifacts/data/processed/midterm/trained_mmfakebench_val_v1/paired.predictions.jsonl",
+   "per_item_sha256": "7f29e1c046c60b6d534e9fd38079cefcea0652d28600af696ddfc786720106aa",
+   "status": "verified",
+   "notes": "the paper ships T = 1.0; the repair shows the harm is a distribution-mismatch effect, not a fitting effect"
+  },
+  {
+   "id": "verite_part1_transfer",
+   "metric": "VERITE Part I full-set accuracy, transfer 0.3506 vs baseline 0.3467 (H3 NOT MET)",
+   "executed_script": "main run judging",
+   "verification_script": "swarm/math_audits/recompute_scoring.py @ 74e4ebc (verite_val_accs)",
+   "environment": "RunPod RTX 4090 pod; laya package r33drichards/laya-vision @ 9e1e2419d855ad3e1a2af4d4bd1ef6be5418842c; torch 2.14.1 / transformers 5.19.0 / peft 0.22.0 (recorded in laya_trainer.py)",
+   "checkpoint": {
+    "name": "Stage A NewsCLIPpings winner (stagea_winner)",
+    "sha256": "9009d385f2fbc37f5309b71367be57aff008435fb381dcd66e64de88cce0146c",
+    "identity": "HF repo RafiulHaiderbro/laya-vision-fullft-newsclippings; staging copy hash-verified"
+   },
+   "population": "local extraction, 1,001 rows of the official 1,000-item dataset",
+   "per_item_file": "mainrun_artifacts/data/processed/midterm/trained_verite_val_v1/paired.predictions.jsonl",
+   "per_item_sha256": "55652f2af209a3708594a548e112f5f535981add69e8885b22ae3a08904cd2ec",
+   "paired_baseline_file": "mainrun_artifacts/data/processed/midterm/baseline_verite_val_v1/paired.predictions.jsonl",
+   "paired_baseline_sha256": "044ec45311ddb3078838afcea0c35178c39123aab4dc052ff3f38ec7298304d6",
+   "status": "verified",
+   "notes": "label churn 543 of 1,001 for a net +0.4 points"
+  },
+  {
+   "id": "verite_heldout_200",
+   "metric": "VERITE held-out 200 accuracy: BASE 0.285, TRANSFER 0.320, EVIDENCE 0.325, ADAPTED 0.330 (registered success NOT MET)",
+   "executed_script": "v2_probe/audit_scorer.py",
+   "verification_script": "swarm/math_audits/recompute_scoring.py @ 74e4ebc (exact, 2026-11-29 strict run); consult verite_auc.py @ 05343dc",
+   "environment": "RunPod probe pods",
+   "checkpoint": {
+    "name": "VERITE adapted checkpoint (245 steps)",
+    "sha256": null,
+    "identity": "original pull was truncated; the scored checkpoint is the exact retrain of 2026-11-23 (held-out agreement 200 of 200); weights not in the staging set"
+   },
+   "population": "frozen held-out 200 (65 true, 65 miscaptioned, 70 out-of-context), group-aware split seed 20261122; roster survives as the ids in the four arms' files",
+   "per_item_file": "v2_probe/verite_out/preds_adapted.jsonl",
+   "per_item_sha256": "8703189b5bf547d10c9b8459da84aa56e325aa4618444616ff16d799a2afa741",
+   "status": "verified",
+   "notes": "four per-item files, one per arm: preds_base 6a89565f, preds_transfer 0519fd74, preds_evidence 99ba179d, preds_adapted 8703189b (first 16 of each sha256, full values in the JSON manifest); ADAPTED minus TRANSFER +0.010 [-0.080, +0.095]; the out-of-context per-class AUC is significantly inverted in TRANSFER and ADAPTED (finding cabf19ed)"
+  },
+  {
+   "id": "verite_full_adapted",
+   "metric": "VERITE full-set ADAPTED accuracy 0.4725",
+   "executed_script": "Amendment 14 full-set scoring",
+   "verification_script": null,
+   "environment": "RunPod probe pods",
+   "checkpoint": {
+    "name": "VERITE adapted checkpoint (245 steps)",
+    "sha256": null,
+    "identity": "original pull was truncated; the scored checkpoint is the exact retrain of 2026-11-23 (held-out agreement 200 of 200); weights not in the staging set"
+   },
+   "population": "all 1,001 rows, of which 801 are the adapted arm's own train and tune side",
+   "per_item_file": "v2_probe/uplift/preds_verite_full_adapted.jsonl",
+   "per_item_sha256": "30081681fbb2c700fc53ee322936d9bf6c5358b84ba607f0fc2a0bb476c24092",
+   "status": "exception",
+   "notes": "inflated by construction and never a headline; the clean read is the held-out 200 at 0.330 (previous entry); the adapted checkpoint is the exact retrain after the truncated pull"
+  },
+  {
+   "id": "armW_reads",
+   "metric": "Arm W (Wikipedia) paired headline delta: fitted -0.0500 [-0.1167, +0.0200]; plain thresholds +0.0267, interval crossing zero",
+   "executed_script": "v2_probe/audit_scorer.py",
+   "verification_script": "swarm/math_audits/tempered_rescoring.py @ 3100886 (Arm W rows under both rules)",
+   "environment": "RunPod probe pods; frozen Wikipedia FTS5 corpus",
+   "checkpoint": {
+    "name": "Stage B evidence-trained checkpoint (stageb)",
+    "sha256": "a598f41d1a1254b6db3bd68657b48c35905d4dc78c3a15b78d4690a11ff1aa13",
+    "identity": "staging copy hash-verified"
+   },
+   "population": "frozen 300 probe",
+   "per_item_file": "v2_probe/preds_wiki_300.jsonl",
+   "per_item_sha256": "9ae4fdc5bf4eaa2056a60f8ec24b921b0882f395edbbe29e836fec8b09eda912",
+   "status": "verified",
+   "notes": "no reliable headline effect in either threshold view; the arm's value is diagnostic (no pristine collapse in its pair-only arm)"
+  },
+  {
+   "id": "loop_verdict_hh",
+   "metric": "H-H loop verdict NOT SUPPORTED: loop-all headline 0.1267, uncertain 224; gated 0.1567, uncertain 210; legs 1 and 3 false, 2 and 4 true, strong form false",
+   "executed_script": "pod runners run_run1_attempt2.py and run_run1_score.py (pulled copies in pod_capture_2026-11-29)",
+   "verification_script": "research-brain finding 7ebc59bd; companion finding 949a9898",
+   "environment": "NRP JupyterHub A100 pod; torch 2.14.1+cu130, transformers 5.19.0, torchvision 0.29.1+cu130, torchaudio 2.11.0+cu130",
+   "checkpoint": {
+    "name": "Scale probe checkpoint (10,040 items, 4,900 steps)",
+    "sha256": "7f2566dcff5d02f0766e54eac9c9ba8e19e3e9bf87c3e6e295700e34c8e8c130f",
+    "identity": "staging copy hash-verified"
+   },
+   "population": "frozen 300 probe, pass 1 and pass 2",
+   "per_item_file": "pod_capture_2026-11-29/run1/work/preds_loop_pass2.jsonl",
+   "per_item_sha256": "5d9b7c2035efd558f0f47b2cd8dbd29e01edf0729dc8b11e13f8f9cdabc3bcb8",
+   "status": "verified",
+   "notes": "results file loop-test-results.json sha256 f5737cc1c33972fcdf75792290904f589b6c2e17120dae344dca2278c3428862; pass-1 file sha256 a43688eab8b7cd6fa19b0f90e3ceda6e2eff2613f5c9862287bbde87c7a7d9fa; attempt 2 ran under the corrected gate (headline within 1/300, agreement 297 of 300) after attempt 1 failed the registered gate and stands failed on the record"
+  },
+  {
+   "id": "run3_w1_inband",
+   "metric": "Run 3 W1 retrain: tune macro-F1 0.6213 vs original 0.6533 (difference 0.0320, inside the registered 0.05 band); tune accuracy 0.6190 vs 0.6571",
+   "executed_script": "train_mmf.py unmodified (recipe-recovered from the recorded base, owner-accepted 2026-11-29)",
+   "verification_script": "pod capture record POD_CAPTURE_2026-11-29.md; results file w1-retrain-results.json sha256 a5d675e8ed33120711202f6bd3c0e62ec62c3182f482c3cd2e1189da802720ae",
+   "environment": "NRP JupyterHub A100 pod; torch 2.14.1+cu130, transformers 5.19.0, torchvision 0.29.1+cu130, torchaudio 2.11.0+cu130",
+   "checkpoint": {
+    "name": "W1 recipe-recovered retrain checkpoint (Run 3)",
+    "sha256": "b7516e8a89d28e3d4f027c374d6bbb67c2ae6e35c6eea6071ab20c6d04ea2",
+    "identity": "hash as recorded in the 2026-11-29 pod capture for the verified 8-part split on the pod volume; not recomputed on this VM; pull owed"
+   },
+   "population": "MMFakeBench tune partition, 105 items; train file 980 records",
+   "per_item_file": null,
+   "per_item_sha256": null,
+   "status": "exception",
+   "notes": "the results JSON survives on this VM; the checkpoint weights survive only on the pod volume as a verified 8-part split (hash from the capture record, not recomputed here) and the pull is still owed, so restoration is unproven until the checkpoint loads from a durable copy (plan addendum, requirement 6)"
+  },
+  {
+   "id": "leakage_ceiling",
+   "metric": "Metadata leakage ceiling recorded as 0.9150 macro-F1 on the tune split (text_source and image_source rule)",
+   "executed_script": "main run leakage audit",
+   "verification_script": "swarm/math_audits/MATH_AUDIT_SCORING.md (audit 1)",
+   "environment": "RunPod RTX 4090 pod; laya package r33drichards/laya-vision @ 9e1e2419d855ad3e1a2af4d4bd1ef6be5418842c; torch 2.14.1 / transformers 5.19.0 / peft 0.22.0 (recorded in laya_trainer.py)",
+   "checkpoint": null,
+   "population": "tune partition as recorded",
+   "per_item_file": null,
+   "per_item_sha256": null,
+   "status": "missing",
+   "notes": "math audit 1: no stored variant reproduces macro-F1 0.9150 (all-val 0.8974, dev 0.9405, conf 0.9059, tune-105 0.9692); the all-val rule accuracy 0.9500 does reproduce; the ban rationale stands (13 of 14 source pairs label-pure) but the recorded sentence must not be cited as written"
+  },
+  {
+   "id": "phase3_mmf_screen_auc",
+   "metric": "Phase 3 MMFakeBench screen AUC 0.8730 (stored evaluation) on the confirmation 300",
+   "executed_script": "Phase 3 frozen evaluation (frozen tau 0.65, T = 2.4617)",
+   "verification_script": "swarm/math_audits/recompute_scoring.py @ 74e4ebc (phase3 blocks); finding 59ee8705",
+   "environment": "RunPod RTX 4090 pod; laya package r33drichards/laya-vision @ 9e1e2419d855ad3e1a2af4d4bd1ef6be5418842c; torch 2.14.1 / transformers 5.19.0 / peft 0.22.0 (recorded in laya_trainer.py)",
+   "checkpoint": {
+    "name": "MMFakeBench winner (full, soft_ce, 735 steps, seed 20261122)",
+    "sha256": null,
+    "identity": "weights file is not in this VM's staging set; identity rests on the run receipts and the surviving per-item predictions"
+   },
+   "population": "confirmation 300 validation items",
+   "per_item_file": "v2_probe/runs/noul_drilldown/mmf/preds_val_S.jsonl",
+   "per_item_sha256": "ff0c311dfa7cdea70392735e736579ccadad6cdd0d095aa79bd55820048ffeff",
+   "status": "exception",
+   "notes": "two stored score variables exist for the same items: on the captured-gap score sigmoid(gap/2.4617) every registered number reproduces (AUC 0.8730); on the preds file's fake_probability column the AUC is 0.8775; the verdict holds under both; any citation must name its score variable"
+  }
+ ]
+}

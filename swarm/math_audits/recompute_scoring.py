@@ -9,6 +9,34 @@ from pathlib import Path
 
 V2 = Path.home() / "workspace/misinfo_run/v2_probe"
 MR = Path.home() / "workspace/misinfo_run"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from strict_check import preflight
+
+# Fail-closed preflight (2026-11-29, revision plan M4, R09): with
+# --strict, any missing required input exits 2 with a JSON
+# unavailable line before anything is loaded. No-op otherwise.
+_MID = MR / "mainrun_artifacts/data/processed/midterm"
+preflight("recompute_scoring.py", [
+    V2 / "stageb_calib_fit.json",
+    V2 / "wiki_calib_fit.json",
+    V2 / "probe_items.jsonl",
+    V2 / "preds_stageA_300.jsonl",
+    V2 / "preds_stageB_300.jsonl",
+    V2 / "preds_wiki_300.jsonl",
+    V2 / "uplift/preds_scale_probe_300.jsonl",
+    V2 / "assembled_probe_repaired.jsonl",
+    _MID / "trained_mmfakebench_val_v1/paired.predictions.jsonl",
+    _MID / "baseline_mmfakebench_val_v1/paired.predictions.jsonl",
+    _MID / "trained_mmfakebench_test_v1/paired.predictions.jsonl",
+    MR / "mainrun_artifacts/data/reports/ablation_test_paired.predictions.jsonl",
+    V2 / "runs/noul_drilldown/mmf/preds_val_S.jsonl",
+    V2 / "runs/noul_drilldown/mmf/capture_val_S.jsonl",
+    V2 / "verite_out/preds_base.jsonl",
+    V2 / "verite_out/preds_transfer.jsonl",
+    V2 / "verite_out/preds_evidence.jsonl",
+    V2 / "verite_out/preds_adapted.jsonl",
+])
 OUT = {}
 
 def load_jsonl(p):

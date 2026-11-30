@@ -15,11 +15,30 @@ before any restated row is produced.
 import json
 import math
 import random
+import sys
 from collections import defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from strict_check import preflight
+
 V2 = Path.home() / "workspace/misinfo_run/v2_probe"
 OUT = Path(__file__).resolve().parent
+
+# Fail-closed preflight (2026-11-29, revision plan M4, R09): with
+# --strict, any missing required input exits 2 with a JSON
+# unavailable line before anything is loaded. No-op otherwise.
+preflight("tempered_rescoring.py", [
+    V2 / "stageb_calib_fit.json",
+    V2 / "wiki_calib_fit.json",
+    V2 / "probe_items.jsonl",
+    V2 / "preds_stageA_300.jsonl",
+    V2 / "preds_stageB_300.jsonl",
+    V2 / "preds_wiki_300.jsonl",
+    V2 / "uplift/preds_scale_probe_300.jsonl",
+    V2 / "uplift/stageb_tune_items.jsonl",
+    V2 / "uplift/preds_stageb_tune.jsonl",
+])
 
 FIT_B = json.loads((V2 / "stageb_calib_fit.json").read_text())
 FIT_W = json.loads((V2 / "wiki_calib_fit.json").read_text())

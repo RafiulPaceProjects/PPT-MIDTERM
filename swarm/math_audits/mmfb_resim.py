@@ -10,11 +10,25 @@ n=9999 x 10,000 within reason; the statistic and positions are the
 study's, the draw stream is numpy's and is named as such in the report).
 """
 import json
+import sys
 from pathlib import Path
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from strict_check import preflight
+
 MR = Path.home() / "workspace/misinfo_run"
 P = MR / "mainrun_artifacts/data/processed/midterm"
+
+# Fail-closed preflight (2026-11-29, revision plan M4, R09): with
+# --strict, any missing required input exits 2 with a JSON
+# unavailable line before anything is loaded. No-op otherwise.
+preflight("mmfb_resim.py", [
+    P / "trained_mmfakebench_test_v1/paired.predictions.jsonl",
+    MR / "mainrun_artifacts/data/reports/ablation_test_paired.predictions.jsonl",
+    P / "trained_mmfakebench_val_v1/paired.predictions.jsonl",
+    P / "baseline_mmfakebench_val_v1/paired.predictions.jsonl",
+])
 LABELS = ["original", "textual_veracity_distortion", "visual_veracity_distortion", "mismatch"]
 LIDX = {l: i for i, l in enumerate(LABELS)}
 SEED = 20261122

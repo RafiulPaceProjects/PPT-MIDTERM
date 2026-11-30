@@ -78,7 +78,7 @@ entries against a share fixed in advance.
   record in C1.
 - Gate 2 reads a shift-invariant score at a fixed 0.5 cut.
 - The study's October frozen-feature linear probe already reached
-  NewsCLIPpings test AUC 0.598 at 71,072 items
+  NewsCLIPpings test AUC 0.598 on 7,264 items (trained on 71,072)
   (`finals/paper/LAYA_Baseline_Paper_Draft_2026-11-22.tex` line
   123), above every trained choice read; the kill's routing ("the
   absence is in the representation") is pre-contradicted and the

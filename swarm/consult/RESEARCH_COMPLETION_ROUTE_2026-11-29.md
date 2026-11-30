@@ -42,7 +42,7 @@ written:
 | K1 | An abstention-accounting instrument (decided fraction, lost-correct, delivered risk) with a measured operating characteristic | F4 constructed controls; F2 self-restatement | no |
 | K2 | Two documented ways a headline is manufactured: abstention collapse (Stage B, Arm W) and fit-space mismatch (tempered rescoring) | record 3.6, 5.3; TEMPERED_RESCORING | yes |
 | K3 | Ranking diagnosis: the decision layer cannot create an ordering the scores lack | autopsy section 6; E3 frozen probe; E4 ranking arms | partly |
-| K4 | Recoverability census: the field's released results cannot be restated | ACQUISITION_CENSUS; K2 declaration | yes, as a negative census |
+| K4 | Desk recoverability census: no per-item releases are documented for the frozen eight-system list | ACQUISITION_CENSUS; F10 human verification; acquisition-window results for any obtainability claim | provisional desk check only |
 
 Section plan: I Introduction. II Related work (selective
 classification, risk-coverage, calibration, preregistration,
@@ -83,13 +83,13 @@ and pull the W1 checkpoint (CLAUDE.md queue).
 | 4 | E3: frozen-feature probe at matched items. Featurize the 2,001 ranking-fix items, the 300 probe and the 7,024 validation rows with the frozen base model; fit (i) logistic and (ii) pairwise logistic heads on identical features | decides objective against representation at the linear level, cheaper than three fine-tunes; prior from October: AUC 0.598 at 71,072 items | about 40 min featurize, minutes to fit | new, OWNER, registered before featurizing |
 | 5 | E4: ranking arms R1, C1, R2 under the amended registration | the constructive half of the paper | about 3.5 h with validation judging | registered plus F5 amendment |
 
-Reading rule for E3 against E4, fixed now: if E3's pairwise head
-beats its logistic head with the interval excluding 0, the objective
-matters even on frozen features and R1 has a prior; if both heads
-sit near 0.60 with intervals overlapping, the frozen representation
-caps ranking near 0.60, the 0.70 line is not expected from R1, and
-the vision-tower registration is written immediately rather than
-after a kill.
+Reading rule for E3 against E4, fixed now: compare the heads using
+the paired AUC-difference interval. If the interval is entirely
+above zero, the pairwise objective improves ranking on these frozen
+features; if it covers zero, the comparison is inconclusive.
+Report both heads' achieved AUC without claiming a representation
+ceiling or an upper bound for R1, which fine-tunes the encoder.
+E4 and the vision-tower trigger remain as registered.
 
 ### Session 2, after December 11
 

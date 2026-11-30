@@ -120,7 +120,8 @@ caption(0.95, 9.75, "Source: exp_c_information_ledger_out.json, "
 panel(24.2, 9.3, 23.2, 7.3, "THE HYPOTHESIS LEDGER")
 rows = [
     ("H1", "MET", MIDBLUE,
-     "MMFakeBench adaptation: 0.6020 against a 0.2037 baseline."),
+     "MMFakeBench adaptation: 0.6020 against a 0.2037 baseline. Restated under "
+     "arbitration: decided 0.6374, lost-correct 2,059, delivered risk 0.3614."),
     ("H2", "NOT MET", ACCENT,
      "NewsCLIPpings transfer: 0.5104 against a 0.5141 baseline."),
     ("H3", "NOT MET", ACCENT,
@@ -147,7 +148,7 @@ for i, (name, verdict, color, line) in enumerate(rows):
 caption(24.55, 9.66, "Verdicts as recorded in LAYA_FINAL_RECORD.md.")
 
 # ---------------- Pending band ----------------
-panel(0.6, 2.05, 46.8, 6.9, "SESSION 1, RUNNING TONIGHT: RESULTS LAND HERE")
+panel(0.6, 2.05, 46.8, 6.9, "SESSION 1: REGISTERED EXPERIMENTS")
 slots = [
     ("SLOT E-F", "two-execution disagreement"),
     ("SLOT E1", "tune re-judge, 0.7389 vs 0.6261"),
@@ -161,11 +162,11 @@ for i, (name, sub) in enumerate(slots):
     rect(x, 7.05, 8.9, 0.5, ACCENT)
     text(x + 4.45, 6.55, name, size=19, bold=True, color=NAVY,
          ha="center")
-    text(x + 4.45, 5.15, "PENDING", size=30, bold=True, color=ACCENT,
+    text(x + 4.45, 5.15, "NOT YET RUN", size=27, bold=True, color=ACCENT,
          ha="center")
     text(x + 4.45, 3.85, sub, size=14.5, color=INK, ha="center")
-    text(x + 4.45, 3.05, "filled from the session capture, "
-         "December 2 at the latest", size=12, color=INK, ha="center")
+    text(x + 4.45, 3.05, "registered, not yet run; fills from the "
+         "session capture when it lands", size=12, color=INK, ha="center")
 
 # ---------------- Footer ----------------
 rect(0, 0, W, 1.8, NAVY)

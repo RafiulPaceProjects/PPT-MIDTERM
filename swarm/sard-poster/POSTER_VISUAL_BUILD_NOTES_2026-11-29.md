@@ -80,3 +80,15 @@ and re-check.
 4. Confirm the size against any reply from Prof. Cha; reflow
    if it differs.
 5. Send poster_visual_2026-11-29.pdf to print.
+
+## Addendum, 2026-11-29 (second-round response, MJ6 and minor 1)
+
+Rebuilt with the MJ6 restatement in the H1 ledger row (decided
+0.6374, lost-correct 2,059, delivered risk 0.3614, computed this
+pass; see the text poster's build notes addendum for the full
+record) and the minor 1 print-safe fallback in the slots: the
+Session 1 capture had not landed at rebuild time, so the slots
+read "NOT YET RUN" with "registered, not yet run; fills from the
+session capture when it lands", under the panel title "SESSION
+1: REGISTERED EXPERIMENTS". Preview re-checked clean at 45 dpi:
+no overflow, no collisions, exact 48 x 36 in.

@@ -170,3 +170,33 @@ against the source files named above; the rendered preview at two
 resolutions for overflow, clipping, and legibility; the PDF page
 size (3456 x 2592 pt, exactly 48 x 36 in). Artifact signed off:
 `poster_2026-11-29.pdf` with its source `poster_2026-11-29.py`.
+
+## Addendum, 2026-11-29 (second-round response, MJ6 and minor 1)
+
+Both posters were rebuilt in the second-round referee response.
+MJ6: the winner's arbitration restatement now stands beside the
+0.6020 headline on both: text poster, in the "MMFakeBench: the
+win" block (decided 0.6374, lost-correct 2,059, headline accuracy
+0.4070, delivered risk 0.3614) and in the "How each item is
+judged" three-numbers paragraph (with the interval [0.3498,
+0.3734] and the unregistered stated-target draft caveat); visual
+poster, in the H1 row of the hypothesis ledger. The delivered
+risk was computed in this pass from the stored test scoring
+(swarm/reviewer_response_2026-11-30/mj6/); before it, no arm had
+a delivered risk.
+
+Minor 1 (print-safe fallback): the Session 1 capture had NOT
+landed when this rebuild was made, so the slots carry the
+fallback wording in the print files themselves: text poster
+slots read "registered, not yet run"; visual poster slots read
+"NOT YET RUN" with the line "registered, not yet run; fills from
+the session capture when it lands", and the panel is titled
+"SESSION 1: REGISTERED EXPERIMENTS". If the capture lands before
+the December 2 print, the slots are filled with its values and
+this fallback is superseded; if it does not, the posters print
+honestly as they stand. Preview re-check after the rebuild:
+full-page renders of both read; one defect found and fixed (a
+restatement line added to the text poster's headline strip
+collided with the first column block's header and was removed;
+the restatement stands in the two block texts named above).
+Final state: no overflow, no clipped text, exact 48 x 36 in.

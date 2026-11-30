@@ -154,7 +154,10 @@ y = block(x, y, w, "How each item is judged", [
           "side, the verdict is uncertain. Abstention is a counted output of the system, "
           "not a label added later."),
     ("p", "A headline in this study is three numbers, never one: decided fraction, "
-          "lost-correct count, and delivered risk, each with its paired resampling interval."),
+          "lost-correct count, and delivered risk, each with its paired resampling interval. "
+          "For the headline above: decided 0.6374, lost-correct 2,059, delivered risk 0.3614 "
+          "(interval [0.3498, 0.3734]), under the 0.40 figure in the study's unregistered "
+          "stated-target draft."),
 ])
 y = block(x, y, w, "The hypothesis ledger", [
     ("row", ("H1  MMFakeBench gain", "MET")),
@@ -180,7 +183,9 @@ x, w = 16.05, 15.9
 y = block(x, COLTOP, w, "MMFakeBench: the win", [
     ("p", "Test macro-F1 0.6020 on the official split, 9,999 items, scored exactly once. Baseline "
           "0.2037. Gain +0.3983, paired resampling interval [+0.3853, +0.4108]. Accuracy "
-          "0.6130. Winner: full fine-tune, soft_ce, 735 steps, 490 training items."),
+          "0.6130. Restated under the arbitration rule: decided 0.6374, lost-correct 2,059, "
+          "headline accuracy 0.4070, delivered risk 0.3614. Winner: full fine-tune, soft_ce, "
+          "735 steps, 490 training items."),
     ("row", ("GPT-4V + MMD-Agent (frontier agent)", "0.615")),
     ("row", ("LAYA-Vision (this study)", "0.6020")),
     ("row", ("SCPO (fine-tuned, Top-1)", "0.573")),
@@ -273,11 +278,11 @@ y = block(18.45, BTOP, 13.6, "Recovery, and warnings", [
 ])
 print("BOT-M bottom:", y)
 y = block(32.55, BTOP, 14.75, "Pending: Session 1, running now", [
-    ("slot", "SLOT E-F  two-execution disagreement: PENDING"),
-    ("slot", "SLOT E1  tune re-judge, 0.7389 vs 0.6261: PENDING"),
-    ("slot", "SLOT D0  Stage A at k = 4 permutations: PENDING"),
-    ("slot", "SLOT E3  frozen-feature probe: PENDING"),
-    ("slot", "SLOT E4  ranking arms, Gate 1 read: PENDING"),
+    ("slot", "SLOT E-F  two-execution disagreement: registered, not yet run"),
+    ("slot", "SLOT E1  tune re-judge, 0.7389 vs 0.6261: registered, not yet run"),
+    ("slot", "SLOT D0  Stage A at k = 4 permutations: registered, not yet run"),
+    ("slot", "SLOT E3  frozen-feature probe: registered, not yet run"),
+    ("slot", "SLOT E4  ranking arms, Gate 1 read: registered, not yet run"),
     ("ps", "Slots fill from the session capture before the Dec 2 print deadline."),
 ], alert=True)
 print("BOT-R bottom:", y)

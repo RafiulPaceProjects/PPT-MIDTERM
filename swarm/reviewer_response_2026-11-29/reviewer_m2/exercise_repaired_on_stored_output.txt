@@ -1,0 +1,21 @@
+roster joins by item id:
+  probe pass-1 rows: 300; sufficiency probe rows: 300; id sets identical: True
+  tune pass-1 rows: 204; sufficiency tune rows: 204; id sets identical: True
+  pass-1 failures on the probe (audit_scorer verdict at THR_A): 287 of 300
+trigger AUCs (average-rank method):
+  disagreement: 0.8673
+  sufficiency:  0.3925
+matched coverage at selected grid points (decided_acc / lost_correct):
+score         code                  0.25             0.5            0.75             1.0
+disagreement  original  0.0 /  13     0.0067 /  12     0.0133 /  10     0.0433 /   0     
+disagreement  repaired  0.1333 /   3     0.08 /   1     0.0578 /   0     0.0433 /   0     
+sufficiency   original  0.0667 /   8     0.0533 /   5     0.0489 /   2     0.0433 /   0     
+sufficiency   repaired  0.0133 /  12     0.04 /   7     0.0356 /   5     0.0433 /   0     
+  band check 0.25-0.75 (sufficiency decided_acc >= disagreement at every point), original code: True
+  band check 0.25-0.75 (sufficiency decided_acc >= disagreement at every point), repaired code: False
+
+STOP POINT: the representation-probe trigger cannot be scored from stored files.
+  No X_probe.npy or feature file exists in the pod capture (checked 2026-11-29).
+  Producing the features needs readout_features over the scale_probe checkpoint
+  on a GPU. The repaired runner is the code for that run; its venue is a GPU
+  session (NRP JupyterHub). No race verdict is computed or claimed here.

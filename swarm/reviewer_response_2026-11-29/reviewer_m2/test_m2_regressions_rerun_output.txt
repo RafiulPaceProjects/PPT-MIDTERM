@@ -1,0 +1,11 @@
+old logic at coverage 0.5: {'decided_acc': 0.0, 'lost_correct': 1, 'selective_risk': 1.0}
+PASS: DEFECT REPRODUCED (old matched_coverage): decided_acc is 0.0, selective_risk is 1.0, lost_correct is 1 (got acc=0.0, risk=1.0, lost=1)
+corrected logic at coverage 0.5: {'decided_acc': 1.0, 'selective_risk': 0.0, 'lost_correct': 0, 'actual_coverage': 0.5}
+PASS: corrected matched_coverage: decided_acc 1.0, risk 0.0, lost_correct 0, actual coverage 0.5 reported from the final mask 
+PASS: corrected matched_coverage: a later mask changes reported coverage 
+PASS: DEFECT REPRODUCED (old feature expression): output is one scalar per example, shape (2,) (got (2,))
+PASS: corrected feature pooling: shape (2, 4), hidden axis preserved 
+PASS: DEFECT REPRODUCED (positional slice): rows paired with the wrong items' labels (mismatches: 2 of 3)
+PASS: corrected id join on the declared form: every feature row carries its own item's label 
+
+All corrected implementations pass; all three defects reproduced against the extracted old logic.

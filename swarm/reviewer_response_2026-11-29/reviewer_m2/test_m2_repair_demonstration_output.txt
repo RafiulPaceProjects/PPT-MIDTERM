@@ -1,0 +1,23 @@
+PASS - original code decides the HIGHEST-risk item first (defect reproduced) (original at 0.5: decided_acc=1.0, lost_correct=0; it decided item_b, the risky correct one)
+PASS - repaired runner: matched_coverage decides the LOWEST-risk item first (at 0.5: decided_acc=0.0, lost_correct=1; it decided item_a, the low-risk failure)
+PASS - repaired runner: full coverage decides both items 
+PASS - repaired runner: coverage reported from the final decision mask (final mask keeps only item_b: the coverage stage's pick at nominal 0.5 is removed, so reported coverage is 0.0; at nominal 1.0 the reported coverage is 0.5, not 1.0)
+PASS - repaired runner: extracted arm_scores matches audit_scorer semantics ({'headline_acc': 0.5, 'acc_incl_uncertain': 0.5, 'n_uncertain': 0, 'n': 2, 'per_class_headline': {'pristine': 0.5, 'falsified': None}})
+PASS - repaired notebook cell 19: matched_coverage decides the LOWEST-risk item first (at 0.5: decided_acc=0.0, lost_correct=1; it decided item_a, the low-risk failure)
+PASS - repaired notebook cell 19: full coverage decides both items 
+PASS - repaired notebook cell 19: coverage reported from the final decision mask (final mask keeps only item_b: the coverage stage's pick at nominal 0.5 is removed, so reported coverage is 0.0; at nominal 1.0 the reported coverage is 0.5, not 1.0)
+PASS - repaired notebook cell 19: extracted arm_scores matches audit_scorer semantics ({'headline_acc': 0.5, 'acc_incl_uncertain': 0.5, 'n_uncertain': 0, 'n': 2, 'per_class_headline': {'pristine': 0.5, 'falsified': None}})
+PASS - repaired runner: join_features joins by item and form id in roster order (joined markers [30.0, 10.0, 21.0])
+PASS - repaired runner: join_features raises on a duplicate form record 
+PASS - repaired runner: join_features raises on a missing roster item 
+PASS - repaired runner: join_features raises on a feature row outside the roster 
+PASS - repaired notebook cell 18: join_features joins by item and form id in roster order (joined markers [30.0, 10.0, 21.0])
+PASS - repaired notebook cell 18: join_features raises on a duplicate form record 
+PASS - repaired notebook cell 18: join_features raises on a missing roster item 
+PASS - repaired notebook cell 18: join_features raises on a feature row outside the roster 
+PASS - original readout_features contains the scalar collapse (.mean(dim=1)) 
+PASS - repaired readout_features keeps the full vector in code and returns record ids (the old expression is named only in the repair docstring, as history)
+PASS - numpy replay: old expression gives one scalar per example, repaired keeps the full vector (old shape (2,), repaired shape (2, 2))
+PASS - repaired runner has no positional feature slice left in code 
+
+DEMONSTRATION RESULT: PASS - defects reproduce on the original code and every repaired function (runner and notebook) passes.

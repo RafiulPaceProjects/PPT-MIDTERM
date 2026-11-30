@@ -92,3 +92,15 @@ read "NOT YET RUN" with "registered, not yet run; fills from the
 session capture when it lands", under the panel title "SESSION
 1: REGISTERED EXPERIMENTS". Preview re-checked clean at 45 dpi:
 no overflow, no collisions, exact 48 x 36 in.
+
+## Update 2026-11-30 (capture stage, Session 1 closing report)
+- SLOT E1 card filled from the session's closing report (pod-reported,
+  file pull pending): headline 0.5013 in mid blue, sub "tune re-judge
+  macro-F1; fails 0.7389 and 0.6261", note "accuracy 0.6381 matches the
+  ledger; pod-reported, pull pending".
+- SLOT D0 card filled the same way: headline 0.5857, sub "Stage A at
+  k = 4 AUC; single-pass baseline 0.5160", note "above baseline, below
+  the 0.70 line; pod-reported, pull pending".
+- Filled values print in mid blue so a filled card reads differently
+  from an unfilled one at a glance; E-F, E3, E4 keep NOT YET RUN.
+- Rebuilt at 48 x 36 in; slot-band crop checked, no collisions.

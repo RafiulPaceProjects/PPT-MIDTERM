@@ -4,7 +4,10 @@
 # because no TeX toolchain is installed on this VM.
 # Content rules: verified numbers only; fitted-arm rows are the
 # tempered rescored values; CAL-1 carries the M1 ledger correction;
-# Session 1 results are marked PENDING slots, never filled by hand.
+# Session 1 slots fill only from the session's own reports. E1 and D0
+# were filled 2026-11-30 from the session's closing report and are
+# labelled pod-reported pending the file pull; E-F, E3, E4 keep the
+# print-safe fallback until they run.
 import textwrap
 import matplotlib
 matplotlib.use("Agg")
@@ -277,13 +280,13 @@ y = block(18.45, BTOP, 13.6, "Recovery, and warnings", [
           "Jaccard of 0.2161. Freeze and hash snapshots."),
 ])
 print("BOT-M bottom:", y)
-y = block(32.55, BTOP, 14.75, "Pending: Session 1, running now", [
+y = block(32.55, BTOP, 14.75, "Session 1: E1 and D0 in, three to run", [
     ("slot", "SLOT E-F  two-execution disagreement: registered, not yet run"),
-    ("slot", "SLOT E1  tune re-judge, 0.7389 vs 0.6261: registered, not yet run"),
-    ("slot", "SLOT D0  Stage A at k = 4 permutations: registered, not yet run"),
+    ("slot", "SLOT E1  RUN: macro-F1 0.5013; fails 0.7389, 0.6261; accuracy matches ledger"),
+    ("slot", "SLOT D0  RUN: Stage A at k = 4, AUC 0.5857 vs 0.5160; below 0.70 line"),
     ("slot", "SLOT E3  frozen-feature probe: registered, not yet run"),
     ("slot", "SLOT E4  ranking arms, Gate 1 read: registered, not yet run"),
-    ("ps", "Slots fill from the session capture before the Dec 2 print deadline."),
+    ("ps", "E1 and D0 are pod-reported; their file pull is pending. Rest fill after the morning resume."),
 ], alert=True)
 print("BOT-R bottom:", y)
 

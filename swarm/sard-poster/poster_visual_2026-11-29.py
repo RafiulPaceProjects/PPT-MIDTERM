@@ -150,23 +150,32 @@ caption(24.55, 9.66, "Verdicts as recorded in LAYA_FINAL_RECORD.md.")
 # ---------------- Pending band ----------------
 panel(0.6, 2.05, 46.8, 6.9, "SESSION 1: REGISTERED EXPERIMENTS")
 slots = [
-    ("SLOT E-F", "two-execution disagreement"),
-    ("SLOT E1", "tune re-judge, 0.7389 vs 0.6261"),
-    ("SLOT D0", "Stage A at k = 4 permutations"),
-    ("SLOT E3", "frozen-feature probe"),
-    ("SLOT E4", "ranking arms, Gate 1 read"),
+    ("SLOT E-F", "NOT YET RUN", ACCENT, "two-execution disagreement",
+     "registered, not yet run; fills from the "
+     "session capture when it lands"),
+    ("SLOT E1", "0.5013", MIDBLUE,
+     "tune re-judge macro-F1; fails 0.7389 and 0.6261",
+     "accuracy 0.6381 matches the ledger; pod-reported, pull pending"),
+    ("SLOT D0", "0.5857", MIDBLUE,
+     "Stage A at k = 4 AUC; single-pass baseline 0.5160",
+     "above baseline, below the 0.70 line; pod-reported, pull pending"),
+    ("SLOT E3", "NOT YET RUN", ACCENT, "frozen-feature probe",
+     "registered, not yet run; fills from the "
+     "session capture when it lands"),
+    ("SLOT E4", "NOT YET RUN", ACCENT, "ranking arms, Gate 1 read",
+     "registered, not yet run; fills from the "
+     "session capture when it lands"),
 ]
-for i, (name, sub) in enumerate(slots):
+for i, (name, status, status_color, sub, note) in enumerate(slots):
     x = 1.05 + i * 9.36
     rect(x, 2.65, 8.9, 4.9, SLOTBG)
     rect(x, 7.05, 8.9, 0.5, ACCENT)
     text(x + 4.45, 6.55, name, size=19, bold=True, color=NAVY,
          ha="center")
-    text(x + 4.45, 5.15, "NOT YET RUN", size=27, bold=True, color=ACCENT,
+    text(x + 4.45, 5.15, status, size=27, bold=True, color=status_color,
          ha="center")
     text(x + 4.45, 3.85, sub, size=14.5, color=INK, ha="center")
-    text(x + 4.45, 3.05, "registered, not yet run; fills from the "
-         "session capture when it lands", size=12, color=INK, ha="center")
+    text(x + 4.45, 3.05, note, size=12, color=INK, ha="center")
 
 # ---------------- Footer ----------------
 rect(0, 0, W, 1.8, NAVY)

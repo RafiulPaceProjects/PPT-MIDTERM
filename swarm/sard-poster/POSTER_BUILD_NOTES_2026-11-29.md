@@ -200,3 +200,16 @@ restatement line added to the text poster's headline strip
 collided with the first column block's header and was removed;
 the restatement stands in the two block texts named above).
 Final state: no overflow, no clipped text, exact 48 x 36 in.
+
+## Update 2026-11-30 (capture stage, Session 1 closing report)
+- SLOT E1 filled from the session's closing report (pod-reported, file pull
+  pending): macro-F1 0.5013; fails the claimed 0.7389 and the resimulated
+  0.6261; accuracy 0.6381 matches the ledger accuracy.
+- SLOT D0 filled the same way: Stage A at k = 4, AUC 0.5857 vs the 0.5160
+  single-pass baseline, below the 0.70 line.
+- SLOT E-F, E3, E4 keep the print-safe fallback; E3 and E4 did not run
+  because the frozen membership file never reached the pod.
+- Panel title changed to "Session 1: E1 and D0 in, three to run".
+- Rebuilt at 48 x 36 in; block bottoms unchanged (BOT-R 2.876 in against
+  the footer top at 2.45 in); slot crop preview4/crop4 checked, no
+  collisions, no overflow.

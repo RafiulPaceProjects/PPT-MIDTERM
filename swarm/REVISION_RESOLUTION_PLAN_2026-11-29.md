@@ -384,3 +384,54 @@ minor 2, metrics per minor 1, references per minor 4, limitations
 and disclosure per minor 5, the audit sections written to whichever
 M8 path the owner chooses. Freeze Dec 10 with the strict verifier
 and a status re-walk. SARD Dec 11.
+
+## Addendum, 2026-11-29: the reviewer's six requirements, adopted
+
+The reviewer accepted this plan as the response plan and added six
+requirements. All six are adopted and bind the work named.
+
+1. Named checkers. Every closure names an identifiable checker (a
+person, or an identified agent run with its date), what they
+checked, and the artifact signed off. AI checks are labelled as AI
+checks. "Desk pass" and "swarm hourly pass" are processes, not
+checkers, and no longer appear as checker lines; the M1 section's
+checker line is superseded by this rule and the ledger's own
+checker block governs.
+2. E1 checkpoint identity is a prerequisite, not a by-product. The
+pulled winner file's hash is compared against the expected winner
+hash on record (the STEP0 gate report's proven hash for
+stagea_winner) before judging. A match establishes identity; the
+repository name alone establishes nothing. On mismatch or no
+comparison, E1 is reported as evaluating a candidate
+reconstruction.
+3. M7's validation criteria are frozen before its outputs are
+examined: which controls fire which legs, which must not fire,
+acceptable false-positive behavior, and at least one legitimate
+rejection policy among the controls, with expected behavior
+written in advance.
+4. Evidence constrains M8. The owner chooses the paper's emphasis;
+whether the instrument is called validated follows the declared
+criteria only. Synthetic controls validate within those controls;
+external validity needs external evidence; the missing-output
+census stays scoped to the systems, sources, and search window
+actually checked.
+5. E-F is reported as observed disagreement between two executions
+and configurations. It is not a general jitter floor, not a
+variability bound, and not seed or population uncertainty; those
+are reported separately or not at all.
+6. Availability is not reproduction. A licence exception explains
+an unavailable file without verifying its result. A matching hash
+verifies a copy; restoration additionally requires the checkpoint
+to load successfully with its configuration confirmed. M4's W1
+closure evidence is read with this rule.
+
+One further consequence the reviewer names for M2, adopted here:
+if the executed code proves defective, delaying interpretation is
+not enough; the affected features or scores are regenerated. If
+the defects are notebook-only, that distinction is preserved and
+unaffected runs are not invalidated.
+
+M6's remaining evidence need is also recorded: the plan's
+"corrected before execution" claim is fully evidenced only when
+the session's timestamped runlog, naming the revised rule, is in
+the capture. That runlog is part of Session 1's capture list.

@@ -20,9 +20,11 @@ from strict_check import preflight
 MR = Path.home() / "workspace/misinfo_run"
 P = MR / "mainrun_artifacts/data/processed/midterm"
 
-# Fail-closed preflight (2026-11-29, revision plan M4, R09): with
-# --strict, any missing required input exits 2 with a JSON
-# unavailable line before anything is loaded. No-op otherwise.
+# Fail-closed preflight (2026-11-29, revision plan M4, R09;
+# strict made the default in the second-round response, referee
+# minor 2): any missing required input exits 2 with a JSON
+# unavailable line before anything is loaded, unless --inventory
+# selects the permissive mode.
 preflight("mmfb_resim.py", [
     P / "trained_mmfakebench_test_v1/paired.predictions.jsonl",
     MR / "mainrun_artifacts/data/reports/ablation_test_paired.predictions.jsonl",

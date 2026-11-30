@@ -102,7 +102,9 @@ def build_reads(root):
 
 def main():
     argv = sys.argv[1:]
-    strict = "--strict" in argv
+    # Strict is the default (second-round response, 2026-11-29,
+    # referee minor 2); --inventory selects the permissive mode.
+    strict = "--inventory" not in argv
     root = ROOT
     if "--data-root" in argv:
         root = Path(argv[argv.index("--data-root") + 1])

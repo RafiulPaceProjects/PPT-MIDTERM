@@ -1,0 +1,33 @@
+{
+  "source": "/home/hatch/workspace/misinfo_run/mainrun_artifacts/data/processed/midterm/trained_mmfakebench_test_v1/paired.predictions.jsonl",
+  "n_comparable": 9999,
+  "forced_accuracy": 0.613,
+  "restatement": {
+    "decided_fraction": 0.6374,
+    "decided_interval": [
+      0.6279,
+      0.6468
+    ],
+    "decided_count": 6373,
+    "headline_accuracy": 0.407,
+    "headline_interval": [
+      0.3971,
+      0.4166
+    ],
+    "lost_correct": 2059
+  },
+  "leg3_delivered_risk": {
+    "wrong_decided": 2303,
+    "decided_count": 6373,
+    "risk": 0.3614,
+    "paired_resampling_interval_95": [
+      0.3498,
+      0.3734
+    ],
+    "resamples": 10000,
+    "seed": 20261122,
+    "target_from_draft": 0.4,
+    "below_target_point": true,
+    "interval_below_target": true
+  }
+}

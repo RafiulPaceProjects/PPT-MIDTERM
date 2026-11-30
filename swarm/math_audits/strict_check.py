@@ -9,10 +9,17 @@ ABSENT for missing inputs and still exiting 0; this helper is
 the repair, shared by the recompute scripts in this directory.
 
 A script opts in by calling preflight() with its required input
-paths, before it loads any of them. The check is active only
-when --strict is present in sys.argv; without --strict the call
-is a no-op and the script behaves exactly as it did before, so
-no computed value and no default output changes.
+paths, before it loads any of them.
+
+Behaviour, as of the second-round response (2026-11-29, referee
+minor 2): strict is the DEFAULT. The check is active unless
+--inventory is present in sys.argv; --inventory selects the
+permissive inventory mode, in which the call is a no-op and the
+script behaves exactly as it did before the check existed, so
+an operator can still list what is present without failing.
+--strict remains accepted and means what the default already
+does, so commands written against the first version keep their
+meaning.
 
 In strict mode, if any required path is missing, one
 machine-readable JSON line is printed to stdout:
@@ -27,7 +34,7 @@ from pathlib import Path
 
 
 def preflight(script, required):
-    if "--strict" not in sys.argv:
+    if "--inventory" in sys.argv:
         return
     missing = [str(p) for p in required if not Path(p).exists()]
     if missing:

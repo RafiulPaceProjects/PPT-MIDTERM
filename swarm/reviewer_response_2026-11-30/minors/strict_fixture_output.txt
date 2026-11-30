@@ -1,0 +1,26 @@
+--- auc_recompute, missing root, DEFAULT (strict expected: exit 2)
+{"status": "unavailable", "script": "auc_recompute.py", "missing": ["/tmp/no_such_root_20261129/v2_probe/preds_stageA_300.jsonl", "/tmp/no_such_root_20261129/v2_probe/uplift/preds_scale_probe_300.jsonl", "/tmp/no_such_root_20261129/mainrun_artifacts/data/processed/midterm/trained_mmfakebench_val_v1/paired.predictions.jsonl", "/tmp/no_such_root_20261129/mainrun_artifacts/data/processed/midterm/trained_mmfakebench_test_v1/paired.predictions.jsonl"]}
+exit=2
+--- auc_recompute, missing root, --inventory (permissive expected: exit 0)
+Stage A P0: FILE ABSENT (/tmp/no_such_root_20261129/v2_probe/preds_stageA_300.jsonl) - read not computed
+scale probe P0: FILE ABSENT (/tmp/no_such_root_20261129/v2_probe/uplift/preds_scale_probe_300.jsonl) - read not computed
+MMFakeBench winner validation: FILE ABSENT (/tmp/no_such_root_20261129/mainrun_artifacts/data/processed/midterm/trained_mmfakebench_val_v1/paired.predictions.jsonl) - read not computed
+MMFakeBench winner test: FILE ABSENT (/tmp/no_such_root_20261129/mainrun_artifacts/data/processed/midterm/trained_mmfakebench_test_v1/paired.predictions.jsonl) - read not computed
+exit=0
+--- auc_recompute, real root, DEFAULT (complete set, exit 0, values unchanged)
+Stage A P0: n=300 macro OvR AUC = 0.5160 (autopsy 0.5160, MATCH)
+  per-class: falsified 0.5160, pristine 0.5160
+scale probe P0: n=300 macro OvR AUC = 0.5164 (autopsy 0.5164, MATCH)
+  per-class: falsified 0.5164, pristine 0.5164
+MMFakeBench winner validation: n=1000 macro OvR AUC = 0.9302 (autopsy 0.9303, DISAGREES)
+  per-class: mismatch 0.8875, original 0.9052, textual_veracity_distortion 0.9778, visual_veracity_distortion 0.9505
+MMFakeBench winner test: n=9999 macro OvR AUC = 0.8372 (autopsy 0.8372, MATCH)
+  per-class: mismatch 0.7400, original 0.7709, textual_veracity_distortion 0.9397, visual_veracity_distortion 0.8983
+exit=0
+--- mmfb_resim, HOME pointed at an empty dir, DEFAULT (strict expected: exit 2 at preflight)
+{"status": "unavailable", "script": "mmfb_resim.py", "missing": ["/tmp/fakehome_20261129/workspace/misinfo_run/mainrun_artifacts/data/processed/midterm/trained_mmfakebench_test_v1/paired.predictions.jsonl", "/tmp/fakehome_20261129/workspace/misinfo_run/mainrun_artifacts/data/reports/ablation_test_paired.predictions.jsonl", "/tmp/fakehome_20261129/workspace/misinfo_run/mainrun_artifacts/data/processed/midterm/trained_mmfakebench_val_v1/paired.predictions.jsonl", "/tmp/fakehome_20261129/workspace/misinfo_run/mainrun_artifacts/data/processed/midterm/baseline_mmfakebench_val_v1/paired.predictions.jsonl"]}
+exit=2
+--- mmfb_resim, HOME empty, --inventory (preflight passes; script proceeds and fails at load, the pre-check behaviour)
+                                   ^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/fakehome_20261129/workspace/misinfo_run/mainrun_artifacts/data/processed/midterm/trained_mmfakebench_test_v1/paired.predictions.jsonl'
+exit=1

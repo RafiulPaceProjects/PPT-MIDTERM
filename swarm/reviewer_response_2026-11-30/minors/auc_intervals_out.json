@@ -1,0 +1,75 @@
+{
+  "ncp_trained_screen": {
+    "file": "/home/hatch/workspace/misinfo_run/mainrun_artifacts/data/processed/midterm/trained_newsclippings_val_v1/paired.predictions.jsonl",
+    "n": 7024,
+    "auc": 0.5287,
+    "se": 0.0069,
+    "ci95": [
+      0.5152,
+      0.5422
+    ]
+  },
+  "g12_control": {
+    "file": "/home/hatch/workspace/misinfo_run/v2_probe/runs/noul_drilldown/mmf/capture_val_base_G12.jsonl",
+    "n": 300,
+    "gap": {
+      "auc": 0.4308,
+      "se": 0.036,
+      "ci95": [
+        0.3603,
+        0.5014
+      ]
+    },
+    "neg_gap": {
+      "auc": 0.5692,
+      "se": 0.036,
+      "ci95": [
+        0.4986,
+        0.6397
+      ]
+    }
+  },
+  "g12_w1": {
+    "file": "/home/hatch/workspace/misinfo_run/v2_probe/runs/noul_drilldown/mmf/capture_val_base_G12.jsonl",
+    "n": 300,
+    "gap": {
+      "auc": 0.5744,
+      "se": 0.0362,
+      "ci95": [
+        0.5034,
+        0.6455
+      ]
+    },
+    "neg_gap": {
+      "auc": 0.4256,
+      "se": 0.0362,
+      "ci95": [
+        0.3545,
+        0.4966
+      ]
+    }
+  },
+  "phase3_w1_screen": {
+    "file": "/home/hatch/workspace/misinfo_run/v2_probe/runs/noul_drilldown/mmf/capture_val_S.jsonl",
+    "n": 300,
+    "gap": {
+      "auc": 0.873,
+      "se": 0.0213,
+      "ci95": [
+        0.8314,
+        0.9147
+      ]
+    },
+    "neg_gap": {
+      "auc": 0.127,
+      "se": 0.0213,
+      "ci95": [
+        0.0853,
+        0.1686
+      ]
+    }
+  },
+  "sign_test_6of6": {
+    "p_two_sided": 0.03125
+  }
+}

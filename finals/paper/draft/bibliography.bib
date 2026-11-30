@@ -1,9 +1,8 @@
-@article{Hu2021LoraLowrank,
+@inproceedings{Hu2021LoraLowrank,
   title={LoRA: Low-Rank Adaptation of Large Language Models},
   author={J. Hu and Ye-Long Shen and Phillip Wallis and Zeyuan Allen-Zhu and Yuanzhi Li and She-An Wang and Lu Wang and Wei-Zhu Chen},
-  journal={ArXiv},
-  year={2021},
-  volume={abs/2106.09685}
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2022}
 }
 
 @inproceedings{Zhang2023AdaloraAdaptive,
@@ -50,14 +49,15 @@
   author={Xuan-Nan Liu and Zekun Li and Pei-Pei Li and Huai-Bo Huang and Shu-Han Xia and Xing Cui and Lin-Zhi Huang and Wei-Hong Deng and Zhaofeng He},
   journal={ArXiv},
   year={2024},
-  volume={abs/2406.08772}
+  volume={abs/2406.08772},
+  note={ICLR 2025}
 }
 
 @article{Papadopoulos2023VeriteRobust,
   title={VERITE: a Robust benchmark for multimodal misinformation detection accounting for unimodal bias},
   author={Stefanos-Iordanis Papadopoulos and C. Koutlis and S. Papadopoulos and P. Petrantonakis},
   journal={International Journal of Multimedia Information Retrieval},
-  year={2023},
+  year={2024},
   volume={13}
 }
 
@@ -230,7 +230,7 @@
   title={Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program)},
   author={Joelle Pineau and P. Vincent-Lamarre and Koustuv Sinha and V. Larivière and A. Beygelzimer and Florence d'Alché-Buc and Emily B. Fox and H. Larochelle},
   journal={J. Mach. Learn. Res.},
-  year={2020},
+  year={2021},
   volume={22},
   pages={164:1-164:20}
 }
@@ -412,29 +412,6 @@
   journal={Applied Sciences},
   year={2026}
 }
-@article{liu2024mmfakebench,
-  title   = {MMFakeBench: A Mixed-Source Multimodal Misinformation Detection Benchmark for LVLMs},
-  author  = {Xuannan Liu and Zekun Li and Peipei Li and Huaibo Huang and others},
-  journal = {arXiv preprint arXiv:2406.08772},
-  year    = {2024},
-  note    = {ICLR 2025}
-}
-
-@article{papadopoulos2023verite,
-  title   = {VERITE: A Robust Benchmark for Multimodal Misinformation Detection Accounting for Unimodal Bias},
-  author  = {Stefanos-Iordanis Papadopoulos and Christos Koutlis and Symeon Papadopoulos and Panagiotis C. Petrantonakis},
-  journal = {arXiv preprint arXiv:2304.14133},
-  year    = {2023}
-}
-
-@article{luo2021newsclippings,
-  title   = {NewsCLIPpings: Automatic Generation of Out-of-Context Multimodal Media},
-  author  = {Grace Luo and Trevor Darrell and Anna Rohrbach},
-  journal = {arXiv preprint arXiv:2104.05893},
-  year    = {2021},
-  note    = {EMNLP 2021}
-}
-
 @article{Tu2024EmpiricalInto,
   title={An Empirical Study Into What Matters for Calibrating Vision-Language Models},
   author={Weijie Tu and Wei-Jian Deng and Dylan Campbell and Stephen Gould and T. Gedeon},
@@ -463,10 +440,13 @@
   author  = {Kevin Yang and Dan Klein and Asli Celikyilmaz and Nanyun Peng and Yuandong Tian},
   journal = {arXiv preprint arXiv:2307.12950},
   year    = {2023},
-  note    = {ICLR 2024. NOTE: whether the LAYA library's `rlcd` objective is this
-             method or the TypeSafe calibrated-decisions objective of the same
-             acronym is unresolved in the study record (landscape audit item 5.1);
-             cite for the RL-objective claim in general only.}
+  note    = {ICLR 2024. Relabelled 2026-11-29 (second-round response, MJ2):
+             the LAYA library's `rlcd` objective is NOT this method; it is the
+             library's own proper-scoring policy-gradient objective, identified
+             from the pinned source in
+             swarm/reviewer_response_2026-11-30/mj2/RLCD_IDENTITY.md. This entry
+             is retained only as the literature namesake and must not be cited
+             as the source of the library objective.}
 }
 
 @article{singh2025distributions,
@@ -537,4 +517,47 @@
   pages   = {2026110781},
   doi     = {10.20944/preprints202611.0781.v1},
   note    = {Citation of the parent Laya text model, as published on the convaiinnovations/laya model card. Does not describe the thaitea/laya-vision fork used in this study.}
+}
+
+@article{Chow1970OptimalSelection,
+  title={On optimum recognition error and reject tradeoff},
+  author={C. K. Chow},
+  journal={IEEE Transactions on Information Theory},
+  year={1970},
+  volume={16},
+  pages={41-46}
+}
+
+@inproceedings{Geifman2017SelectiveClassification,
+  title={Selective Classification for Deep Neural Networks},
+  author={Yonatan Geifman and Ran El-Yaniv},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  year={2017}
+}
+
+@article{Hanley1982MeaningArea,
+  title={The meaning and use of the area under a receiver operating characteristic (ROC) curve},
+  author={James A. Hanley and Barbara J. McNeil},
+  journal={Radiology},
+  year={1982},
+  volume={143},
+  pages={29-36}
+}
+
+@article{DeLong1988ComparingAreas,
+  title={Comparing the areas under two or more correlated receiver operating characteristic curves: a nonparametric approach},
+  author={Elizabeth R. DeLong and David M. DeLong and Daniel L. Clarke-Pearson},
+  journal={Biometrics},
+  year={1988},
+  volume={44},
+  pages={837-845}
+}
+
+@article{Burges2010RanknetLambdamart,
+  title={From RankNet to LambdaRank to LambdaMART: An overview},
+  author={Christopher J. C. Burges},
+  journal={Learning},
+  year={2010},
+  volume={11},
+  pages={23-57}
 }

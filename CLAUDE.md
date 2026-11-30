@@ -1,6 +1,6 @@
 # CLAUDE.md: routing for this repository
 
-Read this file first. It routes a fresh reader or agent to the right document for any question about this study. Every path named here was walked and confirmed present on 2026-11-29, except the one item marked PENDING.
+Read this file first. It routes a fresh reader or agent to the right document for any question about this study. Every path named here was walked and confirmed present on 2026-11-29.
 
 ## What this repository is
 
@@ -42,6 +42,9 @@ The LAYA / PaperOrchestra study: Pace Analytics Capstone (Fall 2026, CRN 72369),
 - `swarm/mistakes.md` : the living mistake log; every issue lands here the day it is found, with its fix.
 - `swarm/consult/REVIEW_FINDINGS_2026-11-29.md` : internal programme-committee review of the whole record (recomputations, instrument repairs, claims against files, grades).
 - `swarm/consult/RESEARCH_COMPLETION_ROUTE_2026-11-29.md` : the route to one IEEE-format methods paper: desk fixes F1 to F10, GPU sessions in run order, owner decisions, the agent working model, calendar to SARD.
+- `reviews/2026-11-29/` : the external reviews now on file: `REVIEW_AND_REPAIR_PLAN.md` (items R01 to R25), `VERIFICATION_AND_GRADING.md`, `CODE_AND_DATA_FINDINGS.md`. Major-revision verdict; the checklist is M1 to M8 plus five minors.
+- `swarm/REVISION_RESOLUTION_PLAN_2026-11-29.md` : the resolution document of record for that checklist: how each M item and minor closes, with what work, in what order, and what evidence.
+- `swarm/registrations/` : the E1 tune re-judge registration and the E3 frozen-feature probe registration, both adopted 2026-11-29; the E3 registration carries a dated correction (commit 43cd01e) withdrawing its representation-cap reading.
 
 ## Current state
 
@@ -49,7 +52,7 @@ Paper one is FINAL at v0.5.0 (2026-11-23), closed. Its headline: MMFakeBench tes
 
 Solved ledger, in brief (each item is carried in full in `swarm/LAYA_FINAL_RECORD.md` and `swarm/AGGREGATED_RESULTS_2026-11-29.md`): the MMFakeBench result with verified delta intervals; the Phase 3 score-variable settlement; the fitted-threshold affair, rescored under the specified rule in `swarm/math_audits/TEMPERED_RESCORING_2026-11-29.md`; the validation AUC computation-order question (0.9302 governs claims from stored files, the recorded 0.9303 carries an errata in `swarm/math_audits/WHY_MMF_WON_2026-11-29.md`); the gate tolerance diagnosis (the registered tolerance was 0.99 of one item); the information ledger locating the largest single-stage loss; the provenance census (0 of 53 files named their own path, now remedied by the manifest); the W1 recipe-recovered retrain inside its band; the money ledger.
 
-Unsolved ledger, in brief: NewsCLIPpings ranking is absent (choice-score AUC at chance) with a registered fix not yet run; the loop test (H-H) and the sufficiency race are registered and were in a live pod chain on 2026-11-29, verdicts not yet filed at the time of this writing; VERITE ranking is absent by misdirection and unmoved; the outward audit stands at 0 of 8 systems recoverable on every leg because no frozen system released per-item outputs. Pointers: `swarm/ranking-fix/RANKING_FIX_REGISTRATION.md`, `swarm/prds/`, `swarm/listb/acquisition_census/ACQUISITION_CENSUS.md`.
+Unsolved ledger, in brief: NewsCLIPpings ranking is absent (choice-score AUC at chance) with a registered fix not yet run; the loop test (H-H) is resolved, NOT SUPPORTED in both arms, verdict filed in the 2026-11-29 pod capture; the sufficiency race is incomplete (judging pulled, readout unfinished, no verdict) and its rerun waits for the M2 code check in `swarm/REVISION_RESOLUTION_PLAN_2026-11-29.md`; VERITE ranking is absent by misdirection and unmoved; the outward audit stands at 0 of 8 systems recoverable on every leg because no frozen system released per-item outputs. Pointers: `swarm/ranking-fix/RANKING_FIX_REGISTRATION.md`, `swarm/prds/`, `swarm/listb/acquisition_census/ACQUISITION_CENSUS.md`.
 
 ## Standing rules
 
@@ -70,6 +73,8 @@ A Supabase project named research-brain, ref `ztiwwlmdqcbpvrmcswna`, holding thi
 ## Open decisions (as of 2026-11-29 evening)
 
 - Seed variance: Route A (one registered extra seed, one further test read), Route B (validation only), or leave the test set closed. Draft: `swarm/SEED_VARIANCE_ROUTES_DRAFT_2026-11-24.md`.
+- K2 declaration (route item F3): record K2 as met by construction under Amendment 1 and move the audit's lead as the hypothesis prescribes. Drafted in the route; the decision is the owner's.
+- M8 closure path: validated instrument or narrowed reporting standard, chosen once the M7 constructed controls land. Stated in `swarm/REVISION_RESOLUTION_PLAN_2026-11-29.md`.
 - Similarity audit: one approved network window (finish the encoder download, one tar stream pass, VERITE leg first). State: `swarm/similarity-audit/BLOCKED_REPORT.md`.
 - The board's delta-layer package (promote the resampling decide rule everywhere, replace the leg 1 band with gap in items plus flip distance plus the structural collapse test, demote the fitted thresholds, fit discipline): proposed in `swarm/math_audits/DEEP_MATH_REVIEW_BOARD_2026-11-29.md`, not adopted.
 - SARD poster size: the confirmation email to the organiser is drafted, unsent, awaiting the owner's yes. No file in this repo carries the draft; it is named here as an open item only.
@@ -78,10 +83,11 @@ A Supabase project named research-brain, ref `ztiwwlmdqcbpvrmcswna`, holding thi
 
 ## Next session queue
 
-- Before any run: owner decisions 1 to 4 in `swarm/consult/RESEARCH_COMPLETION_ROUTE_2026-11-29.md` section 5 (K2 recorded as met by construction under Amendment 1; ranking registration repairs; constructed-control protocol; tune re-judge and frozen-feature probe registrations).
+- GPU Session 1 is RUNNING (launched 2026-11-29 evening under the owner's 18:44 ET order; relaunch 19:03 ET after a wrong-GPU server was stopped, configuration verified against the NRP documentation). The route's owner decisions 1 to 4 were overtaken by that order: the F5 ranking repairs are adopted and the E1 and E3 registrations filed (commit 05343dc); the constructed-control protocol (F4) is registered and running at the desk (below); the K2 declaration is still the owner's to make (see Open decisions). Session steps, in order: E-F jitter floor, E1 tune re-judge, D0 (Stage A at k = 4), E3 frozen-feature probe, E4 ranking arms. M6 is CLOSED: the E3 registration's representation-cap reading is withdrawn by dated correction (commit 43cd01e), before E3 ran. The docs-branch merge 2023798 brought the route to main with K4 weakened to a provisional desk check and the E3 reading rule revised to the paired AUC-difference interval.
+- The reviewer-response desk pass is RUNNING (2026-11-29): M1 exposure ledger (`reviewer_m1/`), M2 executed-code check with synthetic regression tests (`reviewer_m2/`), M7 constructed controls (protocol at `swarm_tests/constructed_controls/`, registered then run on stored rows); copies land under `swarm/reviewer_response_2026-11-29/`. Resolution document of record: `swarm/REVISION_RESOLUTION_PLAN_2026-11-29.md`.
 - DONE 2026-11-29: the pod chain capture is filed at `swarm/pod_capture_2026-11-29/` (record: `POD_CAPTURE_2026-11-29.md`). Corrected gate PASSED (agreement 297/300, headline difference exactly 1/300); pass 2 scored; H-H verdict NOT SUPPORTED in both arms; companion read supports arbitration over re-reading a shared prior. Run 2 INCOMPLETE (judging pulled, readout unfinished, no verdict). Permutation diagnostic skipped under its own condition. Session prediction files pulled to the VM.
-- The ranking fix arms (R1, C1, R2) with the permutation diagnostic first: `swarm/ranking-fix/RANKING_FIX_REGISTRATION.md`.
-- Experiment E-F, the two-runtime jitter measurement that settles hypothesis P2 in full: defined in `swarm/DEEP_IDEA_MATH_PHYSICS_2026-11-29.md`.
+- The ranking fix arms (R1, C1, R2) run as Session 1 Step 5 (E4), the permutation diagnostic ahead of them as Step 3 (D0): `swarm/ranking-fix/RANKING_FIX_REGISTRATION.md`. Their interpretation is held until the M2 executed-code check reports.
+- Experiment E-F, the two-runtime jitter measurement that settles hypothesis P2 in full, runs as Session 1 Step 1: defined in `swarm/DEEP_IDEA_MATH_PHYSICS_2026-11-29.md`.
 - Pull the W1 retrain checkpoint off the pod volume to durable storage, then re-gate the loss-masking audit: `swarm/loss-masking-audit/STEP0_GATE_REPORT.md`. State after the 2026-11-29 capture: the checkpoint was NOT pulled (browser downloads fail near 100 MB) but is preserved on the persistent volume as a verified 8-part split (~/laya/w1_model_part-aa through part-ah) reassembling to the checkpoint hash; the pull is owed at the next session, before the audit re-gates. Detail: `swarm/pod_capture_2026-11-29/POD_CAPTURE_2026-11-29.md`.
 - DONE: the first-principles test sweep has landed (commit 68c2e6b) at `swarm/math_audits/FIRST_PRINCIPLES_TEST_SWEEP_2026-11-29.md` (26 verdicts: 17 HOLDS, 9 FAILS; 13 claims untestable at desk; 16-item next-session test queue).
 

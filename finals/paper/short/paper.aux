@@ -25,22 +25,22 @@
 \@writefile{toc}{\contentsline {section}{\numberline {IV}Part I: Fine-Tuning across Three Benchmarks}{2}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}MMFakeBench: the win}{2}{}\protected@file@percent }
 \citation{DeLong1988ComparingAreas,Hanley1982MeaningArea}
-\citation{Guo2017CalibrationModern,Ovadia2019CanYou,Minderer2021RevisitingCalibration}
 \@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces MMFakeBench grid selection on the tune split (105 items).}}{3}{}\protected@file@percent }
 \newlabel{tab:grid}{{III}{3}{}{table.3}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Protocol A (official MMFakeBench test) comparison, macro-F1 in percent as published. Only the frontier agent system sits above this study's 201M model; every fine-tuned system on the verified official test split sits below it. DeceptionDecoded is tabled below the line: it reports 58.66 under a Protocol A claim whose split we could not verify, and no claim in this paper rests on it.}}{3}{}\protected@file@percent }
 \newlabel{tab:protocol}{{IV}{3}{}{table.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}NewsCLIPpings and VERITE: the null and the flat transfer}{3}{}\protected@file@percent }
+\citation{Guo2017CalibrationModern,Ovadia2019CanYou,Minderer2021RevisitingCalibration}
 \citation{Gururangan2018AnnotationArtifacts,Kapoor2023LeakageReproducibility,Pineau2020ImprovingReproducibility}
 \citation{Gebru2018DatasheetsDatasets}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Before-and-after headline results, one panel per dataset, each on its native metric. Left: MMFakeBench test macro-F1, baseline 0.2037 to winner 0.6020. Centre: NewsCLIPpings validation accuracy, baseline 0.5141 to trained 0.5104, a null result. Right: VERITE accuracy under transfer only, baseline 0.3467 to 0.3506, near-flat. The three metrics are never averaged across datasets.}}{4}{}\protected@file@percent }
-\newlabel{fig:headline}{{1}{4}{}{figure.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Calibration, and a leakage ceiling}{4}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {V}Part II: Evidence at Inference and in Training}{4}{}\protected@file@percent }
 \newlabel{sec:part2}{{V}{4}{}{section.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}EvidenceGate and its instrument failure}{4}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Stage A: evidence at the frozen model}{5}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Stage B: evidence in training, and the pristine collapse}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Stage A: evidence at the frozen model}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Stage B: evidence in training, and the pristine collapse}{4}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Before-and-after headline results, one panel per dataset, each on its native metric. Left: MMFakeBench test macro-F1, baseline 0.2037 to winner 0.6020. Centre: NewsCLIPpings validation accuracy, baseline 0.5141 to trained 0.5104, a null result. Right: VERITE accuracy under transfer only, baseline 0.3467 to 0.3506, near-flat. The three metrics are never averaged across datasets.}}{5}{}\protected@file@percent }
+\newlabel{fig:headline}{{1}{5}{}{figure.1}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Audited probe tables (300 items). Stage A: frozen Part I winner. Stage B: evidence-trained checkpoint. P2A is numerically identical to P1A in both stages, for the reason given in the text. Reads are under the run's fitted accounting; the Stage B evidence arm's specified-rule read is given in the text.}}{5}{}\protected@file@percent }
 \newlabel{tab:stageab}{{V}{5}{}{table.5}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Stage B per-class reads (300 probe items; gold 152 pristine, 148 falsified). Choice recall scores the choice head alone; headline recall scores the arbitrated verdict. The pair-only arm's correct falsified choices are all nulled by arbitration; the evidence arm's choice head almost never chooses falsified.}}{5}{}\protected@file@percent }

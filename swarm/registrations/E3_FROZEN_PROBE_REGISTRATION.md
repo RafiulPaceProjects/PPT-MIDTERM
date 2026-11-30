@@ -79,3 +79,22 @@ has a prior. If both heads sit near 0.60 with intervals overlapping,
 the frozen representation caps ranking near 0.60, the 0.70 line is
 not expected from R1, and the vision-tower registration is written
 immediately rather than after a kill.
+
+## Correction, 2026-11-29 (reading rule superseded)
+
+The reading rule in the body above is superseded in one respect: the
+"representation-cap" outcome is withdrawn. Overlapping individual
+intervals and two heads sitting near 0.60 do NOT establish a cap on
+what the frozen representation can support, and no ceiling claim may
+be made from E3. The governing rule is the revised rule merged into
+`swarm/consult/RESEARCH_COMPLETION_ROUTE_2026-11-29.md` (merge
+commit 2023798): compare the heads using the paired AUC-difference
+interval; if it is entirely above zero, the pairwise objective
+improves ranking on these frozen features; if it covers zero, the
+comparison is inconclusive. Both heads' achieved AUCs are reported
+without a ceiling claim and without an upper bound for R1, which
+fine-tunes the encoder. E4 and the vision-tower trigger stand as
+registered. The original text above is not edited; this correction
+carries the change. Catch credited to the external review of
+2026-11-29, which named the contradiction between this file and the
+route.

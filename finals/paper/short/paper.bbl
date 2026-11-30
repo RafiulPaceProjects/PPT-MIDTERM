@@ -21,13 +21,13 @@
 \BIBdecl
 
 \bibitem{Liu2024MmfakebenchMixedsource}
-X.-N. Liu, Z.~Li, P.-P. Li, H.-B. Huang, S.-H. Xia, X.~Cui, L.-Z. Huang, W.-H. Deng, and Z.~He, ``Mmfakebench: A mixed-source multimodal misinformation detection benchmark for lvlms,'' \emph{ArXiv}, vol. abs/2406.08772, 2024.
+X.-N. Liu, Z.~Li, P.-P. Li, H.-B. Huang, S.-H. Xia, X.~Cui, L.-Z. Huang, W.-H. Deng, and Z.~He, ``Mmfakebench: A mixed-source multimodal misinformation detection benchmark for lvlms,'' \emph{ArXiv}, vol. abs/2406.08772, 2024, iCLR 2025.
 
 \bibitem{Luo2021NewsclippingsAutomatic}
 G.~Luo, T.~Darrell, and A.~Rohrbach, ``Newsclippings: Automatic generation of out-of-context multimodal media,'' in \emph{Conference on Empirical Methods in Natural Language Processing}, 2021, pp. 6801--6817.
 
 \bibitem{Papadopoulos2023VeriteRobust}
-S.-I. Papadopoulos, C.~Koutlis, S.~Papadopoulos, and P.~Petrantonakis, ``Verite: a robust benchmark for multimodal misinformation detection accounting for unimodal bias,'' \emph{International Journal of Multimedia Information Retrieval}, vol.~13, 2023.
+S.-I. Papadopoulos, C.~Koutlis, S.~Papadopoulos, and P.~Petrantonakis, ``Verite: a robust benchmark for multimodal misinformation detection accounting for unimodal bias,'' \emph{International Journal of Multimedia Information Retrieval}, vol.~13, 2024.
 
 \bibitem{Radford2021LearningTransferable}
 A.~Radford, J.~W. Kim, C.~Hallacy, A.~Ramesh, G.~Goh, S.~Agarwal, G.~Sastry, A.~Askell, P.~Mishkin, J.~Clark, G.~Krueger, and I.~Sutskever, ``Learning transferable visual models from natural language supervision,'' in \emph{International Conference on Machine Learning}, 2021, pp. 8748--8763.
@@ -36,7 +36,7 @@ A.~Radford, J.~W. Kim, C.~Hallacy, A.~Ramesh, G.~Goh, S.~Agarwal, G.~Sastry, A.~
 P.~Qi, Z.~Yan, W.~Hsu, and M.~L. Lee, ``Sniffer: Multimodal large language model for explainable out-of-context misinformation detection,'' \emph{2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, pp. 13\,052--13\,062, 2024.
 
 \bibitem{Hu2021LoraLowrank}
-J.~Hu, Y.-L. Shen, P.~Wallis, Z.~Allen-Zhu, Y.~Li, S.-A. Wang, L.~Wang, and W.-Z. Chen, ``Lora: Low-rank adaptation of large language models,'' \emph{ArXiv}, vol. abs/2106.09685, 2021.
+J.~Hu, Y.-L. Shen, P.~Wallis, Z.~Allen-Zhu, Y.~Li, S.-A. Wang, L.~Wang, and W.-Z. Chen, ``Lora: Low-rank adaptation of large language models,'' in \emph{International Conference on Learning Representations (ICLR)}, 2022.
 
 \bibitem{Thorne2018FeverLargescale}
 J.~Thorne, A.~Vlachos, C.~Christodoulopoulos, and A.~Mittal, ``Fever: a large-scale dataset for fact extraction and verification,'' in \emph{North American Chapter of the Association for Computational Linguistics}, 2018, pp. 809--819.
@@ -57,9 +57,24 @@ S.~Gururangan, S.~Swayamdipta, O.~Levy, R.~Schwartz, S.~R. Bowman, and N.~A. Smi
 S.~Kapoor and A.~Narayanan, ``Leakage and the reproducibility crisis in machine-learning-based science,'' \emph{Patterns}, vol.~4, 2023.
 
 \bibitem{Pineau2020ImprovingReproducibility}
-J.~Pineau, P.~Vincent-Lamarre, K.~Sinha, V.~Larivière, A.~Beygelzimer, F.~d'Alché Buc, E.~B. Fox, and H.~Larochelle, ``Improving reproducibility in machine learning research (a report from the neurips 2019 reproducibility program),'' \emph{J. Mach. Learn. Res.}, vol.~22, pp. 164:1--164:20, 2020.
+J.~Pineau, P.~Vincent-Lamarre, K.~Sinha, V.~Larivière, A.~Beygelzimer, F.~d'Alché Buc, E.~B. Fox, and H.~Larochelle, ``Improving reproducibility in machine learning research (a report from the neurips 2019 reproducibility program),'' \emph{J. Mach. Learn. Res.}, vol.~22, pp. 164:1--164:20, 2021.
 
 \bibitem{Gebru2018DatasheetsDatasets}
 T.~Gebru, J.~H. Morgenstern, B.~Vecchione, J.~W. Vaughan, H.~Wallach, H.~Daumé, and K.~Crawford, ``Datasheets for datasets,'' \emph{Communications of the ACM}, vol.~64, pp. 86 -- 92, 2018.
+
+\bibitem{DeLong1988ComparingAreas}
+E.~R. DeLong, D.~M. DeLong, and D.~L. Clarke-Pearson, ``Comparing the areas under two or more correlated receiver operating characteristic curves: a nonparametric approach,'' \emph{Biometrics}, vol.~44, pp. 837--845, 1988.
+
+\bibitem{Hanley1982MeaningArea}
+J.~A. Hanley and B.~J. McNeil, ``The meaning and use of the area under a receiver operating characteristic (roc) curve,'' \emph{Radiology}, vol. 143, pp. 29--36, 1982.
+
+\bibitem{Burges2010RanknetLambdamart}
+C.~J.~C. Burges, ``From ranknet to lambdarank to lambdamart: An overview,'' \emph{Learning}, vol.~11, pp. 23--57, 2010.
+
+\bibitem{Chow1970OptimalSelection}
+C.~K. Chow, ``On optimum recognition error and reject tradeoff,'' \emph{IEEE Transactions on Information Theory}, vol.~16, pp. 41--46, 1970.
+
+\bibitem{Geifman2017SelectiveClassification}
+Y.~Geifman and R.~El-Yaniv, ``Selective classification for deep neural networks,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2017.
 
 \end{thebibliography}

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  30 NOV 2026 01:01
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  30 NOV 2026 01:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -296,6 +296,20 @@ Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
  (/home/hatch/workspace/tools/.TinyTeX/texmf-dist/tex/latex/microtype/mt-ptm.cfg
 File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
+) (/home/hatch/workspace/tools/.TinyTeX/texmf-dist/tex/latex/microtype/mt-cmr.cfg
+File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msa on input line 22.
+ (/home/hatch/workspace/tools/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+) (/home/hatch/workspace/tools/.TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 22.
+ (/home/hatch/workspace/tools/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+) (/home/hatch/workspace/tools/.TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 22.
  (/home/hatch/workspace/tools/.TinyTeX/texmf-dist/tex/latex/psnfss/ts1ptm.fd
@@ -303,46 +317,41 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ) [1{/home/hatch/workspace/tools/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}
 
 
-] (/home/hatch/workspace/tools/.TinyTeX/texmf-dist/tex/latex/microtype/mt-cmr.cfg
-File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
-)
-LaTeX Font Info:    Trying to load font information for U+msa on input line 45.
- (/home/hatch/workspace/tools/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
-File: umsa.fd 2013/01/14 v3.01 AMS symbols A
-) (/home/hatch/workspace/tools/.TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg
-File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
-)
-LaTeX Font Info:    Trying to load font information for U+msb on input line 45.
- (/home/hatch/workspace/tools/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
-File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-) (/home/hatch/workspace/tools/.TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg
-File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
-)
-Overfull \hbox (8.22208pt too wide) in paragraph at lines 45--54
+]
+Overfull \hbox (8.22208pt too wide) in paragraph at lines 50--59
  [][] 
  []
 
+
+Overfull \hbox (9.94212pt too wide) detected at line 64
+[]\OML/cmm/m/it/10 L  \OT1/cmr/m/n/10 =  \OMS/cmsy/m/n/10 ^^@[] [] \OML/cmm/m/it/10 A[] [] p\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 z[]\OT1/cmr/m/n/10 )  +  1\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0 \OMS/cmsy/m/n/10 ^^A [][][]\OT1/cmr/m/n/10 ([])\OML/cmm/m/it/10 ;  [][];
+ []
+
 [2]
-<../draft/figures/fig_headline.pdf, id=18, 393.50952pt x 197.64326pt>
+<../draft/figures/fig_headline.pdf, id=24, 393.50952pt x 197.64326pt>
 File: ../draft/figures/fig_headline.pdf Graphic file (type pdf)
 <use ../draft/figures/fig_headline.pdf>
-Package pdftex.def Info: ../draft/figures/fig_headline.pdf  used on input line 136.
+Package pdftex.def Info: ../draft/figures/fig_headline.pdf  used on input line 145.
 (pdftex.def)             Requested size: 516.0pt x 259.1679pt.
-LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 145.
+ [3]
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 154.
  (/home/hatch/workspace/tools/.TinyTeX/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
-) [3] [4 <../draft/figures/fig_headline.pdf>]
-<../draft/figures/fig_money.pdf, id=96, 953.96402pt x 289.08pt>
+)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [4 <../draft/figures/fig_headline.pdf>]
+<../draft/figures/fig_money.pdf, id=101, 953.96402pt x 289.08pt>
 File: ../draft/figures/fig_money.pdf Graphic file (type pdf)
 <use ../draft/figures/fig_money.pdf>
-Package pdftex.def Info: ../draft/figures/fig_money.pdf  used on input line 189.
+Package pdftex.def Info: ../draft/figures/fig_money.pdf  used on input line 198.
 (pdftex.def)             Requested size: 516.0pt x 156.36552pt.
  [5] [6 <../draft/figures/fig_money.pdf>]
-Underfull \hbox (badness 4291) in paragraph at lines 259--260
+Underfull \hbox (badness 4291) in paragraph at lines 268--269
 []\OT1/ptm/b/n/10 (+20) Metadata leak-age ceil-ing. \OT1/ptm/m/n/10 (+20) A rule read-ing only
  []
 
-[7] (./paper.bbl)
+[7] [8] (./paper.bbl)
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -354,25 +363,25 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[8] (./paper.aux)
+[9] (./paper.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 6189 strings out of 469040
- 99860 string characters out of 5457101
- 564928 words of memory out of 5000000
- 34914 multiletter control sequences out of 15000+600000
- 682471 words of font info for 334 fonts, out of 8000000 for 9000
+ 6230 strings out of 469040
+ 100495 string characters out of 5457101
+ 562614 words of memory out of 5000000
+ 34936 multiletter control sequences out of 15000+600000
+ 684829 words of font info for 350 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 57i,8n,65p,2024b,290s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on paper.pdf (8 pages, 221818 bytes).
+ 57i,8n,65p,2488b,290s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></home/hatch/workspace/tools/.TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on paper.pdf (9 pages, 279119 bytes).
 PDF statistics:
- 253 PDF objects out of 1000 (max. 8388607)
- 75 compressed objects within 1 object stream
+ 281 PDF objects out of 1000 (max. 8388607)
+ 92 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
- 56331 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 56843 words of extra memory for PDF output out of 61914 (max. 10000000)
 

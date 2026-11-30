@@ -19,42 +19,49 @@
 \@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Dataset packs: label spaces, native metrics, evaluation sets.}}{2}{}\protected@file@percent }
 \newlabel{tab:packs}{{I}{2}{}{table.1}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {III}Protocol}{2}{}\protected@file@percent }
+\newlabel{sec:protocol}{{III}{2}{}{section.3}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Pre-registered hypotheses and verdicts.}}{2}{}\protected@file@percent }
 \newlabel{tab:hypotheses}{{II}{2}{}{table.2}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {IV}Part I: Fine-Tuning across Three Benchmarks}{2}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}MMFakeBench: the win}{2}{}\protected@file@percent }
+\citation{DeLong1988ComparingAreas,Hanley1982MeaningArea}
 \citation{Guo2017CalibrationModern,Ovadia2019CanYou,Minderer2021RevisitingCalibration}
-\citation{Gururangan2018AnnotationArtifacts,Kapoor2023LeakageReproducibility,Pineau2020ImprovingReproducibility}
-\citation{Gebru2018DatasheetsDatasets}
 \@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces MMFakeBench grid selection on the tune split (105 items).}}{3}{}\protected@file@percent }
 \newlabel{tab:grid}{{III}{3}{}{table.3}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Protocol A (official MMFakeBench test) comparison, macro-F1 in percent as published. Only the frontier agent system sits above this study's 201M model; every fine-tuned system on the verified official test split sits below it. DeceptionDecoded is tabled below the line: it reports 58.66 under a Protocol A claim whose split we could not verify, and no claim in this paper rests on it.}}{3}{}\protected@file@percent }
 \newlabel{tab:protocol}{{IV}{3}{}{table.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}NewsCLIPpings and VERITE: the null and the flat transfer}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Calibration, and a leakage ceiling}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {V}Part II: Evidence at Inference and in Training}{3}{}\protected@file@percent }
-\newlabel{sec:part2}{{V}{3}{}{section.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}EvidenceGate and its instrument failure}{3}{}\protected@file@percent }
+\citation{Gururangan2018AnnotationArtifacts,Kapoor2023LeakageReproducibility,Pineau2020ImprovingReproducibility}
+\citation{Gebru2018DatasheetsDatasets}
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Before-and-after headline results, one panel per dataset, each on its native metric. Left: MMFakeBench test macro-F1, baseline 0.2037 to winner 0.6020. Centre: NewsCLIPpings validation accuracy, baseline 0.5141 to trained 0.5104, a null result. Right: VERITE accuracy under transfer only, baseline 0.3467 to 0.3506, near-flat. The three metrics are never averaged across datasets.}}{4}{}\protected@file@percent }
 \newlabel{fig:headline}{{1}{4}{}{figure.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Stage A: evidence at the frozen model}{4}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Stage B: evidence in training, and the pristine collapse}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Calibration, and a leakage ceiling}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Part II: Evidence at Inference and in Training}{4}{}\protected@file@percent }
+\newlabel{sec:part2}{{V}{4}{}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}EvidenceGate and its instrument failure}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Stage A: evidence at the frozen model}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Stage B: evidence in training, and the pristine collapse}{5}{}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Audited probe tables (300 items). Stage A: frozen Part I winner. Stage B: evidence-trained checkpoint. P2A is numerically identical to P1A in both stages, for the reason given in the text. Reads are under the run's fitted accounting; the Stage B evidence arm's specified-rule read is given in the text.}}{5}{}\protected@file@percent }
 \newlabel{tab:stageab}{{V}{5}{}{table.5}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Stage B per-class reads (300 probe items; gold 152 pristine, 148 falsified). Choice recall scores the choice head alone; headline recall scores the arbitrated verdict. The pair-only arm's correct falsified choices are all nulled by arbitration; the evidence arm's choice head almost never chooses falsified.}}{5}{}\protected@file@percent }
 \newlabel{tab:stagebclass}{{VI}{5}{}{table.6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces VERITE four arms on the held-out 200. BASE here is the base checkpoint on the held-out 200 only, not the Part I full-set baseline. Miscaptioned recall is 0.0 for BASE and EVIDENCE, 0.2000 for TRANSFER, and 0.3846 for ADAPTED; ADAPTED is the only arm that uses all three labels at volume.}}{5}{}\protected@file@percent }
-\newlabel{tab:verite4}{{VII}{5}{}{table.7}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}VERITE four arms, the Wikipedia arm, and the scale probe}{5}{}\protected@file@percent }
+\citation{Burges2010RanknetLambdamart}
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Headline accuracy beside accuracy including uncertain, for every headline arm comparison in Part II. The accounting rule, in plain words: headline accuracy counts every item the arbitration labels uncertain as wrong; accuracy including uncertain scores those items by the model's own screen instead, so the two bars for an arm differ only in how its abstentions are scored. Where a gap between arms appears in the blue bars and vanishes or inverts in the orange bars, the gap was a movement in how often the model committed, not in how often it was right. Panel B is the worked example: the evidence arm's headline gain of $+0.2467$ coexists with falsified accuracy of 0 of 148 under that fitted accounting (4 of 148 under the specified threshold rule). Panel D is Arm W read under fitted accounting; at plain 0.5 thresholds the same arm's paired difference flips sign, as the text reports. Panel E shows the scale probe's collapse running the other way, into abstention: at 10,040 training items the model is uncertain on 274 of 300 items. Uncertain counts are printed under each arm.}}{6}{}\protected@file@percent }
 \newlabel{fig:money}{{2}{6}{}{figure.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}Situations faced, in brief}{6}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces VERITE four arms on the held-out 200. BASE here is the base checkpoint on the held-out 200 only, not the Part I full-set baseline. Miscaptioned recall is 0.0 for BASE and EVIDENCE, 0.2000 for TRANSFER, and 0.3846 for ADAPTED; ADAPTED is the only arm that uses all three labels at volume.}}{6}{}\protected@file@percent }
+\newlabel{tab:verite4}{{VII}{6}{}{table.7}{}}
+\citation{Chow1970OptimalSelection,Geifman2017SelectiveClassification}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}Situations faced, in brief}{7}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {VI}Contribution 1: An Abstention-Accounting Standard}{7}{}\protected@file@percent }
 \newlabel{sec:abstention}{{VI}{7}{}{section.6}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {VII}Contribution 2: Warnings for Benchmark Users}{7}{}\protected@file@percent }
 \newlabel{sec:warnings}{{VII}{7}{}{section.7}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VIII}Threats to Validity}{7}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {IX}Cost and Reproducibility}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}Threats to Validity}{8}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Measured cost and operational characteristics (Part I).}}{8}{}\protected@file@percent }
+\newlabel{tab:cost}{{VIII}{8}{}{table.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IX}Cost and Reproducibility}{8}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {X}Conclusion}{8}{}\protected@file@percent }
 \bibstyle{IEEEtran}
 \bibdata{../draft/bibliography}
 \bibcite{Liu2024MmfakebenchMixedsource}{1}
@@ -71,8 +78,10 @@
 \bibcite{Kapoor2023LeakageReproducibility}{12}
 \bibcite{Pineau2020ImprovingReproducibility}{13}
 \bibcite{Gebru2018DatasheetsDatasets}{14}
-\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Measured cost and operational characteristics (Part I).}}{8}{}\protected@file@percent }
-\newlabel{tab:cost}{{VIII}{8}{}{table.8}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {X}Conclusion}{8}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{References}{8}{}\protected@file@percent }
-\gdef \@abspage@last{8}
+\bibcite{DeLong1988ComparingAreas}{15}
+\bibcite{Hanley1982MeaningArea}{16}
+\bibcite{Burges2010RanknetLambdamart}{17}
+\bibcite{Chow1970OptimalSelection}{18}
+\bibcite{Geifman2017SelectiveClassification}{19}
+\@writefile{toc}{\contentsline {section}{References}{9}{}\protected@file@percent }
+\gdef \@abspage@last{9}

@@ -124,7 +124,7 @@ fill_ph(ph[10], [
     [N("We built three detectors, one for text, one for images and one for an image with its caption. Each scored well on its own data and failed in a different place outside it.")],
     [N("Our new part is a reporting standard for detectors that can answer 'uncertain': print the decided fraction, the correct answers held back, and the error on decided items together.")],
 ])
-GY = 13.0
+GY = 13.1
 box(0.75, GY, 10.5, 3.3, fill=PANEL, radius=0.25, name="Guess card")
 text(1.05, GY + 0.15, 9.9, 3.0, [
     [("Before you read on: guess.", 34, True, BLUE_DK)],
@@ -132,7 +132,7 @@ text(1.05, GY + 0.15, 9.9, 3.0, [
     [("Will LAYA decide, or say 'uncertain'?", 30, True, INK)],
 ], anchor=MSO_ANCHOR.MIDDLE, name="Guess text")
 
-C1_LIT = 16.9
+C1_LIT = 17.6
 place(ph[20], C1_LIT); place(ph[96], C1_LIT + HB)
 fill_ph(ph[96], [
     [N("Systems we reviewed, such as SpotFake and EANN, read image and caption, give a direct label, and report accuracy on their own collection without an outside test.")],
@@ -146,7 +146,7 @@ for j, (ax, v) in enumerate([("Evidence", "Image + caption"), ("Decision", "Dire
     b = box(x, TY + 0.6, tw, 1.7, fill=WHITE, line=LINE, lw=1.5, name=f"Typical {ax}"); b.line.dash_style = MSO_LINE_DASH_STYLE.DASH
     text(x + 0.05, TY + 0.6, tw - 0.1, 1.7, [[(ax, 24, True, GREY)], [(v, 26, False, INK)]], align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
-C1_DS = 26.6
+C1_DS = 27.5
 ds_head = [s for s in slide.shapes if (not s.is_placeholder) and s.has_text_frame and s.text_frame.text.startswith("DATASET")][0]
 ds = [s for s in slide.shapes if (not s.is_placeholder) and s.has_text_frame and s.text_frame.text.startswith("Type your text")][0]
 place(ds_head, C1_DS); place(ds, C1_DS + HB)
@@ -166,7 +166,7 @@ fill_ph(ph[21], [
     [B("LAYA (Rafiul Haider): "), N("a 201M-parameter typed-decision vision-language model; encoder and head fine-tuned on 490 MMFakeBench items.")],
     [B("Rules: "), N("the test set was scored once; differences count only when a paired resampling interval excludes zero.")],
 ])
-SY = 12.9
+SY = 13.1
 box(12.75, SY, 10.5, 4.3, fill=WHITE, line=BLUE_DK, lw=6, name="Standard box")
 text(13.05, SY + 0.15, 9.9, 4.0, [
     [("Our standard: print all three, together", 36, True, BLUE_DK)],
@@ -175,7 +175,7 @@ text(13.05, SY + 0.15, 9.9, 4.0, [
     [("3  Error on decided items", 32, True, INK)], [("with a paired interval", 26, False, GREY)],
 ], anchor=MSO_ANCHOR.MIDDLE, name="Standard text")
 
-C2_ARCH = 17.75
+C2_ARCH = 17.85
 heading(12.53, C2_ARCH, "ARCHITECTURE", "ARCHITECTURE heading")
 text(12.75, C2_ARCH + 0.9, 10.5, 0.6, [[("LAYA-Vision: one forward pass, two typed questions", 28, True, INK)]], align=PP_ALIGN.CENTER)
 def arrow(x1, y1, x2, y2):
@@ -186,7 +186,7 @@ def node(x, y, w, h, lines, fill, name):
     box(x, y, w, h, fill=fill, line="333333", lw=1.5, radius=0.15, name=name)
     text(x + 0.06, y, w - 0.12, h, [[(l, 24, i == 0, INK)] for i, l in enumerate(lines)], align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 F_IN, F_FROZEN, F_TRAIN, F_Q, F_ARB = "DCE9F7", "E6E6E6", "FDEBD3", "E3F1E5", "EEE4F5"
-FS = 1.25; FY0 = C2_ARCH + 1.65
+FS = 1.1; FY0 = C2_ARCH + 1.65
 xi, wi, xe, we, xh, wh, xq, wq = 12.75, 1.9, 15.15, 2.5, 18.15, 2.0, 20.65, 2.6
 ya, ha = FY0, 2.4 * FS; yb, hb = FY0 + 4.1 * FS, 2.7 * FS; yh, hh = FY0 + 2.05 * FS, 2.3 * FS; yr, hr = FY0 + 7.65 * FS, 1.6 * FS
 node(xi, ya + ha / 2 - 0.85, wi, 1.7, ["Image"], F_IN, "Image")
@@ -202,6 +202,31 @@ arrow(xi + wi, ya + ha / 2, xe, ya + ha / 2); arrow(xi + wi, yb + hb / 2, xe, yb
 arrow(xe + we, ya + ha / 2, xh, yh + 0.6 * FS); arrow(xe + we, yb + hb / 2, xh, yh + hh - 0.6 * FS)
 arrow(xh + wh, yh + 0.6 * FS, xq, ya + ha / 2); arrow(xh + wh, yh + hh - 0.6 * FS, xq, yb + hb / 2)
 arrow(xq + 0.35, ya + ha, 19.6, yr); arrow(xq + wq / 2, yb + hb, 20.0, yr); arrow(20.3, yr + hr / 2, 20.85, yr + hr / 2)
+
+# ---- where LAYA stands (col 2, under the architecture) ----
+LX, LWD = 12.75, 10.5
+y = yr + hr + 0.55
+# Where LAYA stands: published macro-F1 on the official MMFakeBench test
+# (paper short-v1.0.1, Protocol A table; verified official-test rows only).
+text(LX, y, LWD, 0.6, [[("Where LAYA stands: official MMFakeBench test, macro-F1 (%)", 28, True, INK)]], align=PP_ALIGN.CENTER)
+y += 0.7
+LAD = [("MMD-Agent (GPT-4V + tools)", 61.5, "61.5", GREY),
+       ("LAYA-Vision, ours (201M)", 60.20, "60.20", BLUE_DK),
+       ("SCPO", 57.3, "57.3", "A6A6A6"),
+       ("GPT-4V, standard", 48.8, "48.8", "A6A6A6"),
+       ("LLaVA-1.6-34B, standard", 25.7, "25.7", "A6A6A6"),
+       ("LAYA before training", 20.37, "20.37", "D9D9D9")]
+LW_, RH = 4.3, 0.41
+BMAX = LWD - LW_ - 1.1
+for i, (nm, v, vs, col) in enumerate(LAD):
+    ry = y + i * RH
+    bold = nm.startswith("LAYA-Vision")
+    text(LX, ry, LW_ - 0.1, RH, [[(nm, 24, bold, BLUE_DK if bold else INK)]], align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
+    box(LX + LW_, ry + 0.06, BMAX * v / 65.0, RH - 0.12, fill=col, radius=0.0, name=f"ladder bar {i+1}")
+    text(LX + LW_ + BMAX * v / 65.0 + 0.08, ry, 1.0, RH, [[(vs, 24, True, BLUE_DK if bold else INK)]], anchor=MSO_ANCHOR.MIDDLE)
+y += len(LAD) * RH + 0.05
+text(LX, y, LWD, 0.75, [[("Beat: every other verified system. Not beaten: MMD-Agent, which adds GPT-4V and tools. DeceptionDecoded reports 58.66 on a split we could not verify.", 22, False, GREY)]], align=PP_ALIGN.CENTER)
+C2_END = y + 0.8
 
 # ======================= column 3: the counting (hero), then three detectors =======================
 place(ph[24], TOP); place(ph[23], TOP + HB)
@@ -246,28 +271,7 @@ for k, (v, cap) in enumerate([("63.7%", "decided (6,373 of 9,999)"), ("2,059", "
 y += 1.95
 text(CX, y, CW, 1.0, [
     [("Count 'uncertain' as wrong: accuracy 0.407. Count it by its label: 0.613.", 26, False, INK)]], align=PP_ALIGN.CENTER)
-y += 0.65
-# Where LAYA stands: published macro-F1 on the official MMFakeBench test
-# (paper short-v1.0.1, Protocol A table; verified official-test rows only).
-text(CX, y, CW, 0.5, [[("Where LAYA stands: official MMFakeBench test, macro-F1 (%)", 28, True, INK)]])
-y += 0.6
-LAD = [("MMD-Agent (GPT-4V + tools)", 61.5, "61.5", GREY),
-       ("LAYA-Vision, ours (201M)", 60.20, "60.20", BLUE_DK),
-       ("SCPO", 57.3, "57.3", "A6A6A6"),
-       ("GPT-4V, standard", 48.8, "48.8", "A6A6A6"),
-       ("LLaVA-1.6-34B, standard", 25.7, "25.7", "A6A6A6"),
-       ("LAYA before training", 20.37, "20.37", "D9D9D9")]
-LW_, RH = 4.3, 0.40
-BMAX = CW - LW_ - 1.1
-for i, (nm, v, vs, col) in enumerate(LAD):
-    ry = y + i * RH
-    bold = nm.startswith("LAYA-Vision")
-    text(CX, ry, LW_ - 0.1, RH, [[(nm, 22, bold, BLUE_DK if bold else INK)]], align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
-    box(CX + LW_, ry + 0.06, BMAX * v / 65.0, RH - 0.12, fill=col, radius=0.0, name=f"ladder bar {i+1}")
-    text(CX + LW_ + BMAX * v / 65.0 + 0.08, ry, 1.0, RH, [[(vs, 22, True, BLUE_DK if bold else INK)]], anchor=MSO_ANCHOR.MIDDLE)
-y += len(LAD) * RH + 0.05
-text(CX, y, CW, 0.75, [[("Beat: every other verified system. Not beaten: MMD-Agent, which adds GPT-4V and tools. DeceptionDecoded reports 58.66 on a split we could not verify.", 21, False, GREY)]], align=PP_ALIGN.CENTER)
-y += 0.95
+y += 1.1
 # three failure-first cards
 def card_head(y, title, chips, acc_i):
     text(CX, y, CW, 0.5, [[(title, 28, True, INK)]])
@@ -281,7 +285,7 @@ def card_head(y, title, chips, acc_i):
 y = card_head(y, "Text, Harika Etikela: confidence did not travel", ["Article words", "Score, cut at 0.5", "Home accuracy", "New source"], 2)
 cd = CategoryChartData(); cd.categories = ["LIAR", "FakeNewsNet", "WELFake"]
 cd.add_series("Majority line (%)", (55.9, 57.5, 54.6)); cd.add_series("Ensemble accuracy (%)", (51.0, 56.1, 99.5))
-gf = slide.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(CX), Inches(y), Inches(6.2), Inches(3.0), cd)
+gf = slide.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(CX), Inches(y), Inches(6.2), Inches(3.5), cd)
 ch = gf.chart; style_chart(ch); pl = ch.plots[0]; pl.gap_width = 40; pl.overlap = -5
 pl.has_data_labels = True; dl = pl.data_labels; dl.number_format = '0.0'; dl.number_format_is_linked = False; dl.position = XL_LABEL_POSITION.OUTSIDE_END; dl.font.size = Pt(22)
 sj, sm = pl.series; sj.format.fill.solid(); sj.format.fill.fore_color.rgb = rgb("CFCFCF")
@@ -290,14 +294,14 @@ for i, col in enumerate([ACC, BLUE_DK, BLUE_DK]):
     pt = sm.points[i]; pt.format.fill.solid(); pt.format.fill.fore_color.rgb = rgb(col)
 ch.value_axis.minimum_scale = 0; ch.value_axis.maximum_scale = 118; ch.value_axis.visible = False; ch.value_axis.has_major_gridlines = False
 ch.category_axis.tick_labels.font.size = Pt(22); ch.legend.font.size = Pt(22)
-text(CX + 6.35, y + 0.0, CW - 6.35, 3.0, [[("99.5% at home, 51.0% on LIAR, where the majority line is 55.9%.", 24, False, INK)],
+text(CX + 6.35, y + 0.1, CW - 6.35, 3.3, [[("99.5% at home, 51.0% on LIAR, where the majority line is 55.9%.", 24, False, INK)],
      [("Calibration error 0.005 to 0.018 at home, 0.23 to 0.43 outside.", 24, True, ACC)]], anchor=MSO_ANCHOR.MIDDLE)
-y += 3.2
+y += 4.2
 # Image card
 y = card_head(y, "Image, Ananya Ganni: the best size reverses", ["Pixels only", "Score, threshold", "Ranking (AUC)", "Outside source"], 3)
 cd = CategoryChartData(); cd.categories = ["32 px", "224 px"]
 cd.add_series("Held-out generators", (0.693, 0.886)); cd.add_series("CIFAKE test (outside)", (0.818, 0.427)); cd.add_series("Chance", (0.5, 0.5))
-gf = slide.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Inches(CX), Inches(y), Inches(6.2), Inches(3.1), cd)
+gf = slide.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Inches(CX), Inches(y), Inches(6.2), Inches(3.6), cd)
 ch = gf.chart; style_chart(ch); ch.legend.font.size = Pt(20)
 for s, col, show in zip(ch.plots[0].series, [BLUE, ACC, "8C8C8C"], [True, True, False]):
     s.smooth = False; s.format.line.color.rgb = rgb(col); s.format.line.width = Pt(4.5 if show else 2)
@@ -314,9 +318,9 @@ va = ch.value_axis; va.minimum_scale = 0.0; va.maximum_scale = 1.0; va.major_uni
 va.tick_labels.font.size = Pt(20); va.tick_labels.number_format = '0.00'; va.tick_labels.number_format_is_linked = False
 va.has_title = True; va.axis_title.text_frame.text = "AUC"; va.axis_title.text_frame.paragraphs[0].runs[0].font.size = Pt(20)
 ch.category_axis.tick_labels.font.size = Pt(22)
-text(CX + 6.35, y + 0.0, CW - 6.35, 3.1, [[("224 px: 0.886 on held-out generators, 0.427 on CIFAKE test, below chance.", 24, False, INK)],
+text(CX + 6.35, y + 0.1, CW - 6.35, 3.4, [[("224 px: 0.886 on held-out generators, 0.427 on CIFAKE test, below chance.", 24, False, INK)],
      [("32 px: 0.818 on CIFAKE test.", 24, True, ACC)]], anchor=MSO_ANCHOR.MIDDLE)
-y += 3.3
+y += 4.3
 # LAYA card
 y = card_head(y, "LAYA, Rafiul Haider: the signal is on one benchmark", ["Image + caption", "Two questions", "Macro-F1, risk", "New source"], 0)
 text(CX, y, CW / 2, 1.0, [[("0.84", 54, True, BLUE_DK)]], align=PP_ALIGN.CENTER)
@@ -332,7 +336,7 @@ fill_ph(ph[26], [
     [N("Our best-looking LAYA gain (+0.2467) was flat once 'uncertain' answers were counted (0.5133 vs 0.5167).")],
     [B("Next: "), N("the ranking fix and a frozen-feature probe are registered, not yet run.")],
 ])
-LY = 12.9
+LY = 13.1
 box(36.75, LY, 10.5, 4.6, fill=PANEL, radius=0.2, name="Limits box")
 text(37.0, LY + 0.15, 10.0, 4.3, [
     [("Limits", 30, True, INK)],
@@ -342,7 +346,7 @@ text(37.0, LY + 0.15, 10.0, 4.3, [
     [("• The 0.361 error is arithmetic; no target was registered.", 26, False, INK)],
     [("• The review's second human check is not yet done.", 26, False, INK)],
 ], anchor=MSO_ANCHOR.MIDDLE, name="Limits text")
-C4_REF = 18.3
+C4_REF = 18.9
 place(ph[27], C4_REF); place(ph[28], C4_REF + HB)
 fill_ph(ph[28], [[N(t, 24)] for t in [
     "Chow, C. K. (1970). On optimum recognition error and reject tradeoff. IEEE Trans. Information Theory.",
@@ -352,16 +356,16 @@ fill_ph(ph[28], [[N(t, 24)] for t in [
     "Papadopoulos, S.-I., et al. (2023). VERITE: A robust benchmark for multimodal misinformation detection accounting for unimodal bias.",
     "Singhal, S., et al. (2019). SpotFake. Wang, Y., et al. (2018). EANN.",
     "[Add the text and image track references from the team paper.]"]])
-C4_ACK = 26.3
+C4_ACK = 27.2
 place(ph[29], C4_ACK); place(ph[30], C4_ACK + HB)
 fill_ph(ph[30], [[N("Faculty Advisor: Dr. Krishna Bathula.")], [N("[AI-use disclosure: owner's wording.]", 24)]])
-QY = C4_ACK + HB + 2.1
+QY = C4_ACK + HB + 1.9
 for k, lab in enumerate(["Try it live", "Paper and code"]):
     qx = 37.4 + k * 5.0
     box(qx, QY, 3.6, 3.6, fill=WHITE, line=INK, lw=2, radius=0.05, name=f"QR placeholder {k+1}")
     text(qx, QY, 3.6, 3.6, [[("QR", 40, True, GREY)]], align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     text(qx - 0.3, QY + 3.65, 4.2, 0.5, [[(lab, 26, True, INK)]], align=PP_ALIGN.CENTER)
 
-print("column 3 ends at", round(C3_END, 2), "in")
+print("col 2 ends", round(C2_END, 2), "| col 3 ends", round(C3_END, 2), "| QR labels end", round(QY + 4.15, 2))
 prs.save(OUT)
 print("saved", OUT)

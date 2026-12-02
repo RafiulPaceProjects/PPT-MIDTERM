@@ -34,3 +34,11 @@ MMFakeBench test, copied from the short paper's Protocol A table
 SCPO 57.3, GPT-4V standard 48.8, LLaVA-1.6-34B standard 25.7, LAYA before
 training 20.37. DeceptionDecoded (58.66, split unverified) is named in the
 caption only, as in the paper. Text and image cards were tightened to fit.
+
+## Spacing pass 2026-12-02
+- The where-LAYA-stands ladder moved under the architecture (column 2), so
+  the Results column keeps room for the dot grid and the three track cards.
+- The guess card, the standard box and the Limits box now share one top line
+  (13.1 in) across columns 1, 2 and 4.
+- Column gaps evened; every column now ends between about 32.5 and 34.2 in,
+  inside its frame.

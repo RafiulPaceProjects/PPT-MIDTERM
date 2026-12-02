@@ -109,10 +109,11 @@ exist where the reader looks.
   fill it from Ananya's results or say why it is absent (the same-size
   ResNet18 was not run at 224px). A dash in the one table that carries
   the resolution claim invites a reviewer question.
-- Reference [28], GenSyn10, arXiv:2607.16283: the identifier still needs
-  re-verification before the list locks (flagged in the architecture lane).
-  Check the arXiv page; if it does not resolve, drop the citation and
-  the sentence that leans on it.
+- Reference [28], GenSyn10, arXiv:2607.16283: VERIFIED 2026-12-01 evening
+  (arXiv.org/abs/2607.16283v1): the identifier is real — title, authors
+  (M. F. K. Khan, S. Anwar, G. M. Hassan), submitted 10 Jul 2026, DOI
+  10.48550/arXiv.2607.16283. No change needed; the draft cites it
+  correctly. This closed the last open item from the Draft 2.0 review.
 - IV-A image blur numbers (AUC 0.995 to 0.77 at sigma = 1) are midterm
   reads; IV-D reports the final blur figures (0.829 to 0.981 with
   augmentation). Add one clause in IV-A, "in the midterm run," so a

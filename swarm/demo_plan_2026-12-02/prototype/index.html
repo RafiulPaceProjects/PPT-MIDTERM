@@ -103,6 +103,19 @@ table.mini td.below{color:var(--acc);font-weight:600}
 .cell.f{background:var(--accT);border:2.5px solid var(--acc);font-weight:600;cursor:pointer;transition:transform .2s}
 .cell.f.sel{transform:scale(1.04)}
 .proof{margin-top:12px}
+/* live pipeline */
+.pipe{margin-top:14px;border-left:2px solid var(--line);padding-left:14px}
+.stg{position:relative;opacity:.35;transition:opacity .4s;margin-bottom:12px}
+.stg::before{content:"";position:absolute;left:-21px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--line);transition:background .3s,box-shadow .3s}
+.stg.on{opacity:1}.stg.on::before{background:var(--blue);box-shadow:0 0 0 4px var(--panel)}
+.stg h4{margin:0 0 4px;font-size:14px}.stg .src{font-size:10px;border-radius:999px;padding:1px 7px;margin-left:6px;border:1px solid var(--line);color:var(--grey);font-weight:400}
+.stg .src.real{border-color:var(--blue);color:var(--blue)}
+.stg .body{font-size:13px}
+.thumbs{display:flex;gap:8px;align-items:flex-end}.thumbs figure{margin:0;text-align:center;font-size:11px;color:var(--grey)}
+.thumbs canvas{image-rendering:pixelated;border-radius:6px;border:1px solid var(--line);display:block}
+.hbar{display:flex;align-items:center;gap:6px;font-size:12px;margin:2px 0}.hbar i{display:block;height:9px;border-radius:3px;background:var(--blue);transition:width .6s var(--ease)}
+.chips span{display:inline-block;font-size:11px;padding:1px 6px;margin:2px;border-radius:5px;background:var(--panel)}
+textarea{width:100%;min-height:70px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font:inherit;font-size:13px}
 /* try + drawer */
 .drawer{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
 .drawer dt{font-size:11px;color:var(--grey);text-transform:uppercase;letter-spacing:.04em;margin-top:8px}
@@ -162,7 +175,7 @@ body.still .arch-in.tilt{transform:none}
     <div class="narr">
       <div class="muted small">Research demo · CS 668 Team 3 · Pace University</div>
       <h1>A misinformation score is only as strong as the axis it does not report.</h1>
-      <p class="muted">Three detectors. Each failed somewhere different. Here is how we counted.</p>
+      <p class="muted">We built three detectors, and each one failed in a different place.</p>
       <div class="triple"><div><b>63.7%</b><span>decided (6,373 of 9,999)</span></div><div><b>2,059</b><span>right answers held back</span></div><div><b>0.361</b><span>error on what it decided [0.350, 0.373]</span></div></div>
       <p class="small muted">9,999 benchmark items. A recorded run. Scored once, now closed.</p>
       <p class="small">Text detector: Harika Etikela · Image detector: Ananya Ganni · LAYA: Rafiul Haider</p>
@@ -171,7 +184,7 @@ body.still .arch-in.tilt{transform:none}
     </div>
     <div class="inst"><div class="card">
       <div class="ph" style="height:170px">Benchmark image goes here<br>(a real validation item, chosen by a stated rule)</div>
-      <p style="margin:10px 0 0">LAYA asked itself two questions. They disagreed. So its recorded answer is 'uncertain'. We counted that.</p>
+      <p style="margin:10px 0 0">LAYA's two questions disagreed on this item, so its recorded answer is 'uncertain', and that answer is counted.</p>
     </div></div>
   </section>
 
@@ -180,7 +193,7 @@ body.still .arch-in.tilt{transform:none}
       <h2>Before it answers: what will LAYA do with this one?</h2>
       <div class="btns"><button class="btn" id="g-decide">It will decide</button><button class="btn" id="g-unc">It will say 'uncertain'</button></div>
       <p style="margin-top:10px"><a href="#" class="muted small" data-go="walk">Skip</a></p>
-      <p class="small muted">One tap. The answer comes straight after.</p>
+      <p class="small muted">One tap, and the answer appears straight after.</p>
     </div>
     <div class="inst"><div class="card"><div class="ph" style="height:200px">Benchmark image<br>+ its caption</div><p class="small muted" style="margin:8px 0 0">Illustrative item for this prototype.</p></div></div>
   </section>
@@ -229,10 +242,10 @@ body.still .arch-in.tilt{transform:none}
     <div class="narr">
       <h2>Every item in the test, counted.</h2>
       <p>Training moved LAYA's macro-F1 on this benchmark from 0.2037 to 0.6020 (a gain of 0.3983, interval 0.3853 to 0.4108). The test set was scored once.</p>
-      <p>A published agent system, MMD-Agent, scores 0.615. We make no claim to lead. Our claim is about how a number like this is reported.</p>
+      <p>A published agent system, MMD-Agent, scores 0.615, so LAYA does not lead this benchmark. The paper's claim is about how scores like this are reported.</p>
       <div class="toggle" role="group" aria-label="Count uncertain as"><button class="on" id="t-wrong">count 'uncertain' as wrong</button><button id="t-label">by its label</button></div>
       <div><span class="big" id="acc">0.407</span> <span class="muted">accuracy</span></div>
-      <p class="muted">The score moves by 0.206. That is how much one number can hide.</p>
+      <p class="muted">Switching the rule moves accuracy by 0.206 on the same 9,999 items.</p>
       <div class="lock">🔒 Closed test set. Scored once. Recorded run: nothing re-scored.</div>
     </div>
     <div class="inst">
@@ -262,6 +275,11 @@ body.still .arch-in.tilt{transform:none}
         <tr><td>Ensemble</td><td>99.48</td><td class="below">56.10</td><td class="below">50.95</td></tr>
         <tr><td class="muted">Majority line</td><td class="muted">54.6</td><td class="muted">57.5</td><td class="muted">55.9</td></tr></table>
       <p class="small muted" style="margin-top:6px">Orange: below the majority line. FakeNewsNet n = 426, margin of error about 5 points.</p>
+      <div class="card" style="margin-top:14px"><b>Try it: run a text through the pipeline</b>
+        <textarea id="tx-in">Officials confirmed on Tuesday that the new bridge will open next month after inspectors approved the final safety checks.</textarea>
+        <div class="small muted" id="tx-src">Sample sentence written for this prototype. With the engine connected, examples load from WELFake and LIAR on the Hub.</div>
+        <button class="btn solid" id="tx-run" style="margin-top:8px">Run the text pipeline</button>
+        <div class="pipe" id="tx-pipe"></div></div>
     </div>
   </section>
 
@@ -276,6 +294,11 @@ body.still .arch-in.tilt{transform:none}
     <div class="inst">
       <svg class="chart" id="chImg" viewBox="0 0 460 260" width="100%" role="img" aria-label="AUC by image size. Held-out generators: 0.693, 0.775, 0.852, 0.886 at 32, 64, 128, 224 px. CIFAKE test: 0.818 at 32 px, 0.427 at 224 px."></svg>
       <p class="small muted" style="margin-top:6px">CIFAKE test is plotted only at the two sizes our record holds; no line is drawn between them.</p>
+      <div class="card" style="margin-top:14px"><b>Try it: run an image through the pipeline</b>
+        <div class="small muted" id="im-src">Default input: a drawn test pattern, not a dataset photo. Upload your own, or, with the engine connected, pick a CIFAKE item from the Hub.</div>
+        <input type="file" id="im-file" accept="image/*" style="margin-top:6px">
+        <button class="btn solid" id="im-run" style="margin-top:8px">Run the image pipeline</button>
+        <div class="pipe" id="im-pipe"></div></div>
     </div>
   </section>
 
@@ -325,7 +348,7 @@ body.still .arch-in.tilt{transform:none}
   <section class="scene" id="s-end" data-title="The cost, counted">
     <div class="narr">
       <h2><span id="endCount">0</span> right answers, held back on purpose.</h2>
-      <p class="muted">That is the cost of saying 'uncertain'. It is also what a single score would never show you.</p>
+      <p class="muted">Saying 'uncertain' cost LAYA these answers, and a single accuracy score would not show them.</p>
       <p style="color:var(--blue);font-weight:700">A misinformation score is only as strong as the axis it does not report.</p>
       <div class="card"><div style="font-weight:600;margin-bottom:8px">Which axis did the text detector fail on?</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="pill">Evidence</button><button class="pill">Decision</button><button class="pill" id="q-claim">Claim</button><button class="pill">Transfer</button></div>
@@ -458,6 +481,58 @@ function settle(id,endMode,instant){
     if(k<1)requestAnimationFrame(f);})(t0);
 }
 
+// ---- step-by-step pipelines: each stage shows a real value, tagged by where it came from ----
+const TAG={here:'<span class="src real">computed here</span>',engine:'<span class="src real">from the engine</span>',ill:'<span class="src">illustrative · engine not connected</span>',rec:'<span class="src">from the record</span>'};
+async function playStages(box,stages){
+  box.innerHTML=stages.map(s=>`<div class="stg"><h4>${s.title}${TAG[s.tag]}</h4><div class="body">${s.html}</div></div>`).join('');
+  const els=[...box.querySelectorAll('.stg')];
+  for(let i=0;i<els.length;i++){ els[i].classList.add('on'); stages[i].after&&stages[i].after(els[i]); els[i].scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'}); await sleep(reduce?0:1000); }
+}
+const STOP=new Set('the a an and or of to in on at for with by from is are was were be been that this it as will after next'.split(' '));
+function bars(pairs,max){return pairs.map(([k,v])=>`<div class="hbar"><span style="width:92px">${k}</span><i style="width:${Math.max(4,v/max*140)}px"></i><span>${typeof v==='number'?(v<1&&v>0?v.toFixed(2):v):v}</span></div>`).join('');}
+async function runText(){
+  const raw=$('#tx-in').value.trim(); if(!raw)return;
+  const clean=raw.toLowerCase().replace(/https?:\/\/\S+/g,'').replace(/[^a-z0-9\s']/g,' ').replace(/\s+/g,' ').trim();
+  const words=clean.split(' ').filter(w=>w&&!STOP.has(w)), cnt={}; words.forEach(w=>cnt[w]=(cnt[w]||0)+1);
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]||b[0].length-a[0].length).slice(0,6);
+  let live=null; try{ if(client){ live=(await client.predict('/text',[raw])).data[0]; } }catch(e){}
+  const ok=live&&live.status==='ok', T=ok?'engine':'ill', sv=ok?live.svm:0.31, db=ok?live.distilbert:0.62, en=(sv+db)/2;
+  await playStages($('#tx-pipe'),[
+    {title:'1. Clean the text',tag:'here',html:`<code>${clean}</code>`},
+    {title:'2. Words that carry weight (counts, stop words removed)',tag:'here',html:bars(top,top.length?top[0][1]:1)},
+    {title:'3. SVM on TF-IDF: P(fake)',tag:T,html:bars([['SVM',sv]],1)},
+    {title:'4. DistilBERT: P(fake)',tag:T,html:bars([['DistilBERT',db]],1)},
+    {title:'5. Average, then cut at 0.5',tag:T,html:`Ensemble ${en.toFixed(2)} → <b>${en>=0.5?'fake':'real'}</b> label`},
+    {title:'6. Do the two models agree?',tag:T,html:`${(sv>=0.5)===(db>=0.5)?'They agree.':'They disagree.'} In the record, agreement predicted correctness on articles (WELFake 99.88% vs 87.13%) but not on LIAR short claims (47.92% vs 53.77%).`}]);
+}
+$('#tx-run').onclick=runText;
+function testPattern(){const c=document.createElement('canvas');c.width=c.height=224;const g=c.getContext('2d');
+  for(let y=0;y<224;y++)for(let x=0;x<224;x++){const v=128+60*Math.sin(x/9)*Math.cos(y/13)+40*Math.sin((x+y)/5);g.fillStyle=`rgb(${v|0},${(v*.8)|0},${(255-v)|0})`;g.fillRect(x,y,1,1);}
+  g.fillStyle='rgba(255,255,255,.85)';g.fillRect(70,80,84,64);return c;}
+function resized(src,n){const c=document.createElement('canvas');c.width=c.height=n;c.getContext('2d').drawImage(src,0,0,n,n);return c;}
+function spectrum(src){ // real 2D DFT magnitude of a 64 x 64 greyscale copy (separable, log scale, centred)
+  const n=64,c=resized(src,n),d=c.getContext('2d').getImageData(0,0,n,n).data,re=[],im=[];
+  for(let y=0;y<n;y++){re[y]=[];im[y]=[];for(let x=0;x<n;x++){re[y][x]=(d[(y*n+x)*4]+d[(y*n+x)*4+1]+d[(y*n+x)*4+2])/3;im[y][x]=0;}}
+  const pass=(R,I,rows)=>{const oR=[],oI=[];for(let a=0;a<n;a++){oR[a]=[];oI[a]=[];for(let k=0;k<n;k++){let sr=0,si=0;for(let t=0;t<n;t++){const ang=-2*Math.PI*k*t/n,vr=rows?R[a][t]:R[t][a],vi=rows?I[a][t]:I[t][a];sr+=vr*Math.cos(ang)-vi*Math.sin(ang);si+=vr*Math.sin(ang)+vi*Math.cos(ang);}oR[a][k]=sr;oI[a][k]=si;}}return[oR,oI];};
+  let [r1,i1]=pass(re,im,true);[r1,i1]=pass(r1,i1,false);
+  const out=document.createElement('canvas');out.width=out.height=n;const og=out.getContext('2d'),img=og.createImageData(n,n);let mx=0;const m=[];
+  for(let a=0;a<n;a++)for(let k=0;k<n;k++){const v=Math.log(1+Math.hypot(r1[a][k],i1[a][k]));m.push(v);if(v>mx)mx=v;}
+  for(let a=0;a<n;a++)for(let k=0;k<n;k++){const v=m[((a+n/2)%n)*n+((k+n/2)%n)]/mx*255;const i=(k*n+a)*4;img.data[i]=img.data[i+1]=img.data[i+2]=v;img.data[i+3]=255;}
+  og.putImageData(img,0,0);return out;}
+async function runImage(){
+  let src; const f=$('#im-file').files[0];
+  if(f){src=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=URL.createObjectURL(f);});} else src=testPattern();
+  let live=null; try{ if(client){ live=(await client.predict('/image',[client._mod.handle_file(f||new Blob())])).data[0]; } }catch(e){}
+  const ok=live&&live.status==='ok', T=ok?'engine':'ill', sc=ok?live.scores:{32:0.48,64:0.51,128:0.55,224:0.58};
+  await playStages($('#im-pipe'),[
+    {title:'1. The same image at four sizes',tag:'here',html:'<div class="thumbs" id="im-th"></div>',after:el=>{const t=el.querySelector('#im-th');[32,64,128,224].forEach(n=>{const fg=document.createElement('figure'),c=resized(src,n);c.style.width='56px';c.style.height='56px';fg.appendChild(c);fg.insertAdjacentHTML('beforeend',n+' px');t.appendChild(fg);});}},
+    {title:'2. Frequency view (2D Fourier magnitude, 64 × 64)',tag:'here',html:'<div id="im-fft"></div><div class="small muted">The model\'s 42-feature frequency and noise block reads this kind of signal. In Ananya\'s runs, removing that block changed AUC by only 0.003 to 0.013; the gain came from the frozen CLIP and DINOv2 features.</div>',after:el=>{const c=spectrum(src);c.style.width='112px';c.style.height='112px';c.style.imageRendering='pixelated';c.style.borderRadius='6px';el.querySelector('#im-fft').appendChild(c);}},
+    {title:'3. Frozen CLIP and DINOv2 features',tag:T,html:'Two frozen encoders turn the image into feature vectors; only the small classifier on top was trained.'},
+    {title:'4. P(generated) at each size',tag:T,html:bars(Object.entries(sc).map(([k,v])=>[k+' px',v]),1)},
+    {title:'5. What the record says about size',tag:'rec',html:'On held-out generators AUC rises with size (0.693 at 32 px to 0.886 at 224 px). On CIFAKE test it falls (0.818 at 32 px to 0.427 at 224 px). So the best size depends on where the image comes from.'}]);
+}
+$('#im-run').onclick=runImage;
+
 // ---- live: calls the engine Space through @gradio/client (loaded only when used) ----
 $('#m-replay').onclick=()=>{$('#m-replay').classList.add('on');$('#m-own').classList.remove('on');$('#p-replay').style.display='';$('#p-own').style.display='none';};
 $('#m-own').onclick=()=>{$('#m-own').classList.add('on');$('#m-replay').classList.remove('on');$('#p-own').style.display='';$('#p-replay').style.display='none';};
@@ -472,13 +547,14 @@ function status(t){$('#t-status').textContent=t;}
 function withTimeout(p,ms){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);}
 function showResult(r,label){
   if(r.error){$('#t-out').innerHTML=`<div>${r.error}</div>`;return;}
+  return playStages($('#t-out'),[{title:'Input',tag:'engine',html:label},{title:'Question 1: which label?',tag:'engine',html:bars(Object.entries(r.question_1_probabilities||{}).sort((a,b)=>b[1]-a[1]),1)},{title:'Question 2: P(fake)',tag:'engine',html:bars([['P(fake)',r.question_2_p_fake]],1)+`<div class="small">${r.question_2_p_fake>=r.threshold?'at or above':'below'} the ${r.threshold} line</div>`},{title:'Arbitration',tag:'engine',html:`They <b>${r.agree?'agree':'disagree'}</b>. Recorded outcome: <b>${r.recorded}</b>.`},{title:'Evidence gate',tag:'engine',html:`Would ${r.gate_would_retrieve?'retrieve':'not retrieve'} outside evidence. It does not retrieve live.`}]);
   const q1=Object.entries(r.question_1_probabilities||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${k} ${v.toFixed(2)}`).join(' · ');
   $('#t-out').innerHTML=`<div class="small muted">${label}</div>
    <p><b>Question 1:</b> ${r.question_1_label} <span class="small muted">(${q1})</span></p>
    <p><b>Question 2:</b> P(fake) ${r.question_2_p_fake.toFixed(2)}, ${r.question_2_p_fake>=r.threshold?'at or above':'below'} the ${r.threshold} line</p>
    <p>They <b>${r.agree?'agree':'disagree'}</b>. Recorded outcome: <b>${r.recorded}</b>.</p>
    <p class="small">The evidence gate would ${r.gate_would_retrieve?'retrieve':'not retrieve'} outside evidence. It does not retrieve live.</p>
-   ${r.recorded==='uncertain'?'<p class="small">\'Uncertain\' is a normal outcome on inputs outside the benchmark. Counting it is the point.</p>':''}
+   ${r.recorded==='uncertain'?'<p class="small">\'Uncertain\' is a normal outcome on inputs outside the benchmark, and the demo counts it like any other answer.</p>':''}
    ${'recorded_run' in r?`<p class="small">Recorded run for this item: ${r.recorded_run}. ${r.matches_recorded?'The live run matches it.':'The live run differs from it; both are shown.'}</p>`:''}`;
 }
 async function runLive(fn){
@@ -504,8 +580,8 @@ async function tour(){
   for(let s=1;s<8;s++){await sleep(s===6?1800:1300);await tap($('#w-next'));}
   await sleep(2400);await tap($('#w-next'));await sleep(3000);await tap($('#r-next'));await sleep(3400);
   await tap($('#t-label'));await sleep(2000);await tap($('#t-wrong'));await sleep(1400);
-  await tap($('#n-next'));await sleep(7000);
-  await tap($('#n-next'));await sleep(7000);
+  await tap($('#n-next'));await sleep(3500);await tap($('#tx-run'));await sleep(8000);
+  await tap($('#n-next'));await sleep(3500);await tap($('#im-run'));await sleep(7500);
   await tap($('#n-next'));await sleep(1500);await tap($('#c-text'));await sleep(3000);await tap($('#c-image'));await sleep(3000);await tap($('#c-laya'));await sleep(3000);
   await tap($('#n-next'));await sleep(4200);
   await tap($('#n-next'));await sleep(4400);

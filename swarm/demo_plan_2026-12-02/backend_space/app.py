@@ -112,14 +112,18 @@ def text_run(text):
     if not TEXT_REPO:
         return {"status": "not_published",
                 "message": "The text detector's weights are not published yet. Recorded results are shown instead."}
-    return {"status": "todo", "message": "Wire Harika's SVM, DistilBERT and ensemble here once the repo exists."}
+    # Wire Harika's published weights here. Return shape the front end animates:
+    # {"status": "ok", "svm": P(fake), "distilbert": P(fake)}
+    return {"status": "todo", "message": "Text weights are configured but not wired yet."}
 
 
 def image_run(image):
     if not IMAGE_REPO:
         return {"status": "not_published",
                 "message": "The image detector's weights are not published yet. Recorded results are shown instead."}
-    return {"status": "todo", "message": "Wire Ananya's ResNet18 and fusion heads here once the repo exists."}
+    # Wire Ananya's published fusion heads here. Return shape the front end animates:
+    # {"status": "ok", "scores": {"32": p, "64": p, "128": p, "224": p}, "resnet18": p}
+    return {"status": "todo", "message": "Image weights are configured but not wired yet."}
 
 
 def health():

@@ -49,3 +49,20 @@ stub functions in `app.py`.
 - The field names in `make_allowlist.py` follow the MJ1 script; check one
   row of the stored file before running it.
 - `@gradio/client@1.8.0` from jsdelivr: confirm the version on first deploy.
+
+## Step-by-step pipelines in each section (added 2026-12-02)
+
+Each section has a "Try it" panel that animates the model's real steps one
+at a time. Every step is tagged with where its value came from:
+"computed here" (runs in the visitor's browser), "from the engine" (the
+live Space), "from the record" (stored results), or "illustrative · engine
+not connected". A step never shows an invented value without that last tag.
+
+| Section | Steps | Real today, in the browser | Needs the engine |
+|---|---|---|---|
+| Text (Harika) | clean text, weighted words, SVM, DistilBERT, average and cut, agreement | cleaning, word counts | SVM, DistilBERT and ensemble probabilities |
+| Image (Ananya) | four sizes, 2D Fourier magnitude, frozen CLIP and DINOv2, P(generated) per size, record note | resizing, Fourier spectrum | feature extraction and scores |
+| LAYA (Rafiul) | input, Question 1, Question 2, arbitration, evidence gate | none | all, from `/laya` and `/replay` |
+
+The engine's return shapes for the text and image endpoints are written in
+`backend_space/app.py` next to the stub functions.

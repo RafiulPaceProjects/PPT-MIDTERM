@@ -91,8 +91,38 @@ def style_chart(ch, legend=True):
         ch.legend.position = XL_LEGEND_POSITION.BOTTOM; ch.legend.include_in_layout = False
         ch.legend.font.size = Pt(24); ch.legend.font.name = FONT
 
-B = lambda t, s=None, c=None: (t, s, True, c)     # bold run
-N = lambda t, s=None, c=None: (t, s, None, c)     # template-style run
+BODY = 28                                           # body text size (template default is 25)
+B = lambda t, s=BODY, c=None: (t, s, True, c)     # bold run
+N = lambda t, s=BODY, c=None: (t, s, None, c)     # template-style run
+
+# ---------- spacing plan (inches). Every column starts its first heading at the template's
+# top line and ends its last block on the same bottom line; the free space in each column
+# is shared equally between its sections. Heights are measured from a LibreOffice render.
+TOP, BOT = 6.07, 33.9
+HB = 0.95                                           # heading top to body top (template offset)
+def place(shape, y):
+    shape.top = Inches(y)
+# column 1: abstract | literature review (+ typical-system row) | dataset
+E1, E2, E3 = 7.1, 6.0, 4.4
+STRIP = 0.4 + 2.55                                  # gap + typical-system row
+g1 = (BOT - TOP - (HB + E1) - (HB + E2 + STRIP) - (HB + E3)) / 2
+C1_LIT = TOP + HB + E1 + g1
+C1_DS = C1_LIT + HB + E2 + STRIP + g1
+# column 4: conclusions | references | acknowledgements (+ QR codes)
+F1, F2, F3 = 6.2, 8.9, 0.75 + 0.3 + 3.6 + 0.6
+g4 = (BOT - TOP - (HB + F1) - (HB + F2) - (HB + F3)) / 2
+C4_REF = TOP + HB + F1 + g4
+C4_ACK = C4_REF + HB + F2 + g4
+# column 2: methodology text | standard | ARCHITECTURE heading + figure
+M1, MS = 5.6, 3.3
+FS = 1.2                                            # vertical scale of the architecture figure
+FIG = 1.65 + 9.25 * FS + 1.2                        # heading + subtitle + figure + note
+g2 = (BOT - TOP - (HB + M1) - MS - FIG) / 2
+C2_STD = TOP + HB + M1 + g2
+C2_ARCH = C2_STD + MS + g2
+# column 3: results line | header row | three detector rows
+R1 = 1.05
+HY = TOP + HB + R1 + 0.25
 
 # ---------- header (template placeholders, template position)
 set_header(153, "Multimodal Misinformation Detection: What Does Each Kind of Evidence Tell Us?", 56)
@@ -114,27 +144,33 @@ fill_ph(ph[96], [
 ])
 ds = [s for s in slide.shapes if (not s.is_placeholder) and s.has_text_frame and s.text_frame.text.startswith("Type your text")][0]
 fill_ph(ds, [
-    [B("Text: ", 25), N("trained on WELFake only (test n = 9,552); tested on ISOT, FakeNewsNet (PolitiFact, n = 426), and LIAR short claims.", 25)],
-    [B("Image: ", 25), N("CIFAKE (held-out n = 3,973) plus six GenImage generators, one held out each time; outside tests on CIFAKE test and StyleGAN faces; sizes 32 to 224 px.", 25)],
-    [B("Combined: ", 25), N("MMFakeBench (test n = 9,999, scored once, now closed), NewsCLIPpings, VERITE. Source metadata is never shown to the model.", 25)],
+    [B("Text: "), N("trained on WELFake only (test n = 9,552); tested on ISOT, FakeNewsNet (PolitiFact, n = 426), and LIAR short claims.")],
+    [B("Image: "), N("CIFAKE (held-out n = 3,973) plus six GenImage generators, one held out each time; outside tests on CIFAKE test and StyleGAN faces; sizes 32 to 224 px.")],
+    [B("Combined: "), N("MMFakeBench (test n = 9,999, scored once, now closed), NewsCLIPpings, VERITE. Source metadata is never shown to the model.")],
 ])
 for p in ds.text_frame.paragraphs:
     for r in p.runs:
         r.font.name = FONT
 
+# ---------- column 1 placement (headings stay template-styled, moved for even spacing)
+place(ph[20], C1_LIT); place(ph[96], C1_LIT + HB)
+ds_head = [s for s in slide.shapes if (not s.is_placeholder) and s.has_text_frame and s.text_frame.text.startswith("DATASET")][0]
+place(ds_head, C1_DS); place(ds, C1_DS + HB)
+
 # ---------- column 1 extra: the typical reviewed system, as one row on the same four axes
-TY = 22.7
-text(0.75, TY, 10.5, 0.55, [[("A typical reviewed system, on the same four axes", 26, True, INK)]])
+TY = C1_LIT + HB + E2 + 0.4
+text(0.75, TY, 10.5, 0.55, [[("A typical reviewed system, on the same four axes", 28, True, INK)]])
 tw = (10.5 - 3 * 0.12) / 4
 for j, (ax, v) in enumerate([("Evidence", "Image + caption"), ("Decision", "Direct label"),
                               ("Claim", "Accuracy at home"), ("Transfer", "None tested")]):
     x = 0.75 + j * (tw + 0.12)
-    b = box(x, TY + 0.65, tw, 1.75, fill=WHITE, line=LINE, lw=1.5, name=f"Typical {ax}")
+    b = box(x, TY + 0.65, tw, 1.9, fill=WHITE, line=LINE, lw=1.5, name=f"Typical {ax}")
     b.line.dash_style = MSO_LINE_DASH_STYLE.DASH
-    text(x + 0.05, TY + 0.65, tw - 0.1, 1.75, [[(ax, 24, True, GREY)], [(v, 24, False, INK)]],
+    text(x + 0.05, TY + 0.65, tw - 0.1, 1.9, [[(ax, 24, True, GREY)], [(v, 26, False, INK)]],
          align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
-# ---------- column 2: METHODOLOGY body + LAYA flow
+# ---------- column 2: METHODOLOGY heading at the column top, as the template layout places it
+place(ph[22], TOP); place(ph[21], TOP + HB)
 fill_ph(ph[21], [
     [B("Text: "), N("TF-IDF with a linear SVM, and DistilBERT; an equal-weight ensemble averages their probabilities and cuts at 0.5.")],
     [B("Image: "), N("ResNet18 baseline; a fusion of frozen CLIP ViT-B/16 and DINOv2-small features with a 42-feature frequency and noise block, trained leave-one-generator-out.")],
@@ -143,13 +179,13 @@ fill_ph(ph[21], [
 ])
 
 # ---------- inside METHODOLOGY: our standard (compact)
-SY = 20.3
-box(12.75, SY, 10.5, 2.75, fill=WHITE, line=BLUE_DK, lw=4, name="Standard box")
-text(13.0, SY + 0.1, 10.0, 2.55, [
-    [("Our standard for detectors that can say 'uncertain'", 28, True, BLUE_DK)],
-    [("1. Decided fraction: ", 24, True, INK), ("the share of items it answered.", 24, False, INK)],
-    [("2. Held back right: ", 24, True, INK), ("correct labels withheld as 'uncertain'.", 24, False, INK)],
-    [("3. Delivered risk: ", 24, True, INK), ("error on decided items, paired interval.", 24, False, INK)],
+SY = C2_STD
+box(12.75, SY, 10.5, MS, fill=WHITE, line=BLUE_DK, lw=4, name="Standard box")
+text(13.0, SY + 0.1, 10.0, MS - 0.2, [
+    [("Our standard for detectors that can say 'uncertain'", 32, True, BLUE_DK)],
+    [("1. Decided fraction: ", 28, True, INK), ("the share of items it answered.", 28, False, INK)],
+    [("2. Held back right: ", 28, True, INK), ("correct labels withheld as 'uncertain'.", 28, False, INK)],
+    [("3. Delivered risk: ", 28, True, INK), ("error on decided items, paired interval.", 28, False, INK)],
 ], anchor=MSO_ANCHOR.MIDDLE, name="Standard text")
 
 # LAYA architecture: a faithful poster-scale redraw of the paper's fig_arch
@@ -175,52 +211,57 @@ AX0, AWID = 12.75, 10.5
 # section heading in the template's own heading style: theme heading font, 40 pt, bold,
 # centred, accent5 at 50% luminance (as the template's METHODOLOGY heading)
 from pptx.enum.dml import MSO_THEME_COLOR
-hd = slide.shapes.add_textbox(Inches(12.53), Inches(23.2), Inches(10.99), Inches(0.85))
+hd = slide.shapes.add_textbox(Inches(12.53), Inches(C2_ARCH), Inches(10.99), Inches(0.85))
 hd.name = "ARCHITECTURE heading"
 htf = hd.text_frame; htf.word_wrap = True; htf.vertical_anchor = MSO_ANCHOR.MIDDLE
 hp = htf.paragraphs[0]; hp.alignment = PP_ALIGN.CENTER
 hr_ = hp.add_run(); hr_.text = "ARCHITECTURE"
 hr_.font.size = Pt(40); hr_.font.bold = True; hr_.font.name = "+mj-lt"
 hr_.font.color.theme_color = MSO_THEME_COLOR.ACCENT_5; hr_.font.color.brightness = -0.5
+text(AX0, C2_ARCH + 0.9, AWID, 0.6, [[("LAYA-Vision: one forward pass, two typed questions", 28, True, INK)]],
+     align=PP_ALIGN.CENTER, name="Arch title")
+FY0 = C2_ARCH + 1.65                                # figure top
 # columns: inputs | encoders | head | questions
 xi, wi = 12.75, 1.9
 xe, we = 15.15, 2.5
 xh, wh = 18.15, 2.0
 xq, wq = 20.65, 2.6
-ya, ha = 24.25, 2.1          # top row: vision tower, choice question
-yb, hb = 27.75, 2.5          # bottom row: language encoder, noul screen
-node(xi, ya + 0.35, wi, 1.6, ["Image"], F_IN, "Image")
-node(xi, yb + 0.5, wi, 1.6, ["Caption /", "context text"], F_IN, "Caption")
+ya, ha = FY0, 2.4 * FS          # top row: vision tower, choice question
+yb, hb = FY0 + 4.1 * FS, 2.7 * FS          # bottom row: language encoder, noul screen
+node(xi, ya + ha / 2 - 0.85, wi, 1.7, ["Image"], F_IN, "Image")
+node(xi, yb + hb / 2 - 0.85, wi, 1.7, ["Caption /", "context text"], F_IN, "Caption")
 node(xe, ya, we, ha, ["Vision tower", "FROZEN in", "both arms"], F_FROZEN, "Vision tower")
 node(xe, yb, we, hb, ["Language encoder", "full arm: trained", "LoRA arm: adapters"], F_TRAIN, "Language encoder")
-yh, hh = 26.1, 2.0
+yh, hh = FY0 + 2.05 * FS, 2.3 * FS
 node(xh, yh, wh, hh, ["Two-layer", "decision head"], F_TRAIN, "Decision head")
 node(xq, ya, wq, ha, ["Choice question", "probabilities over the pack's classes"], F_Q, "Choice question")
 node(xq, yb, wq, hb, ["Noul screen", "P(fake), binary"], F_Q, "Noul screen")
 # bottom row: arbitration -> verdict
-yr, hr = 31.0, 1.5
+yr, hr = FY0 + 7.65 * FS, 1.6 * FS
 node(14.3, yr, 6.0, hr, ["Arbitration: choice verdict headlines;", "disagreement labelled 'uncertain'"], F_ARB, "Arbitration")
 node(20.85, yr, 2.4, hr, ["Verdict"], F_ARB, "Verdict")
 # arrows, as in the figure
-arrow(xi + wi, ya + 1.15, xe, ya + 1.15)                         # image -> vision tower
-arrow(xi + wi, yb + 1.3, xe, yb + 1.3)                           # caption -> language encoder
-arrow(xe + we, ya + 1.15, xh, yh + 0.6)                          # vision -> head
-arrow(xe + we, yb + 1.3, xh, yh + hh - 0.6)                      # encoder -> head
-arrow(xh + wh, yh + 0.6, xq, ya + 1.15)                          # head -> choice
-arrow(xh + wh, yh + hh - 0.6, xq, yb + 1.3)                      # head -> noul
+arrow(xi + wi, ya + ha / 2, xe, ya + ha / 2)                         # image -> vision tower
+arrow(xi + wi, yb + hb / 2, xe, yb + hb / 2)                           # caption -> language encoder
+arrow(xe + we, ya + ha / 2, xh, yh + 0.6 * FS)                          # vision -> head
+arrow(xe + we, yb + hb / 2, xh, yh + hh - 0.6 * FS)                      # encoder -> head
+arrow(xh + wh, yh + 0.6 * FS, xq, ya + ha / 2)                          # head -> choice
+arrow(xh + wh, yh + hh - 0.6 * FS, xq, yb + hb / 2)                      # head -> noul
 arrow(xq + 0.35, ya + ha, 19.6, yr)                              # choice -> arbitration (passes left of the noul box)
 arrow(xq + wq / 2, yb + hb, 20.0, yr)                            # noul -> arbitration
 arrow(20.3, yr + hr / 2, 20.85, yr + hr / 2)                     # arbitration -> verdict
+text(AX0, yr + hr + 0.3, AWID, 0.9, [[("201,161,347 parameters; 114,728,323 trained (language encoder + head).", 24, False, GREY)]],
+     name="Arch note")
 
 
 
-# ---------- column 3: RESULTS & ANALYSIS as the row table (architecture v2)
+# ---------- column 3: RESULTS heading at the column top, as the template layout places it
+place(ph[24], TOP); place(ph[23], TOP + HB)
 fill_ph(ph[23], [[N("One row per detector: its four axes, then its proof. Orange marks where it broke.")]])
 CX, CWID = 24.75, 10.5
 LBW, AG = 1.0, 0.08
 AW = (CWID - LBW - 4 * AG) / 4
 axx = lambda j: CX + LBW + AG + j * (AW + AG)
-HY = 14.3
 for j, a in enumerate(["Evidence", "Decision", "Claim", "Transfer"]):
     text(axx(j), HY, AW, 0.5, [[(a, 24, True, GREY)]], align=PP_ALIGN.CENTER, name=f"Header {a}")
 
@@ -238,13 +279,19 @@ def strip(y, name, cells, acc, tag, h):
             paras = [[(l, 24, False, INK)] for l in c.split("|")]
         text(x + 0.05, y, AW - 0.1, h, paras, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
+# rows: text and image blocks have a fixed height; the free space is shared between the three rows
+TXT_CH, IMG_CH = 5.1, 5.4
+TXT_H = 1.75 + 0.65 + TXT_CH + 0.55
+IMG_H = 1.75 + 0.65 + IMG_CH
+LAYA_H = 2.4 + 0.6 + 0.5 + 2.1 + 0.85 + 0.55
+g3 = (BOT - (HY + 0.6) - TXT_H - IMG_H - LAYA_H) / 2
 # row 1: text
 y = HY + 0.6
 strip(y, "Text", ["Article|words", "Score,|then cut", "Home|accuracy", "New source;|short claims"], 2, "Confidence|did not travel", 1.75)
 text(CX, y + 1.85, CWID, 0.55, [[("99.5% at home; at or below the majority line abroad", 28, True, INK)]])
 cd = CategoryChartData(); cd.categories = ["LIAR", "FakeNewsNet", "WELFake"]
 cd.add_series("Ensemble accuracy (%)", (51.0, 56.1, 99.5)); cd.add_series("Majority line (%)", (55.9, 57.5, 54.6))
-gf = slide.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(CX), Inches(y + 2.4), Inches(CWID), Inches(3.5), cd)
+gf = slide.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(CX), Inches(y + 2.4), Inches(CWID), Inches(TXT_CH), cd)
 ch = gf.chart; style_chart(ch); pl = ch.plots[0]; pl.gap_width = 45; pl.overlap = -5
 pl.has_data_labels = True; dl = pl.data_labels; dl.number_format = '0.0'; dl.number_format_is_linked = False
 dl.position = XL_LABEL_POSITION.OUTSIDE_END; dl.font.size = Pt(24)
@@ -255,16 +302,16 @@ for i, col in enumerate([ACC, "6E6E6E", BLUE_DK]):
 sj.format.fill.solid(); sj.format.fill.fore_color.rgb = rgb("CFCFCF")
 ch.value_axis.minimum_scale = 0; ch.value_axis.maximum_scale = 118; ch.value_axis.visible = False
 ch.value_axis.has_major_gridlines = False; ch.category_axis.tick_labels.font.size = Pt(24)
-text(CX, y + 5.9, CWID, 0.5, [[("Calibration error: 0.005 to 0.018 at home, 0.23 to 0.43 abroad.", 24, True, ACC)]])
+text(CX, y + 2.4 + TXT_CH, CWID, 0.5, [[("Calibration error: 0.005 to 0.018 at home, 0.23 to 0.43 abroad.", 24, True, ACC)]])
 
 # row 2: image
-y = HY + 0.6 + 6.5
+y = HY + 0.6 + TXT_H + g3
 strip(y, "Image", ["Pixels|only", "Score, then|threshold", "Ranking|(AUC)", "Outside|source"], 3, "Best size|reverses", 1.75)
 text(CX, y + 1.85, CWID, 0.55, [[("The best size inside the benchmark is the worst outside it", 28, True, INK)]])
 cd = CategoryChartData(); cd.categories = ["32 px", "224 px"]
 cd.add_series("Held-out generators", (0.693, 0.886)); cd.add_series("CIFAKE test (outside)", (0.818, 0.427))
 cd.add_series("Chance", (0.5, 0.5))
-gf = slide.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Inches(CX), Inches(y + 2.4), Inches(CWID), Inches(4.0), cd)
+gf = slide.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Inches(CX), Inches(y + 2.4), Inches(CWID), Inches(IMG_CH), cd)
 ch = gf.chart; style_chart(ch)
 for s, col, show in zip(ch.plots[0].series, [BLUE, ACC, "8C8C8C"], [True, True, False]):
     s.smooth = False; s.format.line.color.rgb = rgb(col); s.format.line.width = Pt(4.5 if show else 2)
@@ -283,7 +330,7 @@ va.tick_labels.font.size = Pt(24); va.tick_labels.number_format = '0.0'; va.tick
 ch.category_axis.tick_labels.font.size = Pt(24)
 
 # row 3: LAYA
-y = HY + 0.6 + 2 * 6.5
+y = HY + 0.6 + TXT_H + IMG_H + 2 * g3
 strip(y, "LAYA", ["Image +|caption", "Typed questions;|may say|'uncertain'", "Macro-F1;|risk on|decided", "New source,|same task"], 0, "Signal|only on|MMFakeBench", 2.4)
 text(CX, y + 2.5, CWID, 0.55, [[("Ranking AUC 0.84 on MMFakeBench; 0.47 to 0.54 on the other two", 26, True, ACC)]])
 text(CX, y + 3.05, CWID, 0.5, [[("Counting 'uncertain' on the MMFakeBench test (n = 9,999, scored once):", 24, False, GREY)]])
@@ -291,40 +338,43 @@ cd = CategoryChartData(); cd.categories = ["Items"]
 segs = [("Decided, right: 4,070", 4070, BLUE_DK), ("Decided, wrong: 2,303", 2303, "6E6E6E"),
         ("Held back, right: 2,059", 2059, BLUE_LT), ("Held back, wrong: 1,567", 1567, "D9D9D9")]
 for nm, v, _ in segs: cd.add_series(nm, (v,))
-gf = slide.shapes.add_chart(XL_CHART_TYPE.BAR_STACKED_100, Inches(CX), Inches(y + 3.5), Inches(CWID), Inches(1.8), cd)
+gf = slide.shapes.add_chart(XL_CHART_TYPE.BAR_STACKED_100, Inches(CX), Inches(y + 3.5), Inches(CWID), Inches(2.1), cd)
 ch = gf.chart; style_chart(ch); ch.plots[0].gap_width = 20; ch.plots[0].overlap = 100
 for s, (nm, v, col) in zip(ch.plots[0].series, segs):
     s.format.fill.solid(); s.format.fill.fore_color.rgb = rgb(col)
 ch.value_axis.visible = False; ch.value_axis.has_major_gridlines = False; ch.category_axis.visible = False
 cw = CWID / 3
 for k, (v, cap) in enumerate([("63.7%", "decided"), ("2,059", "right, held back"), ("0.361", "risk [0.350, 0.373]")]):
-    text(CX + k * cw, y + 5.3, cw - 0.1, 0.75, [[(v, 44, True, INK)]])
-    text(CX + k * cw, y + 6.0, cw - 0.1, 0.5, [[(cap, 24, False, GREY)]])
+    text(CX + k * cw, y + 5.6, cw - 0.1, 0.8, [[(v, 48, True, INK)]])
+    text(CX + k * cw, y + 6.45, cw - 0.1, 0.5, [[(cap, 24, False, GREY)]])
 
 # ---------- column 4
 fill_ph(ph[26], [
-    [B("Print the row beside the number: evidence kind, decision form, claim form, transfer kind.", None, BLUE_DK)],
+    [B("Print the row beside the number: evidence kind, decision form, claim form, transfer kind.", BODY, BLUE_DK)],
     [N("Each track failed on a different axis, so no single fix repairs all three.")],
     [N("Our best-looking LAYA gain (+0.2467) was flat once 'uncertain' answers were counted (0.5133 vs 0.5167).")],
     [B("Limits: "), N("forced to choose, LAYA scores macro-F1 0.6020 (baseline 0.2037), below MMD-Agent's 0.615; two outside image sources only; the 0.361 risk is arithmetic, as no target was registered.")],
     [B("Next: "), N("the ranking fix and a frozen-feature probe are registered, not yet run; seed variance on validation only.")],
 ])
 fill_ph(ph[28], [
-    [N("Chow, C. K. (1970). On optimum recognition error and reject tradeoff. IEEE Trans. Information Theory.", 24)],
-    [N("Geifman, Y., & El-Yaniv, R. (2017). Selective classification for deep neural networks. NeurIPS.", 24)],
-    [N("Liu, X., et al. (2024). MMFakeBench: A mixed-source multimodal misinformation detection benchmark for LVLMs.", 24)],
-    [N("Luo, G., Darrell, T., & Rohrbach, A. (2021). NewsCLIPpings: Automatic generation of out-of-context multimodal media.", 24)],
-    [N("Papadopoulos, S.-I., et al. (2023). VERITE: A robust benchmark for multimodal misinformation detection accounting for unimodal bias.", 24)],
-    [N("Singhal, S., et al. (2019). SpotFake: A multi-modal framework for fake news detection.", 24)],
-    [N("Wang, Y., et al. (2018). EANN: Event adversarial neural networks for multi-modal fake news detection.", 24)],
-    [N("[Add the text and image track references from the team paper.]", 24)],
+    [N("Chow, C. K. (1970). On optimum recognition error and reject tradeoff. IEEE Trans. Information Theory.", 26)],
+    [N("Geifman, Y., & El-Yaniv, R. (2017). Selective classification for deep neural networks. NeurIPS.", 26)],
+    [N("Liu, X., et al. (2024). MMFakeBench: A mixed-source multimodal misinformation detection benchmark for LVLMs.", 26)],
+    [N("Luo, G., Darrell, T., & Rohrbach, A. (2021). NewsCLIPpings: Automatic generation of out-of-context multimodal media.", 26)],
+    [N("Papadopoulos, S.-I., et al. (2023). VERITE: A robust benchmark for multimodal misinformation detection accounting for unimodal bias.", 26)],
+    [N("Singhal, S., et al. (2019). SpotFake: A multi-modal framework for fake news detection.", 26)],
+    [N("Wang, Y., et al. (2018). EANN: Event adversarial neural networks for multi-modal fake news detection.", 26)],
+    [N("[Add the text and image track references from the team paper.]", 26)],
 ])
 fill_ph(ph[30], [[N("[Acknowledgements: your wording.]")]])
+place(ph[27], C4_REF); place(ph[28], C4_REF + HB)
+place(ph[29], C4_ACK); place(ph[30], C4_ACK + HB)
+QY = C4_ACK + HB + 0.75 + 0.3
 for k, lab in enumerate(["Live demo", "Paper and code"]):
-    qx = 37.0 + k * 5.2
-    box(qx, 30.4, 3.4, 3.4, fill=WHITE, line=INK, lw=2, radius=0.05, name=f"QR placeholder {k+1}")
-    text(qx, 30.4, 3.4, 3.4, [[("QR", 40, True, GREY)]], align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    text(qx - 0.4, 33.85, 4.2, 0.5, [[(lab, 24, True, INK)]], align=PP_ALIGN.CENTER)
+    qx = 37.2 + k * 5.0
+    box(qx, QY, 3.6, 3.6, fill=WHITE, line=INK, lw=2, radius=0.05, name=f"QR placeholder {k+1}")
+    text(qx, QY, 3.6, 3.6, [[("QR", 40, True, GREY)]], align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    text(qx - 0.3, QY + 3.65, 4.2, 0.5, [[(lab, 24, True, INK)]], align=PP_ALIGN.CENTER)
 
 prs.save(OUT)
 print("saved", OUT)

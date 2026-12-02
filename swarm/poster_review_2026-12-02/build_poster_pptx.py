@@ -281,37 +281,39 @@ def strip(y, name, cells, acc, tag, h):
 
 # rows: text and image blocks have a fixed height; the free space is shared between the three rows
 TXT_CH, IMG_CH = 5.1, 5.4
-TXT_H = 1.75 + 0.65 + TXT_CH + 0.55
-IMG_H = 1.75 + 0.65 + IMG_CH
-LAYA_H = 2.4 + 0.6 + 0.5 + 2.1 + 0.85 + 0.55
+SH = 2.05                                           # text and image strip height
+TXT_H = SH + 0.65 + TXT_CH + 0.55
+IMG_H = SH + 0.65 + IMG_CH
+LH = 2.7                                            # LAYA strip height (five lines)
+LAYA_H = LH + 0.6 + 0.5 + 2.1 + 0.85 + 0.55
 g3 = (BOT - (HY + 0.6) - TXT_H - IMG_H - LAYA_H) / 2
 # row 1: text
 y = HY + 0.6
-strip(y, "Text", ["Article|words", "Score,|then cut", "Home|accuracy", "New source;|short claims"], 2, "Confidence|did not travel", 1.75)
-text(CX, y + 1.85, CWID, 0.55, [[("99.5% at home; at or below the majority line abroad", 28, True, INK)]])
+strip(y, "Text", ["Article|words", "Score,|then cut", "Home|accuracy", "New source;|short claims"], 2, "Confidence|did not travel", SH)
+text(CX, y + SH + 0.1, CWID, 0.55, [[("99.5% at home; at or below the majority line abroad", 28, True, INK)]])
 cd = CategoryChartData(); cd.categories = ["LIAR", "FakeNewsNet", "WELFake"]
-cd.add_series("Ensemble accuracy (%)", (51.0, 56.1, 99.5)); cd.add_series("Majority line (%)", (55.9, 57.5, 54.6))
-gf = slide.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(CX), Inches(y + 2.4), Inches(CWID), Inches(TXT_CH), cd)
+cd.add_series("Majority line (%)", (55.9, 57.5, 54.6)); cd.add_series("Ensemble accuracy (%)", (51.0, 56.1, 99.5))
+gf = slide.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(CX), Inches(y + SH + 0.65), Inches(CWID), Inches(TXT_CH), cd)
 ch = gf.chart; style_chart(ch); pl = ch.plots[0]; pl.gap_width = 45; pl.overlap = -5
 pl.has_data_labels = True; dl = pl.data_labels; dl.number_format = '0.0'; dl.number_format_is_linked = False
 dl.position = XL_LABEL_POSITION.OUTSIDE_END; dl.font.size = Pt(24)
-sm, sj = pl.series
+sj, sm = pl.series
 sm.format.fill.solid(); sm.format.fill.fore_color.rgb = rgb(BLUE_DK)
-for i, col in enumerate([ACC, "6E6E6E", BLUE_DK]):
+for i, col in enumerate([ACC, BLUE_DK, BLUE_DK]):
     pt = sm.points[i]; pt.format.fill.solid(); pt.format.fill.fore_color.rgb = rgb(col)
 sj.format.fill.solid(); sj.format.fill.fore_color.rgb = rgb("CFCFCF")
 ch.value_axis.minimum_scale = 0; ch.value_axis.maximum_scale = 118; ch.value_axis.visible = False
 ch.value_axis.has_major_gridlines = False; ch.category_axis.tick_labels.font.size = Pt(24)
-text(CX, y + 2.4 + TXT_CH, CWID, 0.5, [[("Calibration error: 0.005 to 0.018 at home, 0.23 to 0.43 abroad.", 24, True, ACC)]])
+text(CX, y + SH + 0.65 + TXT_CH, CWID, 0.5, [[("Calibration error: 0.005 to 0.018 at home, 0.23 to 0.43 abroad.", 24, True, ACC)]])
 
 # row 2: image
 y = HY + 0.6 + TXT_H + g3
-strip(y, "Image", ["Pixels|only", "Score, then|threshold", "Ranking|(AUC)", "Outside|source"], 3, "Best size|reverses", 1.75)
-text(CX, y + 1.85, CWID, 0.55, [[("The best size inside the benchmark is the worst outside it", 28, True, INK)]])
+strip(y, "Image", ["Pixels|only", "Score, then|threshold", "Ranking|(AUC)", "Outside|source"], 3, "Best size|reverses", SH)
+text(CX, y + SH + 0.1, CWID, 0.55, [[("The best size inside the benchmark is the worst outside it", 28, True, INK)]])
 cd = CategoryChartData(); cd.categories = ["32 px", "224 px"]
 cd.add_series("Held-out generators", (0.693, 0.886)); cd.add_series("CIFAKE test (outside)", (0.818, 0.427))
 cd.add_series("Chance", (0.5, 0.5))
-gf = slide.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Inches(CX), Inches(y + 2.4), Inches(CWID), Inches(IMG_CH), cd)
+gf = slide.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Inches(CX), Inches(y + SH + 0.65), Inches(CWID), Inches(IMG_CH), cd)
 ch = gf.chart; style_chart(ch)
 for s, col, show in zip(ch.plots[0].series, [BLUE, ACC, "8C8C8C"], [True, True, False]):
     s.smooth = False; s.format.line.color.rgb = rgb(col); s.format.line.width = Pt(4.5 if show else 2)
@@ -331,22 +333,22 @@ ch.category_axis.tick_labels.font.size = Pt(24)
 
 # row 3: LAYA
 y = HY + 0.6 + TXT_H + IMG_H + 2 * g3
-strip(y, "LAYA", ["Image +|caption", "Typed questions;|may say|'uncertain'", "Macro-F1;|risk on|decided", "New source,|same task"], 0, "Signal|only on|MMFakeBench", 2.4)
-text(CX, y + 2.5, CWID, 0.55, [[("Ranking AUC 0.84 on MMFakeBench; 0.47 to 0.54 on the other two", 26, True, ACC)]])
-text(CX, y + 3.05, CWID, 0.5, [[("Counting 'uncertain' on the MMFakeBench test (n = 9,999, scored once):", 24, False, GREY)]])
+strip(y, "LAYA", ["Image +|caption", "Typed questions;|may say|'uncertain'", "Macro-F1;|risk on|decided", "New source,|same task"], 0, "Signal|only on|MMFakeBench", LH)
+text(CX, y + LH + 0.1, CWID, 0.55, [[("Ranking AUC 0.84 on MMFakeBench; 0.47 to 0.54 on the other two", 26, True, ACC)]])
+text(CX, y + LH + 0.65, CWID, 0.5, [[("Counting 'uncertain' on the MMFakeBench test (n = 9,999, scored once):", 24, False, GREY)]])
 cd = CategoryChartData(); cd.categories = ["Items"]
 segs = [("Decided, right: 4,070", 4070, BLUE_DK), ("Decided, wrong: 2,303", 2303, "6E6E6E"),
         ("Held back, right: 2,059", 2059, BLUE_LT), ("Held back, wrong: 1,567", 1567, "D9D9D9")]
 for nm, v, _ in segs: cd.add_series(nm, (v,))
-gf = slide.shapes.add_chart(XL_CHART_TYPE.BAR_STACKED_100, Inches(CX), Inches(y + 3.5), Inches(CWID), Inches(2.1), cd)
+gf = slide.shapes.add_chart(XL_CHART_TYPE.BAR_STACKED_100, Inches(CX), Inches(y + LH + 1.1), Inches(CWID), Inches(2.1), cd)
 ch = gf.chart; style_chart(ch); ch.plots[0].gap_width = 20; ch.plots[0].overlap = 100
 for s, (nm, v, col) in zip(ch.plots[0].series, segs):
     s.format.fill.solid(); s.format.fill.fore_color.rgb = rgb(col)
 ch.value_axis.visible = False; ch.value_axis.has_major_gridlines = False; ch.category_axis.visible = False
 cw = CWID / 3
 for k, (v, cap) in enumerate([("63.7%", "decided"), ("2,059", "right, held back"), ("0.361", "risk [0.350, 0.373]")]):
-    text(CX + k * cw, y + 5.6, cw - 0.1, 0.8, [[(v, 48, True, INK)]])
-    text(CX + k * cw, y + 6.45, cw - 0.1, 0.5, [[(cap, 24, False, GREY)]])
+    text(CX + k * cw, y + LH + 3.2, cw - 0.1, 0.8, [[(v, 48, True, INK)]])
+    text(CX + k * cw, y + LH + 4.05, cw - 0.1, 0.5, [[(cap, 24, False, GREY)]])
 
 # ---------- column 4
 fill_ph(ph[26], [

@@ -245,9 +245,29 @@ for k, (v, cap) in enumerate([("63.7%", "decided (6,373 of 9,999)"), ("2,059", "
     text(CX + k * cw3, y + 1.0, cw3 - 0.1, 0.8, [[(cap, 24, False, INK)]], align=PP_ALIGN.CENTER)
 y += 1.95
 text(CX, y, CW, 1.0, [
-    [("Count 'uncertain' as wrong: accuracy 0.407. Count it by its label: 0.613.", 26, False, INK)],
-    [("Forced to choose: macro-F1 0.6020 (untrained 0.2037). MMD-Agent: 0.615, above LAYA.", 26, True, INK)]], align=PP_ALIGN.CENTER)
-y += 1.6
+    [("Count 'uncertain' as wrong: accuracy 0.407. Count it by its label: 0.613.", 26, False, INK)]], align=PP_ALIGN.CENTER)
+y += 0.65
+# Where LAYA stands: published macro-F1 on the official MMFakeBench test
+# (paper short-v1.0.1, Protocol A table; verified official-test rows only).
+text(CX, y, CW, 0.5, [[("Where LAYA stands: official MMFakeBench test, macro-F1 (%)", 28, True, INK)]])
+y += 0.6
+LAD = [("MMD-Agent (GPT-4V + tools)", 61.5, "61.5", GREY),
+       ("LAYA-Vision, ours (201M)", 60.20, "60.20", BLUE_DK),
+       ("SCPO", 57.3, "57.3", "A6A6A6"),
+       ("GPT-4V, standard", 48.8, "48.8", "A6A6A6"),
+       ("LLaVA-1.6-34B, standard", 25.7, "25.7", "A6A6A6"),
+       ("LAYA before training", 20.37, "20.37", "D9D9D9")]
+LW_, RH = 4.3, 0.40
+BMAX = CW - LW_ - 1.1
+for i, (nm, v, vs, col) in enumerate(LAD):
+    ry = y + i * RH
+    bold = nm.startswith("LAYA-Vision")
+    text(CX, ry, LW_ - 0.1, RH, [[(nm, 22, bold, BLUE_DK if bold else INK)]], align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
+    box(CX + LW_, ry + 0.06, BMAX * v / 65.0, RH - 0.12, fill=col, radius=0.0, name=f"ladder bar {i+1}")
+    text(CX + LW_ + BMAX * v / 65.0 + 0.08, ry, 1.0, RH, [[(vs, 22, True, BLUE_DK if bold else INK)]], anchor=MSO_ANCHOR.MIDDLE)
+y += len(LAD) * RH + 0.05
+text(CX, y, CW, 0.75, [[("Beat: every other verified system. Not beaten: MMD-Agent, which adds GPT-4V and tools. DeceptionDecoded reports 58.66 on a split we could not verify.", 21, False, GREY)]], align=PP_ALIGN.CENTER)
+y += 0.95
 # three failure-first cards
 def card_head(y, title, chips, acc_i):
     text(CX, y, CW, 0.5, [[(title, 28, True, INK)]])
@@ -261,7 +281,7 @@ def card_head(y, title, chips, acc_i):
 y = card_head(y, "Text, Harika Etikela: confidence did not travel", ["Article words", "Score, cut at 0.5", "Home accuracy", "New source"], 2)
 cd = CategoryChartData(); cd.categories = ["LIAR", "FakeNewsNet", "WELFake"]
 cd.add_series("Majority line (%)", (55.9, 57.5, 54.6)); cd.add_series("Ensemble accuracy (%)", (51.0, 56.1, 99.5))
-gf = slide.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(CX), Inches(y), Inches(6.2), Inches(3.4), cd)
+gf = slide.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(CX), Inches(y), Inches(6.2), Inches(3.0), cd)
 ch = gf.chart; style_chart(ch); pl = ch.plots[0]; pl.gap_width = 40; pl.overlap = -5
 pl.has_data_labels = True; dl = pl.data_labels; dl.number_format = '0.0'; dl.number_format_is_linked = False; dl.position = XL_LABEL_POSITION.OUTSIDE_END; dl.font.size = Pt(22)
 sj, sm = pl.series; sj.format.fill.solid(); sj.format.fill.fore_color.rgb = rgb("CFCFCF")
@@ -270,14 +290,14 @@ for i, col in enumerate([ACC, BLUE_DK, BLUE_DK]):
     pt = sm.points[i]; pt.format.fill.solid(); pt.format.fill.fore_color.rgb = rgb(col)
 ch.value_axis.minimum_scale = 0; ch.value_axis.maximum_scale = 118; ch.value_axis.visible = False; ch.value_axis.has_major_gridlines = False
 ch.category_axis.tick_labels.font.size = Pt(22); ch.legend.font.size = Pt(22)
-text(CX + 6.35, y + 0.1, CW - 6.35, 3.2, [[("99.5% at home, 51.0% on LIAR, where the majority line is 55.9%.", 24, False, INK)],
+text(CX + 6.35, y + 0.0, CW - 6.35, 3.0, [[("99.5% at home, 51.0% on LIAR, where the majority line is 55.9%.", 24, False, INK)],
      [("Calibration error 0.005 to 0.018 at home, 0.23 to 0.43 outside.", 24, True, ACC)]], anchor=MSO_ANCHOR.MIDDLE)
-y += 3.6
+y += 3.2
 # Image card
 y = card_head(y, "Image, Ananya Ganni: the best size reverses", ["Pixels only", "Score, threshold", "Ranking (AUC)", "Outside source"], 3)
 cd = CategoryChartData(); cd.categories = ["32 px", "224 px"]
 cd.add_series("Held-out generators", (0.693, 0.886)); cd.add_series("CIFAKE test (outside)", (0.818, 0.427)); cd.add_series("Chance", (0.5, 0.5))
-gf = slide.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Inches(CX), Inches(y), Inches(6.2), Inches(3.5), cd)
+gf = slide.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Inches(CX), Inches(y), Inches(6.2), Inches(3.1), cd)
 ch = gf.chart; style_chart(ch); ch.legend.font.size = Pt(20)
 for s, col, show in zip(ch.plots[0].series, [BLUE, ACC, "8C8C8C"], [True, True, False]):
     s.smooth = False; s.format.line.color.rgb = rgb(col); s.format.line.width = Pt(4.5 if show else 2)
@@ -294,9 +314,9 @@ va = ch.value_axis; va.minimum_scale = 0.0; va.maximum_scale = 1.0; va.major_uni
 va.tick_labels.font.size = Pt(20); va.tick_labels.number_format = '0.00'; va.tick_labels.number_format_is_linked = False
 va.has_title = True; va.axis_title.text_frame.text = "AUC"; va.axis_title.text_frame.paragraphs[0].runs[0].font.size = Pt(20)
 ch.category_axis.tick_labels.font.size = Pt(22)
-text(CX + 6.35, y + 0.1, CW - 6.35, 3.3, [[("224 px: 0.886 on held-out generators, 0.427 on CIFAKE test, below chance.", 24, False, INK)],
+text(CX + 6.35, y + 0.0, CW - 6.35, 3.1, [[("224 px: 0.886 on held-out generators, 0.427 on CIFAKE test, below chance.", 24, False, INK)],
      [("32 px: 0.818 on CIFAKE test.", 24, True, ACC)]], anchor=MSO_ANCHOR.MIDDLE)
-y += 3.7
+y += 3.3
 # LAYA card
 y = card_head(y, "LAYA, Rafiul Haider: the signal is on one benchmark", ["Image + caption", "Two questions", "Macro-F1, risk", "New source"], 0)
 text(CX, y, CW / 2, 1.0, [[("0.84", 54, True, BLUE_DK)]], align=PP_ALIGN.CENTER)

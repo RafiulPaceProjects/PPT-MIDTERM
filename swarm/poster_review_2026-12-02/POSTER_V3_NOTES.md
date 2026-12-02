@@ -26,3 +26,11 @@ Decisions kept:
 - Text and image track references from the team paper.
 - AI-use disclosure wording.
 - Two QR codes (live demo, paper and code).
+
+## Added 2026-12-02: where LAYA stands
+Results now carries a ranked ladder of published macro-F1 on the official
+MMFakeBench test, copied from the short paper's Protocol A table
+(finals/paper/versions/short-v1.0.1/paper.tex): MMD-Agent 61.5, LAYA 60.20,
+SCPO 57.3, GPT-4V standard 48.8, LLaVA-1.6-34B standard 25.7, LAYA before
+training 20.37. DeceptionDecoded (58.66, split unverified) is named in the
+caption only, as in the paper. Text and image cards were tightened to fit.

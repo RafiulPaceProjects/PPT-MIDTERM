@@ -171,25 +171,35 @@ def node(x, y, w, h, lines, fill, name):
 
 F_IN, F_FROZEN, F_TRAIN, F_Q, F_ARB = "DCE9F7", "E6E6E6", "FDEBD3", "E3F1E5", "EEE4F5"
 AX0, AWID = 12.75, 10.5
-text(AX0, 20.55, AWID, 0.6, [[("LAYA-Vision: one forward pass, two typed questions", 28, True, INK)]],
+# section heading in the template's own heading style: theme heading font, 40 pt, bold,
+# centred, accent5 at 50% luminance (as the template's METHODOLOGY heading)
+from pptx.enum.dml import MSO_THEME_COLOR
+hd = slide.shapes.add_textbox(Inches(12.53), Inches(20.3), Inches(10.99), Inches(0.85))
+hd.name = "ARCHITECTURE heading"
+htf = hd.text_frame; htf.word_wrap = True; htf.vertical_anchor = MSO_ANCHOR.MIDDLE
+hp = htf.paragraphs[0]; hp.alignment = PP_ALIGN.CENTER
+hr_ = hp.add_run(); hr_.text = "ARCHITECTURE"
+hr_.font.size = Pt(40); hr_.font.bold = True; hr_.font.name = "+mj-lt"
+hr_.font.color.theme_color = MSO_THEME_COLOR.ACCENT_5; hr_.font.color.brightness = -0.5
+text(AX0, 21.2, AWID, 0.6, [[("LAYA-Vision: one forward pass, two typed questions", 28, True, INK)]],
      align=PP_ALIGN.CENTER, name="Arch title")
 # columns: inputs | encoders | head | questions
 xi, wi = 12.75, 1.9
 xe, we = 15.15, 2.5
 xh, wh = 18.15, 2.0
 xq, wq = 20.65, 2.6
-ya, ha = 21.4, 2.3          # top row: vision tower, choice question
-yb, hb = 25.3, 2.6          # bottom row: language encoder, noul screen
+ya, ha = 22.35, 2.3          # top row: vision tower, choice question
+yb, hb = 26.25, 2.6          # bottom row: language encoder, noul screen
 node(xi, ya + 0.35, wi, 1.6, ["Image"], F_IN, "Image")
 node(xi, yb + 0.5, wi, 1.6, ["Caption /", "context text"], F_IN, "Caption")
 node(xe, ya, we, ha, ["Vision tower", "FROZEN in", "both arms"], F_FROZEN, "Vision tower")
 node(xe, yb, we, hb, ["Language encoder", "full arm: trained", "LoRA arm: adapters"], F_TRAIN, "Language encoder")
-yh, hh = 23.55, 2.2
+yh, hh = 24.5, 2.2
 node(xh, yh, wh, hh, ["Two-layer", "decision head"], F_TRAIN, "Decision head")
 node(xq, ya, wq, ha, ["Choice question", "probabilities over the pack's classes"], F_Q, "Choice question")
 node(xq, yb, wq, hb, ["Noul screen", "P(fake), binary"], F_Q, "Noul screen")
 # bottom row: arbitration -> verdict
-yr, hr = 28.75, 1.7
+yr, hr = 29.7, 1.7
 node(14.3, yr, 6.0, hr, ["Arbitration: choice verdict headlines;", "disagreement labelled 'uncertain'"], F_ARB, "Arbitration")
 node(20.85, yr, 2.4, hr, ["Verdict"], F_ARB, "Verdict")
 # arrows, as in the figure

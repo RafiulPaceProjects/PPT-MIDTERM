@@ -1,0 +1,28 @@
+# Poster v3: the reimagined layout (2026-12-02)
+
+Builder: `build_poster_v3.py` (Template 02, master, layouts and theme unchanged,
+checked by canonical XML compare). Output: `SARD_poster_v3.pptx`, preview
+`SARD_poster_v3_preview.png`.
+
+## What changed from the approved build, and why
+Three critics (bold redesign, integrity, presenter) read the approved poster.
+Decisions kept:
+- **The counting is the hero.** Results opens with all 9,999 test items drawn
+  as dots: filled = decided, ring = held back; blue = its label was right,
+  grey = wrong. Counts 4,070 / 2,303 / 2,059 / 1,567 come from the stored record.
+- **Three numbers printed together**, at equal size: 63.7% decided; 2,059 of
+  6,129 right answers held back (base shown); 0.361 error on decided [0.350, 0.373].
+- **The forced-choice score sits beside the stronger system**: 0.6020 and
+  MMD-Agent 0.615 on one line.
+- **Failure-first track cards**, each crediting its author and marking the
+  axis where it failed (text: home accuracy; image: outside source; LAYA:
+  image + caption, 0.84 vs 0.47 to 0.54 at equal size). Image chart axis is
+  labelled AUC and starts at 0.
+- **A guess card** in column 1 invites the visitor to predict before reading.
+- **Limits in their own box** in column 4.
+
+## Owner items still open (placeholders on the poster)
+- [CONFIRM AUTHORS] in the header.
+- Text and image track references from the team paper.
+- AI-use disclosure wording.
+- Two QR codes (live demo, paper and code).

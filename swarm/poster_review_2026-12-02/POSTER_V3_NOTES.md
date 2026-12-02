@@ -53,3 +53,13 @@ caption only, as in the paper. Text and image cards were tightened to fit.
 - The guess card no longer promises a phone demo.
 - Heading spelling fixed on the slide: PREPARATION (template master untouched).
 - Still open: the AI-use disclosure line (owner's wording).
+
+## Unslop pass 2026-12-02 (unslop by @heydamir, CC BY 4.0, adapted to print)
+- One body family (Calibri, the template's theme font) instead of serif and sans mixed.
+- Headlines without trailing periods.
+- Scores in one format, three decimals (0.602, 0.615, 0.839 [0.804, 0.873]);
+  the ladder uses the same format, one accent (LAYA) and neutral grey for the rest.
+- Track cards: the four-axis row is plain text on a hairline, the failed axis in
+  orange with "failed here"; no boxed chips, no triangles.
+- Orange sentences in regular weight; the typical-system row uses solid hairlines.
+- Not changed: uppercase section headings (they are Template 02's).

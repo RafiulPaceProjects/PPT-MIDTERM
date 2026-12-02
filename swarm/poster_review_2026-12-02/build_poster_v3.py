@@ -42,7 +42,7 @@ def fill_ph(shape, paras, keep_first_run_format=False):
         p = first_p if i == 0 else tf.add_paragraph()
         p.space_after = Pt(10)
         for (t, size, bold, color) in runs:
-            r = p.add_run(); r.text = t
+            r = p.add_run(); r.text = t; r.font.name = FONT
             if size: r.font.size = Pt(size)
             if bold is not None: r.font.bold = bold
             if color: r.font.color.rgb = rgb(color)
@@ -120,14 +120,14 @@ set_header(150, "Seidenberg School of Computer Science & Information Systems, Pa
 
 # ======================= column 1: claim, guess, review, data =======================
 fill_ph(ph[10], [
-    [B("A misinformation score is only as strong as the axis it does not report.", 40, BLUE_DK)],
+    [B("A misinformation score is only as strong as the axis it does not report", 40, BLUE_DK)],
     [N("We built three detectors, one for text, one for images and one for an image with its caption. Each scored well on its own data and failed in a different place outside it.")],
     [N("Our new part is a reporting standard for detectors that can answer 'uncertain': print the decided fraction, the correct answers held back, and the error on decided items together.")],
 ])
 GY = 13.1
 box(0.75, GY, 10.5, 3.3, fill=PANEL, radius=0.25, name="Guess card")
 text(1.05, GY + 0.15, 9.9, 3.0, [
-    [("Before you read on: guess.", 34, True, BLUE_DK)],
+    [("Before you read on, guess", 34, True, BLUE_DK)],
     [("Ask us to show you one image and its caption from the benchmark.", 26, False, INK)],
     [("Will LAYA decide, or say 'uncertain'?", 30, True, INK)],
 ], anchor=MSO_ANCHOR.MIDDLE, name="Guess text")
@@ -136,15 +136,15 @@ C1_LIT = 17.6
 place(ph[20], C1_LIT); place(ph[96], C1_LIT + HB)
 fill_ph(ph[96], [
     [N("Systems we reviewed, such as SpotFake and EANN, read image and caption, give a direct label, and report accuracy on their own collection without an outside test.")],
-    [N("MMD-Agent adds retrieved evidence and typed questions and scores 0.615 macro-F1 on MMFakeBench, above our 0.6020. Answering only when sure has a long theory (Chow 1970; Geifman and El-Yaniv 2017), yet the systems we reviewed seldom report what abstention does to their score.")],
+    [N("MMD-Agent adds retrieved evidence and typed questions and scores 0.615 macro-F1 on MMFakeBench, above our 0.602. Answering only when sure has a long theory (Chow 1970; Geifman and El-Yaniv 2017), yet the systems we reviewed seldom report what abstention does to their score.")],
 ])
 TY = C1_LIT + HB + 4.55
 text(0.75, TY, 10.5, 0.55, [[("A typical reviewed system on the four axes", 26, True, INK)]])
 tw = (10.5 - 3 * 0.12) / 4
 for j, (ax, v) in enumerate([("Evidence", "Image + caption"), ("Decision", "Direct label"), ("Claim", "Accuracy at home"), ("Transfer", "None tested")]):
     x = 0.75 + j * (tw + 0.12)
-    b = box(x, TY + 0.6, tw, 1.7, fill=WHITE, line=LINE, lw=1.5, name=f"Typical {ax}"); b.line.dash_style = MSO_LINE_DASH_STYLE.DASH
-    text(x + 0.05, TY + 0.6, tw - 0.1, 1.7, [[(ax, 24, True, GREY)], [(v, 26, False, INK)]], align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    b = box(x, TY + 0.6, tw, 1.7, fill=WHITE, line="D0D0D0", lw=1.0, radius=0.1, name=f"Typical {ax}")
+    text(x + 0.05, TY + 0.6, tw - 0.1, 1.7, [[(ax, 22, False, GREY)], [(v, 26, False, INK)]], align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
 C1_DS = 27.5
 ds_head = [s for s in slide.shapes if (not s.is_placeholder) and s.has_text_frame and s.text_frame.text.startswith("DATASET")][0]
@@ -210,14 +210,14 @@ LX, LWD = 12.75, 10.5
 y = yr + hr + 0.55
 # Where LAYA stands: published macro-F1 on the official MMFakeBench test
 # (paper short-v1.0.1, Protocol A table; verified official-test rows only).
-text(LX, y, LWD, 0.6, [[("Where LAYA stands: official MMFakeBench test, macro-F1 (%)", 28, True, INK)]], align=PP_ALIGN.CENTER)
+text(LX, y, LWD, 0.6, [[("Where LAYA stands on the official MMFakeBench test (macro-F1)", 28, True, INK)]], align=PP_ALIGN.CENTER)
 y += 0.7
-LAD = [("MMD-Agent (GPT-4V + tools)", 61.5, "61.5", GREY),
-       ("LAYA-Vision, ours (201M)", 60.20, "60.20", BLUE_DK),
-       ("SCPO", 57.3, "57.3", "A6A6A6"),
-       ("GPT-4V, standard", 48.8, "48.8", "A6A6A6"),
-       ("LLaVA-1.6-34B, standard", 25.7, "25.7", "A6A6A6"),
-       ("LAYA before training", 20.37, "20.37", "D9D9D9")]
+LAD = [("MMD-Agent (GPT-4V + tools)", 61.5, "0.615", "B8B8B8"),
+       ("LAYA-Vision, ours (201M)", 60.20, "0.602", BLUE_DK),
+       ("SCPO", 57.3, "0.573", "B8B8B8"),
+       ("GPT-4V, standard", 48.8, "0.488", "B8B8B8"),
+       ("LLaVA-1.6-34B, standard", 25.7, "0.257", "B8B8B8"),
+       ("LAYA before training", 20.37, "0.204", "B8B8B8")]
 LW_, RH = 4.3, 0.41
 BMAX = LWD - LW_ - 1.1
 for i, (nm, v, vs, col) in enumerate(LAD):
@@ -225,9 +225,9 @@ for i, (nm, v, vs, col) in enumerate(LAD):
     bold = nm.startswith("LAYA-Vision")
     text(LX, ry, LW_ - 0.1, RH, [[(nm, 24, bold, BLUE_DK if bold else INK)]], align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
     box(LX + LW_, ry + 0.06, BMAX * v / 65.0, RH - 0.12, fill=col, radius=0.0, name=f"ladder bar {i+1}")
-    text(LX + LW_ + BMAX * v / 65.0 + 0.08, ry, 1.0, RH, [[(vs, 24, True, BLUE_DK if bold else INK)]], anchor=MSO_ANCHOR.MIDDLE)
+    text(LX + LW_ + BMAX * v / 65.0 + 0.08, ry, 1.0, RH, [[(vs, 24, bold, BLUE_DK if bold else GREY)]], anchor=MSO_ANCHOR.MIDDLE)
 y += len(LAD) * RH + 0.05
-text(LX, y, LWD, 0.75, [[("Beat: every other verified system. Not beaten: MMD-Agent, which adds GPT-4V and tools. DeceptionDecoded reports 58.66 on a split we could not verify.", 22, False, GREY)]], align=PP_ALIGN.CENTER)
+text(LX, y, LWD, 0.75, [[("Beat: every other verified system. Not beaten: MMD-Agent, which adds GPT-4V and tools. DeceptionDecoded reports 0.587 on a split we could not verify.", 22, False, GREY)]], align=PP_ALIGN.CENTER)
 C2_END = y + 0.8
 
 # ======================= column 3: the counting (hero), then three detectors =======================
@@ -277,11 +277,12 @@ y += 1.1
 # three failure-first cards
 def card_head(y, title, chips, acc_i):
     text(CX, y, CW, 0.5, [[(title, 28, True, INK)]])
-    cwid = (CW - 3 * 0.1) / 4
+    cwid = CW / 4
+    slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(CX), Inches(y + 0.6), Inches(CX + CW), Inches(y + 0.6)).line.color.rgb = rgb("D0D0D0")
     for j, c in enumerate(chips):
-        x = CX + j * (cwid + 0.1)
-        b = box(x, y + 0.55, cwid, 0.75, fill=ACC_T if j == acc_i else WHITE, line=ACC if j == acc_i else LINE, lw=4 if j == acc_i else 1.2, radius=0.12)
-        text(x + 0.04, y + 0.55, cwid - 0.08, 0.75, [[(("▲ " if j == acc_i else "") + c, 22, j == acc_i, INK)]], align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+        x = CX + j * cwid
+        hit = j == acc_i
+        text(x, y + 0.62, cwid - 0.05, 0.7, [[(c, 22, hit, ACC if hit else GREY)], [("failed here" if hit else "", 18, False, ACC)]], align=PP_ALIGN.LEFT)
     return y + 1.4
 # Text card
 y = card_head(y, "Text, Harika Etikela: confidence did not travel", ["Article words", "Score, cut at 0.5", "Home accuracy", "New source"], 2)
@@ -297,7 +298,7 @@ for i, col in enumerate([ACC, BLUE_DK, BLUE_DK]):
 ch.value_axis.minimum_scale = 0; ch.value_axis.maximum_scale = 118; ch.value_axis.visible = False; ch.value_axis.has_major_gridlines = False
 ch.category_axis.tick_labels.font.size = Pt(22); ch.legend.font.size = Pt(22)
 text(CX + 6.35, y + 0.1, CW - 6.35, 3.3, [[("99.5% at home, 51.0% on LIAR, where the majority line is 55.9%.", 24, False, INK)],
-     [("Calibration error 0.005 to 0.018 at home, 0.23 to 0.43 outside.", 24, True, ACC)]], anchor=MSO_ANCHOR.MIDDLE)
+     [("Calibration error 0.005 to 0.018 at home, 0.23 to 0.43 outside.", 24, False, ACC)]], anchor=MSO_ANCHOR.MIDDLE)
 y += 4.2
 # Image card
 y = card_head(y, "Image, Ananya Ganni: the best size reverses", ["Pixels only", "Score, threshold", "Ranking (AUC)", "Outside source"], 3)
@@ -321,28 +322,28 @@ va.tick_labels.font.size = Pt(20); va.tick_labels.number_format = '0.00'; va.tic
 va.has_title = True; va.axis_title.text_frame.text = "AUC"; va.axis_title.text_frame.paragraphs[0].runs[0].font.size = Pt(20)
 ch.category_axis.tick_labels.font.size = Pt(22)
 text(CX + 6.35, y + 0.1, CW - 6.35, 3.4, [[("224 px: 0.886 on held-out generators, 0.427 on CIFAKE test, below chance.", 24, False, INK)],
-     [("32 px: 0.818 on CIFAKE test.", 24, True, ACC)]], anchor=MSO_ANCHOR.MIDDLE)
+     [("32 px: 0.818 on CIFAKE test.", 24, False, ACC)]], anchor=MSO_ANCHOR.MIDDLE)
 y += 4.3
 # LAYA card
 y = card_head(y, "LAYA, Rafiul Haider: the signal is on one benchmark", ["Image + caption", "Two questions", "Macro-F1, risk", "New source"], 0)
-text(CX, y, CW / 2, 1.0, [[("0.84", 54, True, BLUE_DK)]], align=PP_ALIGN.CENTER)
+text(CX, y, CW / 2, 1.0, [[("0.839", 54, True, BLUE_DK)]], align=PP_ALIGN.CENTER)
 text(CX + CW / 2, y, CW / 2, 1.0, [[("0.47 to 0.54", 54, True, ACC)]], align=PP_ALIGN.CENTER)
-text(CX, y + 1.0, CW / 2, 0.8, [[("ranking AUC on MMFakeBench, 300 clean items [0.80, 0.87]", 22, False, INK)]], align=PP_ALIGN.CENTER)
+text(CX, y + 1.0, CW / 2, 0.8, [[("ranking AUC on MMFakeBench, 300 clean items [0.804, 0.873]", 22, False, INK)]], align=PP_ALIGN.CENTER)
 text(CX + CW / 2, y + 1.0, CW / 2, 0.8, [[("ranking AUC on NewsCLIPpings and VERITE", 22, False, INK)]], align=PP_ALIGN.CENTER)
 C3_END = y + 1.8
 
 # ======================= column 4: conclusions, limits, references, try it =======================
 fill_ph(ph[26], [
-    [B("Print the row beside the number: evidence kind, decision form, claim form, transfer kind.", 34, BLUE_DK)],
+    [B("Print the row beside the number: evidence kind, decision form, claim form, transfer kind", 34, BLUE_DK)],
     [N("Each detector failed on a different axis, so no single fix repairs all three.")],
-    [N("Our best-looking LAYA gain (+0.2467) was flat once 'uncertain' answers were counted (0.5133 vs 0.5167).")],
+    [N("Our best-looking LAYA gain (+0.247) was flat once 'uncertain' answers were counted (0.513 vs 0.517).")],
     [B("Next: "), N("the ranking fix and a frozen-feature probe are registered, not yet run.")],
 ])
 LY = 13.1
 box(36.75, LY, 10.5, 3.8, fill=PANEL, radius=0.2, name="Limits box")
 text(37.0, LY + 0.1, 10.0, 3.6, [
     [("Limits", 30, True, INK)],
-    [("• MMD-Agent scores 0.615, above LAYA's 0.6020.", 26, False, INK)],
+    [("• MMD-Agent scores 0.615, above LAYA's 0.602.", 26, False, INK)],
     [("• Test set scored once, now closed. Single training seed.", 26, False, INK)],
     [("• Two outside image sources only.", 26, False, INK)],
     [("• The 0.361 error is arithmetic; no target was registered.", 26, False, INK)],
@@ -368,7 +369,7 @@ for p_ in ph[28].text_frame.paragraphs:
     p_.space_before = Pt(0); p_.space_after = Pt(5); p_.line_spacing = 1.0
 C4_ACK = 27.75
 place(ph[29], C4_ACK); place(ph[30], C4_ACK + HB)
-fill_ph(ph[30], [[N("Faculty Advisor: Dr. Krishna Bathula.")], [N("[AI-use disclosure: owner's wording.]", 24)]])
+fill_ph(ph[30], [[N("Faculty Advisor: Dr. Krishna Bathula")], [N("[AI-use disclosure: owner's wording.]", 24)]])
 QY = C4_ACK + HB + 1.35
 import qrcode
 REPO_URL = "https://github.com/RafiulPaceProjects/PPT-MIDTERM"

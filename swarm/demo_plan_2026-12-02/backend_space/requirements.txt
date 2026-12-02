@@ -1,0 +1,9 @@
+gradio
+torch
+transformers
+peft
+pillow
+huggingface_hub
+spaces
+# laya MUST be the dev VLM package at the rehearsal-verified commit (PyPI 'laya' has no VLM code)
+laya @ git+https://github.com/r33drichards/laya-vision@9e1e2419d855ad3e1a2af4d4bd1ef6be5418842c

@@ -3,115 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Counting what a model holds back</title>
-<!-- Prototype of the LAYA demo flow. Counts from swarm/math_audits/mmfb_resim_out.json
-     (n 9,999; decided 6,373; held back 3,626; decided right 4,070; held back with right label 2,059).
+<!-- Prototype of the LAYA demo (static front end). Counts from swarm/math_audits/mmfb_resim_out.json
+     (n 9,999; decided right 4,070; decided wrong 2,303; held back, label right 2,059; held back, label wrong 1,567).
+     Text and image track numbers from the team record (Harika Etikela, Ananya Ganni).
      The walk's item values are illustrative and labelled so on screen. No generated images. -->
 <style>
 :root{
-  --bg:#FFFFFF; --ink:#1A1A1A; --grey:#595959; --faint:#8C8C8C; --panel:#EEF1F4; --line:#D9DEE3;
-  --blue:#005A8C; --blue2:#0072B2; --blueLt:#A6CDE6; --mid:#6E6E6E; --lt:#D9D9D9;
-  --acc:#D55E00; --accT:#F9E7D9; --frozen:#E6E6E6; --train:#FDEBD3; --q:#E3F1E5; --arb:#EEE4F5; --in:#DCE9F7;
+  --bg:#FFFFFF; --ink:#1A1A1A; --grey:#59616B; --panel:#EEF1F4; --line:#D9DEE3; --dotbg:#FAFBFC;
+  --blue:#005A8C; --blue2:#0072B2; --acc:#D55E00; --accT:#F9E7D9; --onblue:#fff;
+  --d-dr:#005A8C; --d-dw:#6E6E6E; --d-hr:#A6CDE6; --d-hw:#D9D9D9; --d-lit:#0072B2; --d-off:#CDD4DB;
+  --in:#DCE9F7; --frozen:#E6E6E6; --train:#FDEBD3; --q:#E3F1E5; --arb:#EEE4F5; --hdr:rgba(255,255,255,.96);
   --ease:cubic-bezier(.2,.7,.2,1);
 }
+:root[data-theme="dark"]{
+  --bg:#0F1419; --ink:#E7ECF1; --grey:#A3AEBA; --panel:#1A2129; --line:#2A333D; --dotbg:#131A21;
+  --blue:#56B4E9; --blue2:#7CC4EE; --acc:#F0803C; --accT:#3A2418; --onblue:#0F1419;
+  --d-dr:#56B4E9; --d-dw:#8B949E; --d-hr:#2F6F99; --d-hw:#3A434D; --d-lit:#7CC4EE; --d-off:#2A333D;
+  --in:#1E3347; --frozen:#2B3138; --train:#3D2E1C; --q:#1E3627; --arb:#2E2440; --hdr:rgba(15,20,25,.94);
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --bg:#0F1419; --ink:#E7ECF1; --grey:#A3AEBA; --panel:#1A2129; --line:#2A333D; --dotbg:#131A21;
+  --blue:#56B4E9; --blue2:#7CC4EE; --acc:#F0803C; --accT:#3A2418; --onblue:#0F1419;
+  --d-dr:#56B4E9; --d-dw:#8B949E; --d-hr:#2F6F99; --d-hw:#3A434D; --d-lit:#7CC4EE; --d-off:#2A333D;
+  --in:#1E3347; --frozen:#2B3138; --train:#3D2E1C; --q:#1E3627; --arb:#2E2440; --hdr:rgba(15,20,25,.94);
+}}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-button{font:inherit;cursor:pointer}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
 .muted{color:var(--grey)} .small{font-size:13px}
-/* ---------- header with the standard strip (always visible) ---------- */
-header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.hwrap{display:flex;align-items:center;gap:20px;padding:10px 16px}
+header{position:sticky;top:0;z-index:5;background:var(--hdr);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.hwrap{display:flex;align-items:center;gap:10px;padding:8px 16px;flex-wrap:wrap;row-gap:4px}
 .brand{font-weight:700;font-size:14px;color:var(--blue);white-space:nowrap}
-.hwrap{flex-wrap:wrap;row-gap:4px}
-.strip{display:flex;gap:10px;align-items:baseline;font-size:11px;color:var(--grey);width:100%;flex-wrap:nowrap;overflow:hidden}
-.strip span{white-space:nowrap}
-.strip b{color:var(--ink);font-size:13px}
-.strip .lg{display:none}
-.strip .src{cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:11px;color:var(--grey);background:#fff}
-/* ---------- layout ---------- */
-.app{display:block}
-.rail{display:none}
-.stage{position:relative}
+.hbtns{margin-left:auto;display:flex;gap:6px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11px;color:var(--grey);background:var(--bg)}
+.strip{display:flex;gap:10px;align-items:baseline;font-size:11px;color:var(--grey);width:100%;overflow:hidden}
+.strip span{white-space:nowrap} .strip b{color:var(--ink);font-size:13px} .strip .lg{display:none}
+.app{display:block} .rail{display:none}
 .scene{display:none;padding:20px 16px 110px;animation:enter .45s var(--ease)}
 .scene.on{display:block}
 @keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.narr{max-width:36rem}
-.inst{margin-top:18px}
-h1:focus,h2:focus{outline:none}
+.narr{max-width:36rem} .inst{margin-top:18px}
 h1{font-size:28px;line-height:1.15;margin:4px 0 10px;color:var(--blue);letter-spacing:-.01em}
 h2{font-size:22px;line-height:1.2;margin:0 0 10px}
+h1:focus,h2:focus{outline:none}
 p{margin:0 0 10px}
-.btn{border-radius:10px;padding:13px 16px;font-weight:600;border:2px solid var(--blue);background:#fff;color:var(--blue);min-height:44px}
-.btn.solid{background:var(--blue);color:#fff}
+.by{font-size:12px;color:var(--grey);margin:0 0 8px}
+.btn{border-radius:10px;padding:12px 16px;font-weight:600;border:2px solid var(--blue);background:var(--bg);color:var(--blue);min-height:44px}
+.btn.solid{background:var(--blue);color:var(--onblue)}
 .btns{display:grid;gap:10px;margin-top:14px}
 .card{background:var(--panel);border-radius:12px;padding:14px}
 .triple{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 6px}
 .triple div{background:var(--panel);border-radius:10px;padding:10px}
-.triple b{display:block;font-size:22px}
-.triple span{font-size:12px;color:var(--grey)}
-.ph{background:repeating-linear-gradient(45deg,#E9ECEF,#E9ECEF 8px,#F3F5F7 8px,#F3F5F7 16px);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--grey);font-size:12px;text-align:center;padding:8px}
-.tag{display:inline-block;font-size:11px;border-radius:999px;padding:2px 8px;background:#FFF;border:1px solid var(--line);color:var(--grey)}
-.navbar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;padding:10px 16px;background:#fff;border-top:1px solid var(--line);z-index:6}
-.navbar .btn{flex:0 0 auto;padding:10px 16px}
+.triple b{display:block;font-size:22px} .triple span{font-size:12px;color:var(--grey)}
+.ph{background:repeating-linear-gradient(45deg,var(--panel),var(--panel) 8px,var(--bg) 8px,var(--bg) 16px);border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--grey);font-size:12px;text-align:center;padding:8px}
+.tag{display:inline-block;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--grey)}
+.row4{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px}
+.row4 span{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:var(--grey)}
+.row4 span.f{border:1.5px solid var(--acc);color:var(--ink);background:var(--accT)}
+.navbar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;padding:10px 16px;background:var(--bg);border-top:1px solid var(--line);z-index:6}
+.navbar .btn{padding:9px 16px}
 .navbar .dots{flex:1;display:flex;gap:5px;justify-content:center}
-.navbar .dots i{width:7px;height:7px;border-radius:50%;background:var(--lt);display:block;transition:all .3s}
+.navbar .dots i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
 .navbar .dots i.on{background:var(--blue);width:18px;border-radius:4px}
-.kbd{display:none}
-/* ---------- architecture diagram ---------- */
+/* architecture */
 .archwrap{position:relative;width:100%;max-width:520px;margin:0 auto}
 .arch{position:absolute;left:0;top:0;width:520px;height:470px;transform-origin:0 0;perspective:1100px}
 .arch-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s var(--ease)}
-.node{position:absolute;border-radius:12px;border:1.5px solid #3c3c3c22;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:13px;font-weight:600;padding:4px;transition:box-shadow .35s,transform .35s,opacity .35s;opacity:.45;box-shadow:0 1px 2px #0001}
+.node{position:absolute;border-radius:12px;border:1.5px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:13px;font-weight:600;padding:4px;transition:box-shadow .35s,transform .35s,opacity .35s;opacity:.45}
 .node small{font-weight:400;color:var(--grey);font-size:11px}
-.node.lit{opacity:1;box-shadow:0 8px 22px #00000018, 0 0 0 3px var(--blue2);transform:translateZ(18px)}
+.node.lit{opacity:1;box-shadow:0 8px 22px #00000030,0 0 0 3px var(--blue2);transform:translateZ(18px)}
 .node.done{opacity:1}
 svg.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-svg.wires path{fill:none;stroke:#3c3c3c;stroke-width:2;opacity:.35;transition:opacity .3s,d .8s var(--ease)}
+svg.wires path{fill:none;stroke:var(--grey);stroke-width:2;opacity:.45;transition:opacity .3s}
 .lane{transition:transform .8s var(--ease),opacity .35s}
-.split .laneL{transform:translateX(-26px)}
-.split .laneR{transform:translateX(26px)}
-.rule{margin-top:14px;font-size:15px;min-height:72px}
-.rule b{color:var(--ink)}
-.illus{margin-top:8px}
-/* ---------- dots canvas ---------- */
-canvas.dots{width:100%;display:block;border-radius:10px;background:#FAFBFC}
+.split .laneL{transform:translateX(-26px)} .split .laneR{transform:translateX(26px)}
+.rule{margin-top:14px;font-size:15px}
+/* charts */
+canvas.dots{width:100%;display:block;border-radius:10px;background:var(--dotbg)}
 .legend{display:grid;gap:6px;margin-top:12px;font-size:14px}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:-1px}
 .toggle{display:inline-flex;border:1.5px solid var(--blue);border-radius:999px;overflow:hidden;margin:14px 0 6px}
-.toggle button{border:0;background:#fff;color:var(--blue);padding:8px 14px;font-weight:600;min-height:40px}
-.toggle button.on{background:var(--blue);color:#fff}
+.toggle button{border:0;background:var(--bg);color:var(--blue);padding:8px 14px;font-weight:600;min-height:40px}
+.toggle button.on{background:var(--blue);color:var(--onblue)}
 .big{font-size:40px;font-weight:700;letter-spacing:-.02em}
 .lock{display:inline-flex;gap:6px;align-items:center;font-size:12px;background:var(--panel);border-radius:999px;padding:4px 10px;margin-top:10px}
-/* ---------- grid ---------- */
+svg.chart text{fill:var(--grey);font-size:12px} svg.chart .val{fill:var(--ink);font-weight:600}
+table.mini{border-collapse:collapse;width:100%;font-size:13px;margin-top:12px}
+table.mini th,table.mini td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+table.mini th:first-child,table.mini td:first-child{text-align:left}
+table.mini td.below{color:var(--acc);font-weight:600}
+/* grid */
 .grid{display:grid;grid-template-columns:40px repeat(4,minmax(0,1fr));gap:4px;font-size:10.5px}
 .grid .hd{font-weight:700;color:var(--grey);text-align:center;font-size:11px}
 .grid .rl{font-weight:700;display:flex;align-items:center}
-.cell{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 3px;overflow-wrap:anywhere;text-align:center;min-height:62px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.cell{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 3px;overflow-wrap:anywhere;text-align:center;min-height:62px;display:flex;align-items:center;justify-content:center;flex-direction:column}
 .cell.f{background:var(--accT);border:2.5px solid var(--acc);font-weight:600;cursor:pointer;transition:transform .2s}
-.cell.f.sel{transform:scale(1.04);box-shadow:0 6px 18px #D55E0033}
-.proof{margin-top:12px;min-height:64px}
-/* ---------- drawer ---------- */
-.drawer{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;background:#fff}
+.cell.f.sel{transform:scale(1.04)}
+.proof{margin-top:12px}
+/* try + drawer */
+.drawer{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
 .drawer dt{font-size:11px;color:var(--grey);text-transform:uppercase;letter-spacing:.04em;margin-top:8px}
 .drawer dd{margin:2px 0 0;font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all}
-.pill{border:1.5px solid var(--blue);color:var(--blue);background:#fff;border-radius:999px;padding:7px 12px;font-weight:600;min-height:40px}
-.pill.ok{background:var(--blue);color:#fff}
-/* ---------- tour cursor ---------- */
-#cursor{position:fixed;width:22px;height:22px;border-radius:50%;background:#00000030;border:2px solid #fff;box-shadow:0 1px 6px #0004;z-index:50;pointer-events:none;transition:left .7s var(--ease),top .7s var(--ease),transform .15s;display:none}
+.pill{border:1.5px solid var(--blue);color:var(--blue);background:var(--bg);border-radius:999px;padding:7px 12px;font-weight:600;min-height:40px}
+.pill.ok{background:var(--blue);color:var(--onblue)}
+.banner{border-left:4px solid var(--grey);padding:8px 12px;background:var(--panel);border-radius:6px;font-size:13px}
+.status{font-size:14px;min-height:22px;margin-top:10px}
+input[type=text]{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+#cursor{position:fixed;width:22px;height:22px;border-radius:50%;background:#7f7f7f55;border:2px solid #fff;box-shadow:0 1px 6px #0006;z-index:50;pointer-events:none;transition:left .7s var(--ease),top .7s var(--ease),transform .15s;display:none}
 #cursor.tap{transform:scale(.7)}
-/* ---------- desktop ---------- */
+/* desktop */
 @media (min-width:1000px){
-  .hwrap{padding:12px 28px}
-  .hwrap{flex-wrap:nowrap}
-  .strip{gap:22px;font-size:14px;width:auto;margin-left:auto}
-  .strip .lg{display:inline}
-  .strip b{font-size:18px}
+  .hwrap{padding:12px 28px;flex-wrap:nowrap} .hbtns{margin-left:16px;order:3}
+  .strip{gap:22px;font-size:14px;width:auto;margin-left:auto} .strip b{font-size:18px} .strip .lg{display:inline}
   .app{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 56px)}
   .rail{display:block;border-right:1px solid var(--line);padding:24px 0}
   .rail ol{list-style:none;margin:0;padding:0}
-  .rail li{padding:9px 24px;font-size:14px;color:var(--grey);border-left:3px solid transparent;transition:all .3s}
-  .rail li.on{color:var(--ink);font-weight:700;border-left-color:var(--blue);background:#F5F8FB}
-  .rail .kbd{display:block;margin:18px 24px 0;font-size:12px;color:var(--grey)}
+  .rail li{padding:8px 24px;font-size:14px;color:var(--grey);border-left:3px solid transparent;transition:all .3s}
+  .rail li.on{color:var(--ink);font-weight:700;border-left-color:var(--blue);background:var(--panel)}
+  .rail .kbd{margin:18px 24px 0;font-size:12px;color:var(--grey)}
   .scene{padding:36px 40px 40px}
   .scene.on{display:grid;grid-template-columns:minmax(300px,30rem) 1fr;gap:56px;align-items:center;min-height:calc(100vh - 140px)}
   .inst{margin-top:0}
@@ -119,18 +131,12 @@ canvas.dots{width:100%;display:block;border-radius:10px;background:#FAFBFC}
   .navbar{left:220px;padding:12px 40px;justify-content:flex-start}
   .navbar .dots{justify-content:flex-start;flex:0 0 auto;margin:0 16px}
   .arch-in.tilt{transform:rotateX(14deg) rotateY(-10deg)}
-  .grid{font-size:13px;grid-template-columns:70px repeat(4,1fr)}
-  .cell{min-height:74px}
-  .triple b{font-size:28px}
-  .big{font-size:56px}
-  .landing-inst .ph{height:220px}
+  .grid{font-size:13px;grid-template-columns:70px repeat(4,1fr)} .cell{min-height:74px}
+  .triple b{font-size:28px} .big{font-size:56px}
 }
 body.still *{animation:none!important;transition:none!important}
 body.still .arch-in.tilt{transform:none}
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  .arch-in.tilt{transform:none}
-}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.arch-in.tilt{transform:none}}
 </style>
 </head>
 <body>
@@ -140,35 +146,35 @@ body.still .arch-in.tilt{transform:none}
     <span><b>63.7%</b> decided</span>
     <span><b>2,059</b> held back<span class="lg"> right answers</span></span>
     <span><b>0.361</b> error<span class="lg"> on what it decided</span></span>
-    <button class="src" data-go="check" aria-label="Open the source of these three numbers">source</button>
-    <button class="src" id="motion" aria-pressed="false">Motion off</button>
+  </div>
+  <div class="hbtns">
+    <button class="chip" data-go="check" aria-label="Open the source of these numbers">source</button>
+    <button class="chip" id="theme" aria-label="Switch colour theme">Dark</button>
+    <button class="chip" id="motion" aria-pressed="false">Motion off</button>
   </div>
 </div></header>
 
 <div class="app">
   <nav class="rail" aria-label="Steps"><ol id="railList"></ol><div class="kbd">Use ← → to move</div></nav>
-  <main class="stage" id="stage">
+  <main id="stage">
 
-  <!-- S0 landing -->
   <section class="scene" id="s-landing" data-title="Start">
     <div class="narr">
-      <div class="muted small">Research demo · Pace University</div>
+      <div class="muted small">Research demo · CS 668 Team 3 · Pace University</div>
       <h1>A misinformation score is only as strong as the axis it does not report.</h1>
       <p class="muted">Three detectors. Each failed somewhere different. Here is how we counted.</p>
       <div class="triple"><div><b>63.7%</b><span>decided (6,373 of 9,999)</span></div><div><b>2,059</b><span>right answers held back</span></div><div><b>0.361</b><span>error on what it decided [0.350, 0.373]</span></div></div>
       <p class="small muted">9,999 benchmark items. A recorded run. Scored once, now closed.</p>
-      <p class="small">This is a research demo. It predicts a benchmark's label for an image and caption. It does not check facts.</p>
+      <p class="small">Text detector: Harika Etikela · Image detector: Ananya Ganni · LAYA: Rafiul Haider</p>
+      <p class="small">This is a research demo. It predicts a benchmark's label. It does not check facts.</p>
       <div class="btns"><button class="btn solid" data-go="guess" id="b-watch">Watch it decide</button><button class="btn" data-go="check">Check our work</button></div>
     </div>
-    <div class="inst landing-inst">
-      <div class="card">
-        <div class="ph" style="height:150px">Benchmark image goes here<br>(a real validation item, chosen by a stated rule)</div>
-        <p style="margin:10px 0 0">LAYA asked itself two questions. They disagreed. So its recorded answer is 'uncertain'. We counted that.</p>
-      </div>
-    </div>
+    <div class="inst"><div class="card">
+      <div class="ph" style="height:170px">Benchmark image goes here<br>(a real validation item, chosen by a stated rule)</div>
+      <p style="margin:10px 0 0">LAYA asked itself two questions. They disagreed. So its recorded answer is 'uncertain'. We counted that.</p>
+    </div></div>
   </section>
 
-  <!-- S1a guess -->
   <section class="scene" id="s-guess" data-title="Your guess">
     <div class="narr">
       <h2>Before it answers: what will LAYA do with this one?</h2>
@@ -179,13 +185,12 @@ body.still .arch-in.tilt{transform:none}
     <div class="inst"><div class="card"><div class="ph" style="height:200px">Benchmark image<br>+ its caption</div><p class="small muted" style="margin:8px 0 0">Illustrative item for this prototype.</p></div></div>
   </section>
 
-  <!-- S1b walk -->
-  <section class="scene" id="s-walk" data-title="Watch it decide">
+  <section class="scene" id="s-walk" data-title="Watch LAYA decide">
     <div class="narr">
       <div class="muted small" id="w-count">Step 1 of 8</div>
       <h2 id="w-text">Image and caption go in.</h2>
       <div class="rule card" id="w-rule" style="display:none"></div>
-      <div class="illus"><span class="tag">Illustrative values · the real page fills them from a stored item</span></div>
+      <div style="margin-top:8px"><span class="tag">Illustrative values · the real page fills them from a stored item</span></div>
       <div class="btns" style="grid-template-columns:1fr 1fr;max-width:280px"><button class="btn" id="w-back">Back</button><button class="btn solid" id="w-next">Next</button></div>
     </div>
     <div class="inst">
@@ -208,12 +213,11 @@ body.still .arch-in.tilt{transform:none}
     </div>
   </section>
 
-  <!-- S1c result -->
   <section class="scene" id="s-result" data-title="Your guess vs the record">
     <div class="narr">
       <h2 id="r-text">You guessed 'uncertain'. LAYA said 'uncertain'.</h2>
       <p class="muted">Its two questions disagreed, so the rule recorded 'uncertain'.</p>
-      <div class="btns"><button class="btn solid" data-go="counted">See every item</button></div>
+      <div class="btns"><button class="btn solid" id="r-next" data-go="counted">See every item</button></div>
     </div>
     <div class="inst"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       <div class="card"><div class="small muted">Your guess</div><div class="big" style="font-size:24px" id="r-guess">uncertain</div></div>
@@ -221,7 +225,6 @@ body.still .arch-in.tilt{transform:none}
     </div></div>
   </section>
 
-  <!-- S2 counted -->
   <section class="scene" id="s-counted" data-title="Every item, counted">
     <div class="narr">
       <h2>Every item in the test, counted.</h2>
@@ -235,50 +238,90 @@ body.still .arch-in.tilt{transform:none}
     <div class="inst">
       <canvas class="dots" id="cv1" aria-label="Four groups of the 9,999 test items. Decided and right 4,070. Decided and wrong 2,303. Held back, label right 2,059. Held back, label wrong 1,567."></canvas>
       <div class="legend">
-        <div><i style="background:var(--blue)"></i>Decided, right: 4,070</div>
-        <div><i style="background:var(--mid)"></i>Decided, wrong: 2,303</div>
-        <div><i style="background:var(--blueLt)"></i>Held back, its label was right: 2,059</div>
-        <div><i style="background:var(--lt)"></i>Held back, its label was wrong: 1,567</div>
+        <div><i style="background:var(--d-dr)"></i>Decided, right: 4,070</div>
+        <div><i style="background:var(--d-dw)"></i>Decided, wrong: 2,303</div>
+        <div><i style="background:var(--d-hr)"></i>Held back, its label was right: 2,059</div>
+        <div><i style="background:var(--d-hw)"></i>Held back, its label was wrong: 1,567</div>
       </div>
     </div>
   </section>
 
-  <!-- S3 grid -->
+  <section class="scene" id="s-text" data-title="Text detector">
+    <div class="narr">
+      <div class="by">Track lead: Harika Etikela</div>
+      <h2>Text: near perfect at home, at or below the majority line abroad.</h2>
+      <div class="row4"><span>text only</span><span>score, then cut at 0.5</span><span class="f">▲ claim form: confidence did not travel</span><span>new source; short claims</span></div>
+      <p>An SVM and DistilBERT, trained only on WELFake articles, and their average. Inside WELFake the ensemble reaches 99.5% (n = 9,552, majority 54.6%). Tested on FakeNewsNet articles and LIAR short claims without retraining, it lands at or below always guessing the majority class.</p>
+      <p>Confidence error was 0.005 to 0.018 at home and 0.23 to 0.43 outside. Agreement between the two models predicted correctness on articles (WELFake 99.88% when they agree, 87.13% when not) but not on LIAR (47.92% vs 53.77%).</p>
+    </div>
+    <div class="inst">
+      <svg class="chart" id="chText" viewBox="0 0 460 220" width="100%" role="img" aria-label="Ensemble accuracy against the majority line: WELFake 99.5 vs 54.6, FakeNewsNet 56.1 vs 57.5, LIAR 51.0 vs 55.9"></svg>
+      <table class="mini"><tr><th>Accuracy %</th><th>WELFake</th><th>FakeNewsNet</th><th>LIAR</th></tr>
+        <tr><td>SVM</td><td>97.36</td><td>62.21</td><td class="below">46.57</td></tr>
+        <tr><td>DistilBERT</td><td>99.24</td><td class="below">55.87</td><td class="below">51.42</td></tr>
+        <tr><td>Ensemble</td><td>99.48</td><td class="below">56.10</td><td class="below">50.95</td></tr>
+        <tr><td class="muted">Majority line</td><td class="muted">54.6</td><td class="muted">57.5</td><td class="muted">55.9</td></tr></table>
+      <p class="small muted" style="margin-top:6px">Orange: below the majority line. FakeNewsNet n = 426, margin of error about 5 points.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="s-image" data-title="Image detector">
+    <div class="narr">
+      <div class="by">Track lead: Ananya Ganni</div>
+      <h2>Image: the best size inside the benchmark is the worst outside it.</h2>
+      <div class="row4"><span>image only</span><span>score, then threshold</span><span>ranking (AUC)</span><span class="f">▲ transfer kind: best size reverses</span></div>
+      <p>A ResNet18 fine-tuned on CIFAKE reaches 95.7% and AUC 0.993 on its own held-out split, then falls to chance or below on unseen generators (ADM 0.43, BigGAN 0.49, VQDM 0.51, StyleGAN faces 0.46).</p>
+      <p>A fusion of frozen CLIP and DINOv2 features with a frequency block, trained across generators, beats a same-size ResNet18 by 0.16 to 0.19 AUC at every size. But the size that works best on held-out generators works worst on an outside source.</p>
+    </div>
+    <div class="inst">
+      <svg class="chart" id="chImg" viewBox="0 0 460 260" width="100%" role="img" aria-label="AUC by image size. Held-out generators: 0.693, 0.775, 0.852, 0.886 at 32, 64, 128, 224 px. CIFAKE test: 0.818 at 32 px, 0.427 at 224 px."></svg>
+      <p class="small muted" style="margin-top:6px">CIFAKE test is plotted only at the two sizes our record holds; no line is drawn between them.</p>
+    </div>
+  </section>
+
   <section class="scene" id="s-grid" data-title="Three ways to fail">
     <div class="narr">
       <h2>Three detectors, three ways to fail.</h2>
       <p class="muted">An axis is a question a number must answer before you trust it: what did it look at, how did it decide, what does the number claim, how far from home was it tested.</p>
       <div class="proof card" id="proof">Tap an orange cell for its proof.</div>
     </div>
-    <div class="inst">
-      <div class="grid">
-        <div></div><div class="hd">Evidence</div><div class="hd">Decision</div><div class="hd">Claim</div><div class="hd">Transfer</div>
-        <div class="rl">Text</div><div class="cell">Article words</div><div class="cell">Score, then cut</div><div class="cell f" data-p="text">Home accuracy<br>▲ Confidence did not travel</div><div class="cell">New source; short claims</div>
-        <div class="rl">Image</div><div class="cell">Pixels only</div><div class="cell">Score, then threshold</div><div class="cell">Ranking (AUC)</div><div class="cell f" data-p="image">Outside source<br>▲ Best size reverses</div>
-        <div class="rl">LAYA</div><div class="cell f" data-p="laya" id="c-laya">Image + caption<br>▲ Signal only on MMFakeBench</div><div class="cell">Typed questions; may say 'uncertain'</div><div class="cell">Macro-F1; risk on decided</div><div class="cell">New source, same task</div>
-      </div>
-    </div>
+    <div class="inst"><div class="grid">
+      <div></div><div class="hd">Evidence</div><div class="hd">Decision</div><div class="hd">Claim</div><div class="hd">Transfer</div>
+      <div class="rl">Text</div><div class="cell">Article words</div><div class="cell">Score, then cut</div><div class="cell f" data-p="text" id="c-text">Home accuracy<br>▲ Confidence did not travel</div><div class="cell">New source; short claims</div>
+      <div class="rl">Image</div><div class="cell">Pixels only</div><div class="cell">Score, then threshold</div><div class="cell">Ranking (AUC)</div><div class="cell f" data-p="image" id="c-image">Outside source<br>▲ Best size reverses</div>
+      <div class="rl">LAYA</div><div class="cell f" data-p="laya" id="c-laya">Image + caption<br>▲ Signal only on MMFakeBench</div><div class="cell">Typed questions; may say 'uncertain'</div><div class="cell">Macro-F1; risk on decided</div><div class="cell">New source, same task</div>
+    </div></div>
   </section>
 
-  <!-- S5 check -->
+  <section class="scene" id="s-try" data-title="Try it live">
+    <div class="narr">
+      <h2>Try LAYA live, with our fine-tuned weights.</h2>
+      <div class="banner">Predicts a benchmark label. Not a fact-check. Nothing you upload is stored.</div>
+      <div class="toggle" role="group" aria-label="Mode"><button class="on" id="m-replay">Replay a benchmark item</button><button id="m-own">Your own image</button></div>
+      <div id="p-replay"><p class="small">Items come from the 300 validation pairs training never saw. LAYA runs live and we compare it with the recorded run for the same item.</p>
+        <button class="btn solid" id="run-replay">Pick an item and run</button></div>
+      <div id="p-own" style="display:none"><input type="file" id="f-img" accept="image/*"><p></p><input type="text" id="f-cap" placeholder="Its caption"><p></p>
+        <button class="btn solid" id="run-own">Run LAYA</button></div>
+      <div class="status" id="t-status"></div>
+    </div>
+    <div class="inst"><div class="card" id="t-out"><div class="small muted">Result appears here: Question 1's label, Question 2's P(fake), whether they agree, and whether the evidence gate would retrieve.</div></div>
+      <p class="small muted" style="margin-top:8px">The numbers in the header were measured on 9,999 benchmark items. They say nothing about your image. Text and image detectors join here when their weights are published.</p></div>
+  </section>
+
   <section class="scene" id="s-check" data-title="Check our work">
     <div class="narr">
       <h2>Every number here opens to its source.</h2>
       <p class="muted">A correction, shown on purpose: validation AUC 0.9302 (the recorded value is 0.9303) includes the 490 training items, so we retired it as a held-out result. The clean read is 0.8387 [0.8044, 0.8731] on 300 untouched items.</p>
-      <p class="small">Limits: MMD-Agent scores 0.615, above LAYA's 0.6020; we make no performance claim. The ranking fix is registered and not yet run, so we do not report it.</p>
+      <p class="small">Limits: MMD-Agent scores 0.615, above LAYA's 0.6020; we make no performance claim. The ranking fix is registered and not yet run, so we do not report it. Single training seed.</p>
     </div>
-    <div class="inst">
-      <div class="drawer"><b>2,059 right answers held back</b>
-        <dl><dt>What it is</dt><dd>Items recorded 'uncertain' whose choice label matched the benchmark</dd>
-        <dt>Items · split</dt><dd>9,999 · MMFakeBench test (scored once)</dd>
-        <dt>Source file</dt><dd>swarm/math_audits/mmfb_resim_out.json</dd>
-        <dt>sha256 (first 16)</dt><dd>fba80c2fb02829bd</dd>
-        <dt>Derived as</dt><dd>6,129 right by label − 4,070 right and decided</dd></dl>
-      </div>
-    </div>
+    <div class="inst"><div class="drawer"><b>2,059 right answers held back</b>
+      <dl><dt>What it is</dt><dd>Items recorded 'uncertain' whose choice label matched the benchmark</dd>
+      <dt>Items · split</dt><dd>9,999 · MMFakeBench test (scored once)</dd>
+      <dt>Source file</dt><dd>swarm/math_audits/mmfb_resim_out.json</dd>
+      <dt>sha256 (first 16)</dt><dd>fba80c2fb02829bd</dd>
+      <dt>Derived as</dt><dd>6,129 right by label − 4,070 right and decided</dd></dl></div></div>
   </section>
 
-  <!-- S6 end -->
   <section class="scene" id="s-end" data-title="The cost, counted">
     <div class="narr">
       <h2><span id="endCount">0</span> right answers, held back on purpose.</h2>
@@ -294,18 +337,27 @@ body.still .arch-in.tilt{transform:none}
 
   </main>
 </div>
-<div class="navbar" id="navbar"><button class="btn" id="n-prev">Back</button><div class="dots" id="ndots"></div><button class="btn solid" id="n-next">Next</button></div>
+<div class="navbar"><button class="btn" id="n-prev">Back</button><div class="dots" id="ndots"></div><button class="btn solid" id="n-next">Next</button></div>
 <div id="cursor"></div>
 
 <script>
-const ORDER=['landing','guess','walk','result','counted','grid','check','end'];
+// ---- configuration: the model back end Space (deployed separately) ----
+const ENGINE = 'RafiulHaiderbro/laya-demo-engine';
+const ORDER=['landing','guess','walk','result','counted','text','image','grid','try','check','end'];
 const N={dr:4070,dw:2303,hr:2059,hw:1567};
 let cur=0, walkStep=1, guess='uncertain';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const P=new URLSearchParams(location.search);
+if(P.get('theme')) document.documentElement.dataset.theme=P.get('theme');
+function isDark(){const t=document.documentElement.dataset.theme; return t? t==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;}
+function syncThemeBtn(){$('#theme').textContent=isDark()?'Light':'Dark';}
+$('#theme').onclick=()=>{document.documentElement.dataset.theme=isDark()?'light':'dark';syncThemeBtn();redraw();};
+syncThemeBtn();
+$('#motion').onclick=()=>{reduce=!reduce;document.body.classList.toggle('still',reduce);$('#motion').textContent=reduce?'Motion on':'Motion off';$('#motion').setAttribute('aria-pressed',reduce);};
 
-// rail + dots
-ORDER.forEach((id,i)=>{const li=document.createElement('li');li.textContent=$('#s-'+id).dataset.title;$('#railList').appendChild(li);$('#ndots').appendChild(document.createElement('i'));});
+ORDER.forEach(id=>{const li=document.createElement('li');li.textContent=$('#s-'+id).dataset.title;$('#railList').appendChild(li);$('#ndots').appendChild(document.createElement('i'));});
 function show(i){
   cur=Math.max(0,Math.min(ORDER.length-1,i));
   $$('.scene').forEach(s=>s.classList.remove('on'));
@@ -313,115 +365,154 @@ function show(i){
   $$('#railList li').forEach((l,k)=>l.classList.toggle('on',k===cur));
   $$('#ndots i').forEach((d,k)=>d.classList.toggle('on',k===cur));
   window.scrollTo(0,0);
-  const hd=$('#s-'+ORDER[cur]+' h1, #s-'+ORDER[cur]+' h2'); if(hd){hd.setAttribute('tabindex','-1'); hd.focus({preventScroll:true});}
+  const hd=$('#s-'+ORDER[cur]+' h1, #s-'+ORDER[cur]+' h2'); if(hd){hd.setAttribute('tabindex','-1');hd.focus({preventScroll:true});}
+  redraw(true);
+}
+function redraw(entering){
   const id=ORDER[cur];
-  if(id==='walk'){walkStep=1;renderWalk();fitArch();}
-  if(id==='counted'){setAcc(false,true);settle('cv1',false);}
-  if(id==='end'){settle('cv2',true);}
-  if(id==='result'){ $('#r-guess').textContent=guess; $('#r-text').textContent = guess==='uncertain' ? "You guessed 'uncertain'. LAYA said 'uncertain'." : "You guessed it would decide. LAYA said 'uncertain'.";}
+  if(id==='walk'){ if(entering){walkStep=1;} renderWalk(); fitArch(); }
+  if(id==='counted'){ if(entering) setAcc(false,true); settle('cv1',false,!entering); }
+  if(id==='end') settle('cv2',true,!entering);
+  if(id==='text') drawText(); if(id==='image') drawImg();
+  if(id==='result'){ $('#r-guess').textContent=guess; $('#r-text').textContent= guess==='uncertain' ? "You guessed 'uncertain'. LAYA said 'uncertain'." : "You guessed it would decide. LAYA said 'uncertain'."; }
 }
 const go=id=>show(ORDER.indexOf(id));
 $$('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();go(b.dataset.go);}));
-$('#n-next').onclick=()=>{ if(ORDER[cur]==='walk' && walkStep<8){walkStep++;renderWalk();} else show(cur+1); };
-$('#n-prev').onclick=()=>{ if(ORDER[cur]==='walk' && walkStep>1){walkStep--;renderWalk();} else show(cur-1); };
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('#n-next').click(); if(e.key==='ArrowLeft')$('#n-prev').click();});
-$('#motion').onclick=()=>{reduce=!reduce;document.body.classList.toggle('still',reduce);$('#motion').textContent=reduce?'Motion on':'Motion off';$('#motion').setAttribute('aria-pressed',reduce);};
+$('#n-next').onclick=()=>{ if(ORDER[cur]==='walk'&&walkStep<8){walkStep++;renderWalk();} else show(cur+1); };
+$('#n-prev').onclick=()=>{ if(ORDER[cur]==='walk'&&walkStep>1){walkStep--;renderWalk();} else show(cur-1); };
+document.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT')return; if(e.key==='ArrowRight')$('#n-next').click(); if(e.key==='ArrowLeft')$('#n-prev').click(); });
 $('#g-decide').onclick=()=>{guess='decide';go('walk');};
 $('#g-unc').onclick=()=>{guess='uncertain';go('walk');};
 
-// walk
-function fitArch(){const w=$('#archWrap').clientWidth, k=Math.min(1,w/520); $('#arch').style.transform=`scale(${k})`; $('#archWrap').style.height=(470*k)+'px';}
-addEventListener('resize',fitArch);
-const STEPS=['Image and caption go in.','The vision tower reads the image. It is frozen: training did not change it.','The language encoder reads the caption. This part was trained.','The decision head asks two questions at once.','Question 1: which label fits?','Question 2: is this on the fake side?','Arbitration: if the two disagree, the item is recorded as \'uncertain\'.','The rule, filled in for this item.'];
+// ---- walk ----
+function fitArch(){const w=$('#archWrap').clientWidth,k=Math.min(1,w/520);$('#arch').style.transform=`scale(${k})`;$('#archWrap').style.height=(470*k)+'px';}
+addEventListener('resize',()=>{if(ORDER[cur]==='walk')fitArch();});
+const STEPS=['Image and caption go in.','The vision tower reads the image. It is frozen: training did not change it.','The language encoder reads the caption. This part was trained.','The decision head asks two questions at once.','Question 1: which label fits?','Question 2: is this on the fake side?',"Arbitration: if the two disagree, the item is recorded as 'uncertain'.",'The rule, filled in for this item.'];
 function renderWalk(){
-  $('#w-count').textContent=`Step ${walkStep} of 8`;
-  $('#w-text').textContent=STEPS[walkStep-1];
-  $$('#archIn .node').forEach(n=>{const k=+n.dataset.n; n.classList.toggle('lit', k===walkStep || (walkStep>=7&&k===7)); n.classList.toggle('done', k<walkStep);});
-  $$('#archIn path').forEach(p=>p.style.opacity = walkStep>1?.6:.35);
-  $('#archIn').classList.toggle('tilt', walkStep>=2 && walkStep<=6);
-  $('#archIn').classList.toggle('split', walkStep>=7);
+  $('#w-count').textContent=`Step ${walkStep} of 8`; $('#w-text').textContent=STEPS[walkStep-1];
+  $$('#archIn .node').forEach(n=>{const k=+n.dataset.n;n.classList.toggle('lit',k===walkStep||(walkStep>=7&&k===7));n.classList.toggle('done',k<walkStep);});
+  $$('#archIn path').forEach(p=>p.style.opacity=walkStep>1?.7:.45);
+  $('#archIn').classList.toggle('tilt',walkStep>=2&&walkStep<=6); $('#archIn').classList.toggle('split',walkStep>=7);
   const r=$('#w-rule');
   if(walkStep===5){r.style.display='block';r.innerHTML='Question 1 says: <b>visual distortion</b> (a fake-side label).';}
   else if(walkStep===6){r.style.display='block';r.innerHTML='Question 2 says: <b>P(fake) 0.43</b>, below the 0.5 line.';}
-  else if(walkStep>=7){r.style.display='block';r.innerHTML='Question 1 says <b>visual distortion</b>. Question 2 says <b>P(fake) 0.43</b>, below the 0.5 line. They <b>disagree</b>. Recorded: <b>\'uncertain\'</b>.';}
+  else if(walkStep>=7){r.style.display='block';r.innerHTML="Question 1 says <b>visual distortion</b>. Question 2 says <b>P(fake) 0.43</b>, below the 0.5 line. They <b>disagree</b>. Recorded: <b>'uncertain'</b>.";}
   else r.style.display='none';
-  $('#w-next').textContent = walkStep<8?'Next':'See the result';
+  $('#w-next').textContent=walkStep<8?'Next':'See the result';
 }
 $('#w-next').onclick=()=>{ if(walkStep<8){walkStep++;renderWalk();} else go('result'); };
 $('#w-back').onclick=()=>{ if(walkStep>1){walkStep--;renderWalk();} };
 
-// accuracy toggle
+// ---- toggle ----
 function setAcc(byLabel,instant){
-  $('#t-wrong').classList.toggle('on',!byLabel); $('#t-label').classList.toggle('on',byLabel);
-  const to= byLabel? (N.dr+N.hr)/9999 : N.dr/9999, el=$('#acc'), from=parseFloat(el.textContent);
+  $('#t-wrong').classList.toggle('on',!byLabel);$('#t-label').classList.toggle('on',byLabel);
+  const to=byLabel?(N.dr+N.hr)/9999:N.dr/9999,el=$('#acc'),from=parseFloat(el.textContent);
   if(instant||reduce){el.textContent=to.toFixed(3);return;}
-  const t0=performance.now(); (function f(t){const k=Math.min(1,(t-t0)/700), e=1-Math.pow(1-k,3); el.textContent=(from+(to-from)*e).toFixed(3); if(k<1)requestAnimationFrame(f);})(t0);
+  const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);el.textContent=(from+(to-from)*e).toFixed(3);if(k<1)requestAnimationFrame(f);})(t0);
 }
 $('#t-wrong').onclick=()=>setAcc(false); $('#t-label').onclick=()=>setAcc(true);
 
-// grid proofs
-const PROOF={
- text:"99.5% on its own collection. 56.1% on FakeNewsNet and 51.0% on LIAR, where always guessing the majority class scores 57.5% and 55.9%. Confidence error 0.005 to 0.018 at home, 0.23 to 0.43 outside.",
- image:"The best image size inside the benchmark is the worst outside it. At 224 px: 0.886 on held-out generators, 0.427 on an outside source (below chance). At 32 px the outside source reads 0.818.",
- laya:"Ranking AUC 0.84 on MMFakeBench; 0.47 to 0.54 on NewsCLIPpings and VERITE. The signal exists on one benchmark."};
+// ---- grid ----
+const PROOF={text:"Harika Etikela's track. 99.5% on its own collection. 56.1% on FakeNewsNet and 51.0% on LIAR, where always guessing the majority class scores 57.5% and 55.9%. Confidence error 0.005 to 0.018 at home, 0.23 to 0.43 outside.",
+ image:"Ananya Ganni's track. The best image size inside the benchmark is the worst outside it. At 224 px: 0.886 on held-out generators, 0.427 on an outside source (below chance). At 32 px the outside source reads 0.818.",
+ laya:"Rafiul Haider's track. Ranking AUC 0.84 on MMFakeBench; 0.47 to 0.54 on NewsCLIPpings and VERITE. The signal exists on one benchmark."};
 $$('.cell.f').forEach(c=>c.onclick=()=>{$$('.cell.f').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');$('#proof').textContent=PROOF[c.dataset.p];});
 $('#q-claim').onclick=()=>{$('#q-claim').classList.add('ok');$('#q-fb').textContent='Claim form. Its accuracy was real at home. Its confidence did not travel.';};
 
-// dots: exactly 9,999, ordered by group, flat 2D
-const COLORS=['#005A8C','#6E6E6E','#A6CDE6','#D9D9D9'];
-function layout(cv){
-  const w=cv.clientWidth, cols = w>=500?150:100, cell=w/cols, rows=Math.ceil(9999/cols);
-  const dpr=Math.min(2,window.devicePixelRatio||1); cv.width=w*dpr; cv.height=rows*cell*dpr; cv.style.height=rows*cell+'px';
-  const ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); return {ctx,cols,cell,rows,w};
+// ---- charts (SVG, drawn from the record) ----
+function drawText(){
+  const rows=[['WELFake',99.5,54.6],['FakeNewsNet',56.1,57.5],['LIAR',51.0,55.9]], X=v=>110+v*3.2;
+  let s='';rows.forEach(([n,v,m],i)=>{const y=20+i*66, below=v<m;
+    s+=`<text x="0" y="${y+20}">${n}</text><rect x="110" y="${y+6}" width="${v*3.2}" height="22" rx="4" fill="${below?css('--acc'):css('--blue')}"/>`;
+    s+=`<text class="val" x="${X(v)+6}" y="${y+22}">${v.toFixed(1)}%</text>`;
+    s+=`<line x1="${X(m)}" x2="${X(m)}" y1="${y}" y2="${y+40}" stroke="${css('--ink')}" stroke-width="2"/><text x="${X(m)-30}" y="${y+54}">majority ${m}</text>`;});
+  $('#chText').innerHTML=s;
 }
-function groupOf(i){ return i<N.dr?0 : i<N.dr+N.dw?1 : i<N.dr+N.dw+N.hr?2 : 3; }
-function settle(id,endMode){
-  const cv=$('#'+id), L=layout(cv), {ctx,cols,cell}=L, H=L.rows*cell;
-  const pts=[...Array(9999)].map((_,i)=>({x0:Math.random()*L.w,y0:Math.random()*H,x:(i%cols)*cell+cell/2,y:Math.floor(i/cols)*cell+cell/2,g:groupOf(i)}));
-  const r=Math.max(.8,cell*.36), t0=performance.now(), dur=reduce?0:(endMode?3800:1500);
-  const counter=$('#endCount');
-  (function f(t){
-    const k=dur?Math.min(1,(t-t0)/dur):1, e=1-Math.pow(1-k,3);
-    ctx.clearRect(0,0,L.w,H);
-    let lit=0;
-    for(let i=0;i<pts.length;i++){const p=pts[i];
-      let x,y,c;
-      if(endMode){ x=p.x;y=p.y;
-        const isHR=p.g===2, order=i-(N.dr+N.dw), on=isHR && order < Math.round(e*N.hr);
-        if(on)lit++; c= on?'#0072B2':'#CDD4DB';
-      } else { x=p.x0+(p.x-p.x0)*e; y=p.y0+(p.y-p.y0)*e; c=k<1&&e<.35?'#C9CED4':COLORS[p.g]; }
-      ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fill();
-    }
-    if(endMode) counter.textContent=lit.toLocaleString('en-US');
-    if(k<1)requestAnimationFrame(f);
-  })(t0);
+function drawImg(){
+  const xs={32:60,64:170,128:280,224:390}, Y=v=>230-(v-0.3)*300, ink=css('--ink'), g=css('--grey');
+  let s=`<line x1="40" x2="420" y1="${Y(0.5)}" y2="${Y(0.5)}" stroke="${g}" stroke-dasharray="5 4"/><text x="40" y="${Y(0.5)-6}">chance 0.5</text>`;
+  Object.entries(xs).forEach(([k,x])=>s+=`<text x="${x-14}" y="252">${k} px</text>`);
+  const h=[[32,.693],[64,.775],[128,.852],[224,.886]];
+  s+=`<polyline fill="none" stroke="${css('--blue')}" stroke-width="3" points="${h.map(([k,v])=>xs[k]+','+Y(v)).join(' ')}"/>`;
+  h.forEach(([k,v])=>s+=`<circle cx="${xs[k]}" cy="${Y(v)}" r="5" fill="${css('--blue')}"/><text class="val" x="${xs[k]-14}" y="${Y(v)-10}">${v.toFixed(3)}</text>`);
+  [[32,.818],[224,.427]].forEach(([k,v])=>s+=`<circle cx="${xs[k]}" cy="${Y(v)}" r="6" fill="${css('--acc')}"/><text class="val" x="${xs[k]+10}" y="${Y(v)+4}" style="fill:${css('--acc')}">${v.toFixed(3)}</text>`);
+  s+=`<text x="190" y="${Y(.68)}" style="fill:${css('--blue')}">held-out generators</text><text x="235" y="${Y(.45)+16}" style="fill:${css('--acc')}">CIFAKE test (outside)</text>`;
+  $('#chImg').innerHTML=s;
 }
 
-// ---------- tour (for recording): ?tour=1 ----------
+// ---- dots: exactly 9,999, ordered by group, flat 2D ----
+function layout(cv){const w=cv.clientWidth,cols=w>=500?150:100,cell=w/cols,rows=Math.ceil(9999/cols),dpr=Math.min(2,devicePixelRatio||1);
+  cv.width=w*dpr;cv.height=rows*cell*dpr;cv.style.height=rows*cell+'px';const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);return{ctx,cols,cell,rows,w};}
+const groupOf=i=>i<N.dr?0:i<N.dr+N.dw?1:i<N.dr+N.dw+N.hr?2:3;
+function settle(id,endMode,instant){
+  const cv=$('#'+id),L=layout(cv),{ctx,cols,cell}=L,H=L.rows*cell;
+  const C=[css('--d-dr'),css('--d-dw'),css('--d-hr'),css('--d-hw')],lit=css('--d-lit'),off=css('--d-off'),scat=css('--line');
+  const pts=[...Array(9999)].map((_,i)=>({x0:Math.random()*L.w,y0:Math.random()*H,x:(i%cols)*cell+cell/2,y:Math.floor(i/cols)*cell+cell/2,g:groupOf(i)}));
+  const r=Math.max(.8,cell*.36),t0=performance.now(),dur=(reduce||instant)?0:(endMode?3800:1500),counter=$('#endCount');
+  (function f(t){const k=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-k,3);ctx.clearRect(0,0,L.w,H);let n=0;
+    for(let i=0;i<pts.length;i++){const p=pts[i];let x,y,c;
+      if(endMode){x=p.x;y=p.y;const on=p.g===2&&(i-(N.dr+N.dw))<Math.round(e*N.hr);if(on)n++;c=on?lit:off;}
+      else{x=p.x0+(p.x-p.x0)*e;y=p.y0+(p.y-p.y0)*e;c=(k<1&&e<.35)?scat:C[p.g];}
+      ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fill();}
+    if(endMode)counter.textContent=n.toLocaleString('en-US');
+    if(k<1)requestAnimationFrame(f);})(t0);
+}
+
+// ---- live: calls the engine Space through @gradio/client (loaded only when used) ----
+$('#m-replay').onclick=()=>{$('#m-replay').classList.add('on');$('#m-own').classList.remove('on');$('#p-replay').style.display='';$('#p-own').style.display='none';};
+$('#m-own').onclick=()=>{$('#m-own').classList.add('on');$('#m-replay').classList.remove('on');$('#p-own').style.display='';$('#p-replay').style.display='none';};
+let client=null;
+async function engine(){
+  if(client) return client;
+  status('Waking the model host. First use can take up to 30 seconds.');
+  const mod=await import('https://cdn.jsdelivr.net/npm/@gradio/client@1.8.0/dist/index.min.js');
+  client=await mod.Client.connect(ENGINE); client._mod=mod; return client;
+}
+function status(t){$('#t-status').textContent=t;}
+function withTimeout(p,ms){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);}
+function showResult(r,label){
+  if(r.error){$('#t-out').innerHTML=`<div>${r.error}</div>`;return;}
+  const q1=Object.entries(r.question_1_probabilities||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${k} ${v.toFixed(2)}`).join(' · ');
+  $('#t-out').innerHTML=`<div class="small muted">${label}</div>
+   <p><b>Question 1:</b> ${r.question_1_label} <span class="small muted">(${q1})</span></p>
+   <p><b>Question 2:</b> P(fake) ${r.question_2_p_fake.toFixed(2)}, ${r.question_2_p_fake>=r.threshold?'at or above':'below'} the ${r.threshold} line</p>
+   <p>They <b>${r.agree?'agree':'disagree'}</b>. Recorded outcome: <b>${r.recorded}</b>.</p>
+   <p class="small">The evidence gate would ${r.gate_would_retrieve?'retrieve':'not retrieve'} outside evidence. It does not retrieve live.</p>
+   ${r.recorded==='uncertain'?'<p class="small">\'Uncertain\' is a normal outcome on inputs outside the benchmark. Counting it is the point.</p>':''}
+   ${'recorded_run' in r?`<p class="small">Recorded run for this item: ${r.recorded_run}. ${r.matches_recorded?'The live run matches it.':'The live run differs from it; both are shown.'}</p>`:''}`;
+}
+async function runLive(fn){
+  try{const c=await withTimeout(engine(),30000);status('Running both questions.');await fn(c);status('');}
+  catch(e){status('The model host did not answer. Recorded results are shown on the other screens. Try again.');}
+}
+$('#run-replay').onclick=()=>runLive(async c=>{
+  const list=(await c.predict('/replay_list',[])).data[0]; if(!list.length){status('No replay items are configured on the engine yet.');return;}
+  const it=list[Math.floor(Math.random()*list.length)];
+  const r=(await c.predict('/replay',[it.id,'after'])).data[0]; showResult(r,`Item ${it.id} · gold label: ${it.gold} · "${it.caption}"`);});
+$('#run-own').onclick=()=>{const f=$('#f-img').files[0],cap=$('#f-cap').value.trim(); if(!f||!cap){status('Give both an image and its caption.');return;}
+  runLive(async c=>{const r=(await c.predict('/laya',[c._mod.handle_file(f),cap,'mmfakebench','after'])).data[0]; showResult(r,'Your image · fine-tuned weights · MMFakeBench pack');});};
+
+// ---- tour (for recording): ?tour=1 ----
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function tap(el){
-  const c=$('#cursor'); c.style.display='block';
-  const r0=el.getBoundingClientRect(); if(r0.top<70||r0.bottom>innerHeight-80){el.scrollIntoView({block:'center',behavior:'smooth'}); await sleep(700);}
-  const b=el.getBoundingClientRect();
-  c.style.left=(b.left+b.width/2-11)+'px'; c.style.top=(b.top+b.height/2-11)+'px';
-  await sleep(800); c.classList.add('tap'); await sleep(160); c.classList.remove('tap'); el.click(); await sleep(250);
-}
+async function tap(el){const c=$('#cursor');c.style.display='block';
+  const r0=el.getBoundingClientRect();if(r0.top<70||r0.bottom>innerHeight-80){el.scrollIntoView({block:'center',behavior:'smooth'});await sleep(700);}
+  const b=el.getBoundingClientRect();c.style.left=(b.left+b.width/2-11)+'px';c.style.top=(b.top+b.height/2-11)+'px';
+  await sleep(800);c.classList.add('tap');await sleep(160);c.classList.remove('tap');el.click();await sleep(250);}
 async function tour(){
-  const c=$('#cursor'); c.style.left=innerWidth/2+'px'; c.style.top=innerHeight-120+'px';
-  show(0); await sleep(5200);
-  await tap($('#b-watch')); await sleep(2600);
-  await tap($('#g-unc')); await sleep(900);
-  for(let s=1;s<8;s++){ await sleep(s===6?1900:1500); await tap($('#w-next')); }
-  await sleep(2600); await tap($('#w-next')); await sleep(3400);
-  await tap($('#s-result .btn.solid')); await sleep(3600);
-  await tap($('#t-label')); await sleep(2200); await tap($('#t-wrong')); await sleep(1800);
-  await tap($('#n-next')); await sleep(2000); await tap($('#c-laya')); await sleep(3600);
-  await tap($('#n-next')); await sleep(5200);
-  await tap($('#n-next')); await sleep(5200); await tap($('#q-claim')); await sleep(3400);
-  $('#cursor').style.display='none'; window.__tourDone=true;
-}
+  const c=$('#cursor');c.style.left=innerWidth/2+'px';c.style.top=innerHeight-120+'px';
+  show(0);await sleep(5200);await tap($('#b-watch'));await sleep(2400);await tap($('#g-unc'));await sleep(900);
+  for(let s=1;s<8;s++){await sleep(s===6?1800:1300);await tap($('#w-next'));}
+  await sleep(2400);await tap($('#w-next'));await sleep(3000);await tap($('#r-next'));await sleep(3400);
+  await tap($('#t-label'));await sleep(2000);await tap($('#t-wrong'));await sleep(1400);
+  await tap($('#n-next'));await sleep(7000);
+  await tap($('#n-next'));await sleep(7000);
+  await tap($('#n-next'));await sleep(1500);await tap($('#c-text'));await sleep(3000);await tap($('#c-image'));await sleep(3000);await tap($('#c-laya'));await sleep(3000);
+  await tap($('#n-next'));await sleep(4200);
+  await tap($('#n-next'));await sleep(4400);
+  await tap($('#n-next'));await sleep(5000);await tap($('#q-claim'));await sleep(3200);
+  $('#cursor').style.display='none';window.__tourDone=true;}
 show(0);
-if(new URLSearchParams(location.search).get('tour')) tour();
+if(P.get('tour'))tour();
 </script>
 </body>
 </html>

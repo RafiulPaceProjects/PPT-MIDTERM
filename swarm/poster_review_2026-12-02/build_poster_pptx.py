@@ -151,70 +151,62 @@ fill_ph(ph[21], [
     [B("LAYA: "), N("a 201M-parameter typed-decision vision-language model, fine-tuned on 490 MMFakeBench development items; the winner trains the language encoder and head (soft-ce, 735 steps).")],
     [B("Rules: "), N("the test set was scored once; differences are decided only when a paired resampling interval excludes zero.")],
 ])
-# LAYA architecture (paper v0.5.0, Model Architecture section and fig_arch; EvidenceGate from PSEUDOCODE.md block 3)
+# LAYA architecture: a faithful poster-scale redraw of the paper's fig_arch
+# (finals/paper/versions/v0.3.0/figures/fig_arch.pdf): same boxes, labels, colours, arrows.
 from pptx.enum.shapes import MSO_CONNECTOR
 from pptx.oxml.ns import qn
 from lxml import etree
 
-def arrow(x1, y1, x2, y2, dashed=False, color="595959"):
-    c = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
-    c.line.color.rgb = rgb(color); c.line.width = Pt(4)
-    if dashed:
-        c.line.dash_style = MSO_LINE_DASH_STYLE.DASH
+def arrow(x1, y1, x2, y2, kind=MSO_CONNECTOR.STRAIGHT):
+    c = slide.shapes.add_connector(kind, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
+    c.line.color.rgb = rgb("333333"); c.line.width = Pt(4)
     ln = c.line._get_or_add_ln()
     tail = etree.SubElement(ln, qn("a:tailEnd")); tail.set("type", "triangle"); tail.set("w", "med"); tail.set("len", "med")
     return c
 
-def node(x, y, w, h, title, sub=None, fill=PANEL, line=None, lw=1.5, dashed=False, tcol=INK, scol=GREY, name=None):
-    b = box(x, y, w, h, fill=fill, line=line, lw=lw, radius=0.2, name=name or title)
-    if dashed:
-        b.line.dash_style = MSO_LINE_DASH_STYLE.DASH
-    paras = [[(title, 26, True, tcol)]] + ([[(s, 24, False, scol)] for s in sub.split("|")] if sub else [])
-    text(x + 0.08, y, w - 0.16, h, paras, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    return b
+def node(x, y, w, h, lines, fill, name):
+    box(x, y, w, h, fill=fill, line="333333", lw=1.5, radius=0.15, name=name)
+    text(x + 0.06, y, w - 0.12, h, [[(l, 24, i == 0, INK)] for i, l in enumerate(lines)],
+         align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
+F_IN, F_FROZEN, F_TRAIN, F_Q, F_ARB = "DCE9F7", "E6E6E6", "FDEBD3", "E3F1E5", "EEE4F5"
 AX0, AWID = 12.75, 10.5
-AY = 20.55
-text(AX0, AY, AWID, 0.6, [[("LAYA architecture: one forward pass, two typed questions", 28, True, INK)]], name="Arch title")
-# row 1: inputs
-r1, h1 = AY + 0.75, 1.15
-node(AX0, r1, 3.3, h1, "Image", fill="DCE9F5", name="In image")
-node(AX0 + 3.6, r1, 3.3, h1, "Caption", fill="DCE9F5", name="In caption")
-node(AX0 + 7.2, r1, 3.3, h1, "Evidence text", "v2 gate only", fill=WHITE, line="8C8C8C", dashed=True, name="In evidence")
-# row 2: encoders
-r2, h2 = r1 + h1 + 0.55, 1.45
-node(AX0, r2, 3.3, h2, "Vision tower", "FROZEN", fill="D9D9D9", name="Vision tower")
-node(AX0 + 3.6, r2, 6.9, h2, "Language encoder", "trained (full arm) or LoRA adapters", fill="FBE9D9", name="Language encoder")
-arrow(AX0 + 1.65, r1 + h1, AX0 + 1.65, r2)
-arrow(AX0 + 5.25, r1 + h1, AX0 + 5.25, r2)
-arrow(AX0 + 8.85, r1 + h1, AX0 + 8.85, r2, dashed=True)
-# row 3: head + pack
-r3, h3 = r2 + h2 + 0.55, 1.45
-node(AX0, r3, 6.9, h3, "Two-layer decision head", "trained", fill="FBE9D9", name="Decision head")
-node(AX0 + 7.2, r3, 3.3, h3, "Dataset pack", "questions + classes", fill=WHITE, line="8C8C8C", name="Pack")
-arrow(AX0 + 1.65, r2 + h2, AX0 + 1.65, r3)
-arrow(AX0 + 5.25, r2 + h2, AX0 + 5.25, r3)
-arrow(AX0 + 7.2, r3 + h3 / 2, AX0 + 6.9, r3 + h3 / 2)
-# row 4: two typed questions
-r4, h4 = r3 + h3 + 0.55, 1.45
-node(AX0, r4, 5.1, h4, "Choice question", "P over the pack's classes", fill="E3F1EA", name="Choice")
-node(AX0 + 5.4, r4, 5.1, h4, "Noul screen", "P(fake), binary", fill="E3F1EA", name="Noul")
-arrow(AX0 + 2.55, r3 + h3, AX0 + 2.55, r4)
-arrow(AX0 + 5.0, r3 + h3, AX0 + 7.95, r4)
-# row 5: arbitration
-r5, h5 = r4 + h4 + 0.55, 1.3
-node(AX0, r5, AWID, h5, "Arbitration", "choice is the verdict; if the two disagree: 'uncertain'",
-     fill=BLUE_DK, tcol=WHITE, scol=WHITE, name="Arbitration")
-arrow(AX0 + 2.55, r4 + h4, AX0 + 2.55, r5)
-arrow(AX0 + 7.95, r4 + h4, AX0 + 7.95, r5)
-# row 6: verdict + accounting
-r6, h6 = r5 + h5 + 0.55, 1.45
-node(AX0, r6, 3.9, h6, "Verdict", "label or 'uncertain'", fill=WHITE, line="8C8C8C", name="Verdict")
-node(AX0 + 4.5, r6, 6.0, h6, "Our accounting", "decided · held back right · risk", fill=WHITE, line=BLUE_DK, lw=4, name="Accounting")
-arrow(AX0 + 1.95, r5 + h5, AX0 + 1.95, r6)
-arrow(AX0 + 3.9, r6 + h6 / 2, AX0 + 4.5, r6 + h6 / 2)
-text(AX0, r6 + h6 + 0.15, AWID, 0.9, [[("201,161,347 parameters; 114,728,323 trained. Source metadata is never an input.", 24, False, GREY)]],
-     name="Arch note")
+text(AX0, 20.55, AWID, 0.6, [[("LAYA-Vision: one forward pass, two typed questions", 28, True, INK)]],
+     align=PP_ALIGN.CENTER, name="Arch title")
+# columns: inputs | encoders | head | questions
+xi, wi = 12.75, 1.9
+xe, we = 15.15, 2.5
+xh, wh = 18.15, 2.0
+xq, wq = 20.65, 2.6
+ya, ha = 21.4, 2.3          # top row: vision tower, choice question
+yb, hb = 25.3, 2.6          # bottom row: language encoder, noul screen
+node(xi, ya + 0.35, wi, 1.6, ["Image"], F_IN, "Image")
+node(xi, yb + 0.5, wi, 1.6, ["Caption /", "context text"], F_IN, "Caption")
+node(xe, ya, we, ha, ["Vision tower", "FROZEN in", "both arms"], F_FROZEN, "Vision tower")
+node(xe, yb, we, hb, ["Language encoder", "full arm: trained", "LoRA arm: adapters"], F_TRAIN, "Language encoder")
+yh, hh = 23.55, 2.2
+node(xh, yh, wh, hh, ["Two-layer", "decision head"], F_TRAIN, "Decision head")
+node(xq, ya, wq, ha, ["Choice question", "probabilities over the pack's classes"], F_Q, "Choice question")
+node(xq, yb, wq, hb, ["Noul screen", "P(fake), binary"], F_Q, "Noul screen")
+# bottom row: arbitration -> verdict
+yr, hr = 28.75, 1.7
+node(14.3, yr, 6.0, hr, ["Arbitration: choice verdict headlines;", "disagreement labelled 'uncertain'"], F_ARB, "Arbitration")
+node(20.85, yr, 2.4, hr, ["Verdict"], F_ARB, "Verdict")
+# arrows, as in the figure
+arrow(xi + wi, ya + 1.15, xe, ya + 1.15)                         # image -> vision tower
+arrow(xi + wi, yb + 1.3, xe, yb + 1.3)                           # caption -> language encoder
+arrow(xe + we, ya + 1.15, xh, yh + 0.6)                          # vision -> head
+arrow(xe + we, yb + 1.3, xh, yh + hh - 0.6)                      # encoder -> head
+arrow(xh + wh, yh + 0.6, xq, ya + 1.15)                          # head -> choice
+arrow(xh + wh, yh + hh - 0.6, xq, yb + 1.3)                      # head -> noul
+arrow(xq + 0.35, ya + ha, 19.6, yr)                              # choice -> arbitration (passes left of the noul box)
+arrow(xq + wq / 2, yb + hb, 20.0, yr)                            # noul -> arbitration
+arrow(20.3, yr + hr / 2, 20.85, yr + hr / 2)                     # arbitration -> verdict
+text(AX0, yr + hr + 0.25, AWID, 1.3, [
+    [("201,161,347 parameters; 114,728,323 trained (encoder + head). Source metadata is never an input.", 24, False, GREY)],
+    [("Each verdict feeds our accounting: decided, held back right, risk.", 24, False, GREY)],
+], name="Arch note")
+
 
 # ---------- column 3 top: the claim (space above RESULTS & ANALYSIS)
 box(24.75, 6.35, 10.5, 5.5, fill=BLUE_DK, radius=0.3, name="Claim box")

@@ -75,3 +75,16 @@ different shape. Know where each is, so you can point:
 | Results and analysis | The proof column |
 | Conclusions | The rule sentence in the bottom band |
 | References | Missing: add one 24 pt line in the bottom band (3 or 4 names) and the full list behind the QR code |
+
+## Correction, 2026-12-02 (owner direction)
+
+The owner chose Template 02 and directed that the template is not to be
+changed. The earlier starter file, which removed the column outlines from the
+master and replaced the four-column body, is withdrawn and deleted.
+SARD_poster_template02.pptx replaces it: master, layout, theme, header, logos,
+column outlines, and every section heading and its position are kept as given
+(master and layout XML checked identical in content to the template). Content
+fills the template's own body placeholders in the template's text style; the
+grid sits at the top of column 2 and the claim at the top of column 3, in the
+space the template leaves above METHODOLOGY and RESULTS & ANALYSIS. The
+template's heading "DATASET PREPERATION / EDA" is left as given.

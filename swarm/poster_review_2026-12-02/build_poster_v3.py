@@ -128,7 +128,7 @@ GY = 13.1
 box(0.75, GY, 10.5, 3.3, fill=PANEL, radius=0.25, name="Guess card")
 text(1.05, GY + 0.15, 9.9, 3.0, [
     [("Before you read on: guess.", 34, True, BLUE_DK)],
-    [("We show you one image and its caption from the benchmark, on the phone or by the QR code.", 26, False, INK)],
+    [("Ask us to show you one image and its caption from the benchmark.", 26, False, INK)],
     [("Will LAYA decide, or say 'uncertain'?", 30, True, INK)],
 ], anchor=MSO_ANCHOR.MIDDLE, name="Guess text")
 
@@ -150,6 +150,8 @@ C1_DS = 27.5
 ds_head = [s for s in slide.shapes if (not s.is_placeholder) and s.has_text_frame and s.text_frame.text.startswith("DATASET")][0]
 ds = [s for s in slide.shapes if (not s.is_placeholder) and s.has_text_frame and s.text_frame.text.startswith("Type your text")][0]
 place(ds_head, C1_DS); place(ds, C1_DS + HB)
+for p_ in ds_head.text_frame.paragraphs:
+    for r_ in p_.runs: r_.text = r_.text.replace("PREPERATION", "PREPARATION")
 fill_ph(ds, [
     [B("Text, Harika Etikela: "), N("trained on WELFake (test n = 9,552); tested on FakeNewsNet (n = 426) and LIAR short claims.")],
     [B("Image, Ananya Ganni: "), N("CIFAKE (held-out n = 3,973) plus six GenImage generators, one held out at a time; sizes 32 to 224 px.")],
@@ -265,9 +267,9 @@ y = max(bottoms) - 0.05
 text(CX, y, CW, 0.45, [[("Filled dot: decided. Ring: held back. Blue: its label was right. Grey: wrong.", 24, False, GREY)]], align=PP_ALIGN.CENTER)
 y += 0.6
 cw3 = CW / 3
-for k, (v, cap) in enumerate([("63.7%", "decided (6,373 of 9,999)"), ("2,059", "of 6,129 right answers held back"), ("0.361", "error on decided [0.350, 0.373]")]):
+for k, (v, cap) in enumerate([("63.7%", "decided (6,373 of 9,999)"), ("2,059", "of 6,129 right answers held back"), ("0.361", "error on decided\n[0.350, 0.373]")]):
     text(CX + k * cw3, y, cw3 - 0.1, 1.0, [[(v, 60, True, BLUE_DK)]], align=PP_ALIGN.CENTER)
-    text(CX + k * cw3, y + 1.0, cw3 - 0.1, 0.8, [[(cap, 24, False, INK)]], align=PP_ALIGN.CENTER)
+    text(CX + k * cw3, y + 1.0, cw3 - 0.1, 0.8, [[(c_, 24, False, INK)] for c_ in cap.split("\n")], align=PP_ALIGN.CENTER)
 y += 1.95
 text(CX, y, CW, 1.0, [
     [("Count 'uncertain' as wrong: accuracy 0.407. Count it by its label: 0.613.", 26, False, INK)]], align=PP_ALIGN.CENTER)
@@ -337,8 +339,8 @@ fill_ph(ph[26], [
     [B("Next: "), N("the ranking fix and a frozen-feature probe are registered, not yet run.")],
 ])
 LY = 13.1
-box(36.75, LY, 10.5, 4.6, fill=PANEL, radius=0.2, name="Limits box")
-text(37.0, LY + 0.15, 10.0, 4.3, [
+box(36.75, LY, 10.5, 3.8, fill=PANEL, radius=0.2, name="Limits box")
+text(37.0, LY + 0.1, 10.0, 3.6, [
     [("Limits", 30, True, INK)],
     [("• MMD-Agent scores 0.615, above LAYA's 0.6020.", 26, False, INK)],
     [("• Test set scored once, now closed. Single training seed.", 26, False, INK)],
@@ -346,26 +348,36 @@ text(37.0, LY + 0.15, 10.0, 4.3, [
     [("• The 0.361 error is arithmetic; no target was registered.", 26, False, INK)],
     [("• The review's second human check is not yet done.", 26, False, INK)],
 ], anchor=MSO_ANCHOR.MIDDLE, name="Limits text")
-C4_REF = 18.9
+C4_REF = 17.55
 place(ph[27], C4_REF); place(ph[28], C4_REF + HB)
-fill_ph(ph[28], [[N(t, 24)] for t in [
-    "Chow, C. K. (1970). On optimum recognition error and reject tradeoff. IEEE Trans. Information Theory.",
-    "Geifman, Y., & El-Yaniv, R. (2017). Selective classification for deep neural networks. NeurIPS.",
-    "Liu, X., et al. (2024). MMFakeBench: A mixed-source multimodal misinformation detection benchmark for LVLMs.",
-    "Luo, G., Darrell, T., & Rohrbach, A. (2021). NewsCLIPpings: Automatic generation of out-of-context multimodal media.",
-    "Papadopoulos, S.-I., et al. (2023). VERITE: A robust benchmark for multimodal misinformation detection accounting for unimodal bias.",
-    "Singhal, S., et al. (2019). SpotFake. Wang, Y., et al. (2018). EANN.",
-    "[Add the text and image track references from the team paper.]"]])
-C4_ACK = 27.2
+fill_ph(ph[28], [[N(t, 20)] for t in [
+    "[1] C. K. Chow. On optimum recognition error and reject tradeoff. IEEE Trans. Inf. Theory, 1970.",
+    "[2] Y. Geifman, R. El-Yaniv. Selective classification for deep neural networks. NeurIPS, 2017.",
+    "[3] X. Liu et al. MMFakeBench: a mixed-source multimodal misinformation detection benchmark for LVLMs. 2024.",
+    "[4] G. Luo et al. NewsCLIPpings: automatic generation of out-of-context multimodal media. EMNLP, 2021.",
+    "[5] S.-I. Papadopoulos et al. VERITE: a robust benchmark for multimodal misinformation detection. IJMIR, 2024.",
+    "[6] P. K. Verma et al. WELFake: word embedding over linguistic features for fake news detection. IEEE TCSS, 2021.",
+    "[7] K. Shu et al. FakeNewsNet: a data repository for fake news research. Big Data, 2020.",
+    "[8] W. Y. Wang. LIAR: a benchmark dataset for fake news detection. ACL, 2017.",
+    "[9] V. Sanh et al. DistilBERT, a distilled version of BERT. arXiv:1910.01108, 2019.",
+    "[10] J. J. Bird, A. Lotfi. CIFAKE: image classification and explainable identification of AI-generated synthetic images. IEEE Access, 2024.",
+    "[11] M. Zhu et al. GenImage: a million-scale benchmark for detecting AI-generated images. NeurIPS D&B, 2023.",
+    "[12] K. He et al. Deep residual learning for image recognition. CVPR, 2016.  [13] A. Radford et al. CLIP. ICML, 2021.",
+    "[14] S. Singhal et al. SpotFake. BigMM, 2019.  [15] Y. Wang et al. EANN. KDD, 2018."]])
+for p_ in ph[28].text_frame.paragraphs:
+    p_.space_before = Pt(0); p_.space_after = Pt(5); p_.line_spacing = 1.0
+C4_ACK = 27.75
 place(ph[29], C4_ACK); place(ph[30], C4_ACK + HB)
 fill_ph(ph[30], [[N("Faculty Advisor: Dr. Krishna Bathula.")], [N("[AI-use disclosure: owner's wording.]", 24)]])
-QY = C4_ACK + HB + 1.9
-for k, lab in enumerate(["Try it live", "Paper and code"]):
-    qx = 37.4 + k * 5.0
-    box(qx, QY, 3.6, 3.6, fill=WHITE, line=INK, lw=2, radius=0.05, name=f"QR placeholder {k+1}")
-    text(qx, QY, 3.6, 3.6, [[("QR", 40, True, GREY)]], align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    text(qx - 0.3, QY + 3.65, 4.2, 0.5, [[(lab, 26, True, INK)]], align=PP_ALIGN.CENTER)
-
-print("col 2 ends", round(C2_END, 2), "| col 3 ends", round(C3_END, 2), "| QR labels end", round(QY + 4.15, 2))
+QY = C4_ACK + HB + 1.35
+import qrcode
+REPO_URL = "https://github.com/RafiulPaceProjects/PPT-MIDTERM"
+qimg = qrcode.make(REPO_URL, border=2, box_size=20)
+qf = tempfile.NamedTemporaryFile(suffix=".png", delete=False); qimg.save(qf.name)
+QS = 3.7; qx = 36.75 + (10.5 - QS) / 2
+slide.shapes.add_picture(qf.name, Inches(qx), Inches(QY), Inches(QS), Inches(QS)); os.unlink(qf.name)
+text(36.75, QY + QS + 0.05, 10.5, 0.5, [[("Paper, code and demo", 26, True, INK)]], align=PP_ALIGN.CENTER)
+text(36.75, QY + QS + 0.55, 10.5, 0.45, [[("github.com/RafiulPaceProjects/PPT-MIDTERM", 22, False, GREY)]], align=PP_ALIGN.CENTER)
+print("col 2 ends", round(C2_END, 2), "| col 3 ends", round(C3_END, 2), "| QR labels end", round(QY + QS + 1.0, 2))
 prs.save(OUT)
 print("saved", OUT)

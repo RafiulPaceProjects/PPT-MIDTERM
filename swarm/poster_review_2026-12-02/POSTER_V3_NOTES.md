@@ -42,3 +42,14 @@ caption only, as in the paper. Text and image cards were tightened to fit.
   (13.1 in) across columns 1, 2 and 4.
 - Column gaps evened; every column now ends between about 32.5 and 34.2 in,
   inside its frame.
+
+## Fix pass 2026-12-02 (print day)
+- References: the text and image track references were added from the team
+  paper's list (paper/three_track_paper.tex): WELFake, DistilBERT, CIFAKE,
+  GenImage, ResNet, CLIP. FakeNewsNet (Shu et al. 2020) and LIAR (Wang 2017)
+  are canonical citations, not re-verified in this pass.
+- One real QR code to the public repository replaces the two empty boxes; the
+  live demo is not deployed, so no QR points at it.
+- The guess card no longer promises a phone demo.
+- Heading spelling fixed on the slide: PREPARATION (template master untouched).
+- Still open: the AI-use disclosure line (owner's wording).

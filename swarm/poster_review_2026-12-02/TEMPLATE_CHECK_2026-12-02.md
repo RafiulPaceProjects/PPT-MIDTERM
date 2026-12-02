@@ -88,3 +88,13 @@ fills the template's own body placeholders in the template's text style; the
 grid sits at the top of column 2 and the claim at the top of column 3, in the
 space the template leaves above METHODOLOGY and RESULTS & ANALYSIS. The
 template's heading "DATASET PREPERATION / EDA" is left as given.
+
+## Update, 2026-12-02: the row table is back, inside the template
+
+The owner asked for the v2 row-table architecture. It now lives inside
+Template 02's RESULTS & ANALYSIS column: one header row with the four axis
+names, then one row per detector (its four axis cells, one marked orange),
+with that detector's proof directly under its row. The typical reviewed
+system appears as the same kind of row (dashed) under BACKGROUND / LITERATURE
+REVIEW. The reporting standard takes the open space at the top of column 2.
+Template master, layout, and theme are still unchanged in content.

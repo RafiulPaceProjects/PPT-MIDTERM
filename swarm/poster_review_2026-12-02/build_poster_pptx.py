@@ -121,81 +121,87 @@ for p in ds.text_frame.paragraphs:
     for r in p.runs:
         r.font.name = FONT
 
-# ---------- column 2 top: the four-axis grid (space above METHODOLOGY)
-GX, GY = 12.75, 6.3
-text(GX, GY, 10.5, 0.6, [[("Three detectors, three ways to fail", 30, True, INK)]], name="Grid title")
-LW, CW, G = 2.0, 2.71, 0.12
-tracks = ["Text", "Image", "LAYA"]
-for j, t in enumerate(tracks):
-    text(GX + LW + G + j * (CW + G), GY + 0.65, CW, 0.5, [[(t, 26, True, INK)]], align=PP_ALIGN.CENTER)
-grid = [
-    ("Evidence|kind", ["Article words", "Pixels only", "Image + caption"], 2, "Signal on|one benchmark"),
-    ("Decision|form", ["Score, then cut", "Score, then threshold", "Typed questions; may say 'uncertain'"], None, None),
-    ("Claim|form", ["Home accuracy", "Ranking (AUC)", "Macro-F1; risk on decided"], 0, "Confidence|did not travel"),
-    ("Transfer|kind", ["New source; short claims", "Outside source", "New source, same task"], 1, "Best size|reverses"),
-]
-RH, RG = 1.55, 0.1
-for i, (axis, cells, acc, tag) in enumerate(grid):
-    y = GY + 1.2 + i * (RH + RG)
-    box(GX, y, LW, RH, fill=PANEL, name=f"Axis {i+1}")
-    text(GX + 0.1, y, LW - 0.2, RH, [[(l, 26, True, INK)] for l in axis.split("|")], anchor=MSO_ANCHOR.MIDDLE)
-    for j, c in enumerate(cells):
-        x = GX + LW + G + j * (CW + G)
-        if j == acc:
-            box(x, y, CW, RH, fill=ACC_T, line=ACC, lw=6, name=f"Failure {tracks[j]}")
-            tl = tag.split("|")
-            paras = [[(c, 24, False, INK)], [("▲ " + tl[0], 24, True, INK)]] + [[(t2, 24, True, INK)] for t2 in tl[1:]]
-        else:
-            box(x, y, CW, RH, fill=WHITE, line=LINE, lw=1.5)
-            paras = [[(c, 24, False, INK)]]
-        text(x + 0.08, y, CW - 0.16, RH, paras, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+# ---------- column 1 extra: the typical reviewed system, as one row on the same four axes
+TY = 22.7
+text(0.75, TY, 10.5, 0.55, [[("A typical reviewed system, on the same four axes", 26, True, INK)]])
+tw = (10.5 - 3 * 0.12) / 4
+for j, (ax, v) in enumerate([("Evidence", "Image + caption"), ("Decision", "Direct label"),
+                              ("Claim", "Accuracy at home"), ("Transfer", "None tested")]):
+    x = 0.75 + j * (tw + 0.12)
+    b = box(x, TY + 0.65, tw, 1.75, fill=WHITE, line=LINE, lw=1.5, name=f"Typical {ax}")
+    b.line.dash_style = MSO_LINE_DASH_STYLE.DASH
+    text(x + 0.05, TY + 0.65, tw - 0.1, 1.75, [[(ax, 24, True, GREY)], [(v, 24, False, INK)]],
+         align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
-# ---------- column 2: METHODOLOGY body + LAYA flow + the standard
+# ---------- column 2 top: our standard (space above METHODOLOGY)
+box(12.75, 6.3, 10.5, 7.3, fill=WHITE, line=BLUE_DK, lw=4, name="Standard box")
+text(13.05, 6.45, 9.9, 7.0, [
+    [("Our standard for detectors that can say 'uncertain'", 36, True, BLUE_DK)],
+    [("Print all three numbers, side by side:", 30, False, INK)],
+    [("1. Decided fraction: ", 30, True, INK), ("the share of items it answered.", 30, False, INK)],
+    [("2. Held back right: ", 30, True, INK), ("correct labels it withheld as 'uncertain'.", 30, False, INK)],
+    [("3. Delivered risk: ", 30, True, INK), ("error on the decided items, with a paired interval.", 30, False, INK)],
+    [("Applied to LAYA: the last row of Results.", 28, False, GREY)],
+], anchor=MSO_ANCHOR.MIDDLE, name="Standard text")
+
+# ---------- column 2: METHODOLOGY body + LAYA flow
 fill_ph(ph[21], [
     [B("Text: "), N("TF-IDF with a linear SVM, and DistilBERT; an equal-weight ensemble averages their probabilities and cuts at 0.5.")],
     [B("Image: "), N("ResNet18 baseline; a fusion of frozen CLIP ViT-B/16 and DINOv2-small features with a 42-feature frequency and noise block, trained leave-one-generator-out.")],
     [B("LAYA: "), N("a small vision-language model answers two typed questions in one pass: which label, and how likely fake. When they disagree, the item is recorded as 'uncertain'.")],
     [B("Rules: "), N("the test set was scored once; differences are decided only when a paired resampling interval excludes zero.")],
 ])
-FY = 21.8
+FY = 22.3
 text(12.75, FY, 10.5, 0.55, [[("How LAYA handles one item", 28, True, INK)]])
 steps = ["Intake", "Route", "Pair only\nor retrieve", "Judge", "Arbitrate", "Done"]
-bw, bh, gx = 3.2, 1.3, 0.45
+bw, bh, gx = 3.2, 1.6, 0.45
 for k, s in enumerate(steps):
     r, c = divmod(k, 3)
-    x = 12.75 + c * (bw + gx); y = FY + 0.7 + r * (bh + 0.45)
-    b = box(x, y, bw, bh, fill=BLUE_DK if s == "Arbitrate" else PANEL, line=None, radius=0.3)
-    text(x, y, bw, bh, [[(l, 24, True, WHITE if s == "Arbitrate" else INK)] for l in s.split("\n")],
+    x = 12.75 + c * (bw + gx); y = FY + 0.8 + r * (bh + 0.6)
+    box(x, y, bw, bh, fill=BLUE_DK if s == "Arbitrate" else PANEL, line=None, radius=0.3)
+    text(x, y, bw, bh, [[(l, 26, True, WHITE if s == "Arbitrate" else INK)] for l in s.split("\n")],
          align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     if c < 2:
         a = slide.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(x + bw + 0.07), Inches(y + bh / 2 - 0.16), Inches(gx - 0.14), Inches(0.32))
         a.fill.solid(); a.fill.fore_color.rgb = rgb(LINE); a.line.fill.background()
-text(12.75, FY + 3.85, 10.5, 0.5, [[("Arbitrate: if the two answers disagree, say 'uncertain'.", 24, False, GREY)]])
-SY = 27.4
-box(12.75, SY, 10.5, 3.2, fill=WHITE, line=BLUE_DK, lw=3, name="Standard box")
-text(13.0, SY + 0.2, 10.0, 4.0, [
-    [("Our standard: print all three, side by side", 30, True, BLUE_DK)],
-    [("Decided fraction: ", 26, True, INK), ("the share of items it answered.", 26, False, INK)],
-    [("Held back right: ", 26, True, INK), ("correct labels it withheld as 'uncertain'.", 26, False, INK)],
-    [("Delivered risk: ", 26, True, INK), ("error on the decided items, with a paired interval.", 26, False, INK)],
-    [("Applied to LAYA, it is the bar in Results.", 26, False, GREY)],
-], name="Standard text")
+text(12.75, FY + 5.1, 10.5, 1.0, [[("Arbitrate: if the two answers disagree, the item is recorded as 'uncertain', and counted as such.", 26, False, GREY)]])
 
 # ---------- column 3 top: the claim (space above RESULTS & ANALYSIS)
 box(24.75, 6.35, 10.5, 5.5, fill=BLUE_DK, radius=0.3, name="Claim box")
 text(25.05, 6.35, 9.9, 5.5, [[("A misinformation score is only as strong as the axis it does not report.", 54, True, WHITE)]],
      align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, name="Claim")
 
-# ---------- column 3: RESULTS & ANALYSIS
-fill_ph(ph[23], [[N("Each detector at home and away. Orange marks the read that failed.")]])
+# ---------- column 3: RESULTS & ANALYSIS as the row table (architecture v2)
+fill_ph(ph[23], [[N("One row per detector: its four axes, then its proof. Orange marks where it broke.")]])
 CX, CWID = 24.75, 10.5
+LBW, AG = 1.0, 0.08
+AW = (CWID - LBW - 4 * AG) / 4
+axx = lambda j: CX + LBW + AG + j * (AW + AG)
+HY = 14.3
+for j, a in enumerate(["Evidence", "Decision", "Claim", "Transfer"]):
+    text(axx(j), HY, AW, 0.5, [[(a, 24, True, GREY)]], align=PP_ALIGN.CENTER, name=f"Header {a}")
 
-# text track
-y = 14.3
-text(CX, y, CWID, 0.95, [[("Text: 99.5% on its own data; at or below the majority line abroad", 28, True, INK)]])
+def strip(y, name, cells, acc, tag, h):
+    box(CX, y, LBW, h, fill=PANEL, name=f"{name} label")
+    text(CX + 0.02, y, LBW - 0.04, h, [[(name, 24, True, INK)]], align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    for j, c in enumerate(cells):
+        x = axx(j)
+        if j == acc:
+            box(x, y, AW, h, fill=ACC_T, line=ACC, lw=6, name=f"{name} failure")
+            tl = tag.split("|")
+            paras = [[(l, 24, False, INK)] for l in c.split("|")] + [[("▲ " + tl[0], 24, True, INK)]] + [[(t2, 24, True, INK)] for t2 in tl[1:]]
+        else:
+            box(x, y, AW, h, fill=WHITE, line=LINE, lw=1.5, name=f"{name} cell {j+1}")
+            paras = [[(l, 24, False, INK)] for l in c.split("|")]
+        text(x + 0.05, y, AW - 0.1, h, paras, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+
+# row 1: text
+y = HY + 0.6
+strip(y, "Text", ["Article|words", "Score,|then cut", "Home|accuracy", "New source;|short claims"], 2, "Confidence|did not travel", 1.75)
+text(CX, y + 1.85, CWID, 0.55, [[("99.5% at home; at or below the majority line abroad", 28, True, INK)]])
 cd = CategoryChartData(); cd.categories = ["LIAR", "FakeNewsNet", "WELFake"]
 cd.add_series("Ensemble accuracy (%)", (51.0, 56.1, 99.5)); cd.add_series("Majority line (%)", (55.9, 57.5, 54.6))
-gf = slide.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(CX), Inches(y + 0.95), Inches(CWID), Inches(4.0), cd)
+gf = slide.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(CX), Inches(y + 2.4), Inches(CWID), Inches(3.5), cd)
 ch = gf.chart; style_chart(ch); pl = ch.plots[0]; pl.gap_width = 45; pl.overlap = -5
 pl.has_data_labels = True; dl = pl.data_labels; dl.number_format = '0.0'; dl.number_format_is_linked = False
 dl.position = XL_LABEL_POSITION.OUTSIDE_END; dl.font.size = Pt(24)
@@ -206,15 +212,16 @@ for i, col in enumerate([ACC, "6E6E6E", BLUE_DK]):
 sj.format.fill.solid(); sj.format.fill.fore_color.rgb = rgb("CFCFCF")
 ch.value_axis.minimum_scale = 0; ch.value_axis.maximum_scale = 118; ch.value_axis.visible = False
 ch.value_axis.has_major_gridlines = False; ch.category_axis.tick_labels.font.size = Pt(24)
-text(CX, y + 5.0, CWID, 0.9, [[("Calibration error: 0.005 to 0.018 at home, 0.23 to 0.43 abroad.", 24, False, GREY)]])
+text(CX, y + 5.9, CWID, 0.5, [[("Calibration error: 0.005 to 0.018 at home, 0.23 to 0.43 abroad.", 24, True, ACC)]])
 
-# image track
-y = 20.95
-text(CX, y, CWID, 0.95, [[("Image: the best size inside the benchmark is the worst outside it", 28, True, INK)]])
+# row 2: image
+y = HY + 0.6 + 6.5
+strip(y, "Image", ["Pixels|only", "Score, then|threshold", "Ranking|(AUC)", "Outside|source"], 3, "Best size|reverses", 1.75)
+text(CX, y + 1.85, CWID, 0.55, [[("The best size inside the benchmark is the worst outside it", 28, True, INK)]])
 cd = CategoryChartData(); cd.categories = ["32 px", "224 px"]
 cd.add_series("Held-out generators", (0.693, 0.886)); cd.add_series("CIFAKE test (outside)", (0.818, 0.427))
 cd.add_series("Chance", (0.5, 0.5))
-gf = slide.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Inches(CX), Inches(y + 0.95), Inches(CWID), Inches(4.3), cd)
+gf = slide.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Inches(CX), Inches(y + 2.4), Inches(CWID), Inches(4.0), cd)
 ch = gf.chart; style_chart(ch)
 for s, col, show in zip(ch.plots[0].series, [BLUE, ACC, "8C8C8C"], [True, True, False]):
     s.smooth = False; s.format.line.color.rgb = rgb(col); s.format.line.width = Pt(4.5 if show else 2)
@@ -232,31 +239,31 @@ va = ch.value_axis; va.minimum_scale = 0.3; va.maximum_scale = 1.0; va.major_uni
 va.tick_labels.font.size = Pt(24); va.tick_labels.number_format = '0.0'; va.tick_labels.number_format_is_linked = False
 ch.category_axis.tick_labels.font.size = Pt(24)
 
-# LAYA
-y = 26.65
-text(CX, y, CWID, 0.55, [[("LAYA: counting 'uncertain' changes the story", 28, True, INK)]])
-text(CX, y + 0.6, CWID, 0.9, [[("MMFakeBench test, n = 9,999, scored once. Forced to choose: macro-F1 0.6020 (baseline 0.2037).", 24, False, GREY)]])
+# row 3: LAYA
+y = HY + 0.6 + 2 * 6.5
+strip(y, "LAYA", ["Image +|caption", "Typed questions;|may say|'uncertain'", "Macro-F1;|risk on|decided", "New source,|same task"], 0, "Signal|only on|MMFakeBench", 2.4)
+text(CX, y + 2.5, CWID, 0.55, [[("Ranking AUC 0.84 on MMFakeBench; 0.47 to 0.54 on the other two", 26, True, ACC)]])
+text(CX, y + 3.05, CWID, 0.5, [[("Counting 'uncertain' on the MMFakeBench test (n = 9,999, scored once):", 24, False, GREY)]])
 cd = CategoryChartData(); cd.categories = ["Items"]
 segs = [("Decided, right: 4,070", 4070, BLUE_DK), ("Decided, wrong: 2,303", 2303, "6E6E6E"),
         ("Held back, right: 2,059", 2059, BLUE_LT), ("Held back, wrong: 1,567", 1567, "D9D9D9")]
 for nm, v, _ in segs: cd.add_series(nm, (v,))
-gf = slide.shapes.add_chart(XL_CHART_TYPE.BAR_STACKED_100, Inches(CX), Inches(y + 1.45), Inches(CWID), Inches(2.4), cd)
-ch = gf.chart; style_chart(ch); ch.plots[0].gap_width = 25; ch.plots[0].overlap = 100
+gf = slide.shapes.add_chart(XL_CHART_TYPE.BAR_STACKED_100, Inches(CX), Inches(y + 3.5), Inches(CWID), Inches(1.8), cd)
+ch = gf.chart; style_chart(ch); ch.plots[0].gap_width = 20; ch.plots[0].overlap = 100
 for s, (nm, v, col) in zip(ch.plots[0].series, segs):
     s.format.fill.solid(); s.format.fill.fore_color.rgb = rgb(col)
 ch.value_axis.visible = False; ch.value_axis.has_major_gridlines = False; ch.category_axis.visible = False
 cw = CWID / 3
-for k, (v, cap) in enumerate([("63.7%", "decided"), ("2,059", "right, held back"), ("0.361", "error on decided [0.350, 0.373]")]):
-    text(CX + k * cw, y + 3.9, cw - 0.1, 0.85, [[(v, 48, True, INK)]])
-    text(CX + k * cw, y + 4.75, cw - 0.1, 0.9, [[(cap, 24, False, GREY)]])
-text(CX, y + 5.6, CWID, 0.6, [[("Ranking AUC 0.84 on MMFakeBench; 0.47 to 0.54 on the other two.", 24, True, INK)]])
+for k, (v, cap) in enumerate([("63.7%", "decided"), ("2,059", "right, held back"), ("0.361", "risk [0.350, 0.373]")]):
+    text(CX + k * cw, y + 5.3, cw - 0.1, 0.75, [[(v, 44, True, INK)]])
+    text(CX + k * cw, y + 6.0, cw - 0.1, 0.5, [[(cap, 24, False, GREY)]])
 
 # ---------- column 4
 fill_ph(ph[26], [
     [B("Print the row beside the number: evidence kind, decision form, claim form, transfer kind.", None, BLUE_DK)],
     [N("Each track failed on a different axis, so no single fix repairs all three.")],
     [N("Our best-looking LAYA gain (+0.2467) was flat once 'uncertain' answers were counted (0.5133 vs 0.5167).")],
-    [B("Limits: "), N("MMD-Agent's 0.615 is above LAYA's 0.6020; two outside image sources only; the 0.361 risk is arithmetic, as no target was registered.")],
+    [B("Limits: "), N("forced to choose, LAYA scores macro-F1 0.6020 (baseline 0.2037), below MMD-Agent's 0.615; two outside image sources only; the 0.361 risk is arithmetic, as no target was registered.")],
     [B("Next: "), N("the ranking fix and a frozen-feature probe are registered, not yet run; seed variance on validation only.")],
 ])
 fill_ph(ph[28], [

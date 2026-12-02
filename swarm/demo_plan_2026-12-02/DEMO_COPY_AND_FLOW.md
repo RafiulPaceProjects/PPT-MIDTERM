@@ -3,8 +3,7 @@
 # DEMO_DESIGN_PLAN.md (screens S0 to S5).
 # Every number below is from the record. Placeholders in [brackets] are
 # values the build fills from the stored files; never type them by hand.
-# No em dashes. Paired resampling is the interval method; the word
-# "bootstrap" is not used.
+# No em dashes. Intervals are from paired resampling.
 
 ---
 

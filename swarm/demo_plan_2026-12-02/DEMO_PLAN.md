@@ -13,21 +13,46 @@ an input, see its score, and see the four-axis row printed beside it. For
 LAYA, they should watch the decision being made, stage by stage, and see an
 "uncertain" answer counted instead of hidden.
 
-## 2. What exists today (from the record; live check pending)
+## 2. What exists today (checked live on the Hub, 2026-12-02)
+
+Checked through the Hugging Face connector, signed in as RafiulHaiderbro.
 
 | Piece | Where | State |
 |---|---|---|
-| LAYA base model | `thaitea/laya-vision` @ `f2fe3c12` | Public (per record) |
-| LAYA fine-tuned, MMFakeBench | `RafiulHaiderbro/laya-vision-fullft-mmfakebench` | Public since 2026-11-23 (per record) |
-| LAYA fine-tuned, NewsCLIPpings | `RafiulHaiderbro/laya-vision-fullft-newsclippings` | Public since 2026-11-23 (per record) |
-| Demo Space v1 | `RafiulHaiderbro/laya-misinfo-demo` | Public, serving the two LAYA packs before/after, T = 1.0 (per record, last modified 2026-11-23) |
-| Space source | `finals/code/space_app.py`, `space_requirements.txt`, `space_README.md` | In repo; audited ready on 2026-11-22 |
-| Text track weights (SVM, DistilBERT) | Harika | **Not in the repo. Needed.** |
-| Image track weights (ResNet18, fusion heads per size) | Ananya | **Not in the repo. Needed.** |
-| Stored prediction files (52,135 rows, 53 files) | `swarm/provenance/PATH_MANIFEST.md` | In the record; source for the accounting tab |
+| LAYA base model | `thaitea/laya-vision` | Public, 201.2M params, fine-tuned from `HuggingFaceTB/SmolVLM-256M-Instruct`. **License CC BY-NC-SA 4.0** (non-commercial, share-alike) |
+| LAYA fine-tuned, MMFakeBench | `RafiulHaiderbro/laya-vision-fullft-mmfakebench` | Public, 201.2M, `model.safetensors` 805 MB plus `backbone/`, `processor/`, `calibration.json`, `vlm_agent_config.json`. Card says **Apache-2.0** |
+| LAYA fine-tuned, NewsCLIPpings | `RafiulHaiderbro/laya-vision-fullft-newsclippings` | Public, 201.2M. Card says **Apache-2.0** |
+| Demo Space v1 | `RafiulHaiderbro/laya-misinfo-demo` | Public, Gradio, last updated 2026-11-23. Files: `app.py`, `requirements.txt`, `README.md`, `results.json`, `examples/` |
+| Older private Space | `RafiulHaiderbro/laya-fake-detection` | Private, 2026-11-17 |
+| Space source | `finals/code/space_app.py` and friends | In repo |
+| Text track weights (SVM, DistilBERT) | Harika | **Not on the Hub account and not in the repo. Needed.** |
+| Image track weights (ResNet18, fusion heads per size) | Ananya | **Not on the Hub account and not in the repo. Needed.** |
+| Stored prediction files (52,135 rows, 53 files) | `swarm/provenance/PATH_MANIFEST.md` | Source for the accounting tab |
 
-Live check blocked in this session: huggingface.co is not reachable from here.
-The first build step re-verifies every row above against the Hub.
+### Fix the live v1 Space before the poster points people to it
+
+The v1 Space is public now, and the poster QR may send visitors there.
+Three problems found in its published files:
+
+1. **It shows a retired number as a result.** `results.json` prints
+   "MMFakeBench val macro-F1, after: 0.7571". That read is on the full
+   validation split, which includes the 490 training items; the record
+   retired the matching AUC (0.9302) as a held-out read for exactly this
+   reason, and `swarm/mistakes.md` flags 0.7571 as untraceable to a stored
+   artifact. Remove that row or replace it with the clean confirmation read.
+   Cheapest fix: edit `results.json` on the Space (one file).
+2. **The fine-tuned model cards say Apache-2.0, but the base model is
+   CC BY-NC-SA 4.0.** A share-alike licence normally carries over to
+   fine-tuned versions. Set both fine-tuned cards to CC BY-NC-SA 4.0 unless
+   you have reason to believe otherwise. This is a licence-labelling point,
+   not legal advice; the demo itself is non-commercial and academic.
+3. **Example images to re-check.** The NewsCLIPpings examples are VisualNews
+   images (`newsclippings:train:*`), which come under VisualNews access
+   terms; confirm public display is allowed or swap them. The four
+   MMFakeBench examples are `val:0, 300, 600, 702`, all predicted correctly
+   by the winner; confirm none is one of the 490 training items (the
+   training set was carved from the validation split), or the examples
+   show the model on data it trained on.
 
 ## 3. The app: one Space, five tabs
 
@@ -148,7 +173,7 @@ Warm the Space before the poster session. A paid GPU is not needed.
 
 | Step | What | Depends on | Effort |
 |---|---|---|---|
-| 0 | Re-verify the Hub repos and that the v1 Space boots and serves both packs | Network access to huggingface.co from the build session | 0.5 day |
+| 0 | Fix the three v1 problems above; confirm the v1 Space boots and serves both packs | Owner's go-ahead (it is a public change) | 0.5 day |
 | 1 | Tab 4: LAYA step by step, on top of v1 (live stage display, filled-in arbitration rule, gate trigger, session tally) | Step 0 | 1.5 days |
 | 2 | Tab 5: accounting JSON built from stored files, then the page | Record files in repo | 1 day |
 | 3 | Tab 1 and the ontology rows on every tab | None | 0.5 day |
@@ -186,9 +211,10 @@ demo; a retrained model is not their model.
 
 ## 9. What the build session will need
 
-- Network access to huggingface.co (blocked in this session; requested at
-  build time).
-- A Hugging Face write token, entered through the secure credential form,
-  never pasted into chat.
+- Write access to the Space and model repos. The Hugging Face connector in
+  this session is signed in as RafiulHaiderbro; writes still need your
+  explicit go-ahead each time, because they change public pages. Direct
+  network access to huggingface.co from the build machine (for test builds)
+  is blocked in this session and would be requested at build time.
 - The teammates' files, added to the repo or uploaded to a private Hub
   repo the Space can read.

@@ -101,6 +101,7 @@ set_header(150, "Seidenberg School of Computer Science & Information Systems, Pa
 
 # ---------- column 1
 fill_ph(ph[10], [
+    [B("A misinformation score is only as strong as the axis it does not report.", 36, BLUE_DK)],
     [N("We built three misinformation detectors: one reads article text, one reads images, and one, LAYA, reads an image and its caption together. Each scored well on its own data and failed somewhere else, and each failed in a different place.")],
     [N("We describe every detector on four axes: what evidence it may look at, how it decides, what its number claims, and how far from its training data it was tested. On these axes the three failures do not overlap.")],
     [N("Our new part is a reporting standard for detectors that can answer 'uncertain': print the decided fraction, the correct answers held back, and the error on decided items, side by side.")],
@@ -133,17 +134,6 @@ for j, (ax, v) in enumerate([("Evidence", "Image + caption"), ("Decision", "Dire
     text(x + 0.05, TY + 0.65, tw - 0.1, 1.75, [[(ax, 24, True, GREY)], [(v, 24, False, INK)]],
          align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
-# ---------- column 2 top: our standard (space above METHODOLOGY)
-box(12.75, 6.3, 10.5, 7.3, fill=WHITE, line=BLUE_DK, lw=4, name="Standard box")
-text(13.05, 6.45, 9.9, 7.0, [
-    [("Our standard for detectors that can say 'uncertain'", 36, True, BLUE_DK)],
-    [("Print all three numbers, side by side:", 30, False, INK)],
-    [("1. Decided fraction: ", 30, True, INK), ("the share of items it answered.", 30, False, INK)],
-    [("2. Held back right: ", 30, True, INK), ("correct labels it withheld as 'uncertain'.", 30, False, INK)],
-    [("3. Delivered risk: ", 30, True, INK), ("error on the decided items, with a paired interval.", 30, False, INK)],
-    [("Applied to LAYA: the last row of Results.", 28, False, GREY)],
-], anchor=MSO_ANCHOR.MIDDLE, name="Standard text")
-
 # ---------- column 2: METHODOLOGY body + LAYA flow
 fill_ph(ph[21], [
     [B("Text: "), N("TF-IDF with a linear SVM, and DistilBERT; an equal-weight ensemble averages their probabilities and cuts at 0.5.")],
@@ -151,6 +141,17 @@ fill_ph(ph[21], [
     [B("LAYA: "), N("a 201M-parameter typed-decision vision-language model, fine-tuned on 490 MMFakeBench development items; the winner trains the language encoder and head (soft-ce, 735 steps).")],
     [B("Rules: "), N("the test set was scored once; differences are decided only when a paired resampling interval excludes zero.")],
 ])
+
+# ---------- inside METHODOLOGY: our standard (compact)
+SY = 20.3
+box(12.75, SY, 10.5, 2.75, fill=WHITE, line=BLUE_DK, lw=4, name="Standard box")
+text(13.0, SY + 0.1, 10.0, 2.55, [
+    [("Our standard for detectors that can say 'uncertain'", 28, True, BLUE_DK)],
+    [("1. Decided fraction: ", 24, True, INK), ("the share of items it answered.", 24, False, INK)],
+    [("2. Held back right: ", 24, True, INK), ("correct labels withheld as 'uncertain'.", 24, False, INK)],
+    [("3. Delivered risk: ", 24, True, INK), ("error on decided items, paired interval.", 24, False, INK)],
+], anchor=MSO_ANCHOR.MIDDLE, name="Standard text")
+
 # LAYA architecture: a faithful poster-scale redraw of the paper's fig_arch
 # (finals/paper/versions/v0.3.0/figures/fig_arch.pdf): same boxes, labels, colours, arrows.
 from pptx.enum.shapes import MSO_CONNECTOR
@@ -174,32 +175,30 @@ AX0, AWID = 12.75, 10.5
 # section heading in the template's own heading style: theme heading font, 40 pt, bold,
 # centred, accent5 at 50% luminance (as the template's METHODOLOGY heading)
 from pptx.enum.dml import MSO_THEME_COLOR
-hd = slide.shapes.add_textbox(Inches(12.53), Inches(20.3), Inches(10.99), Inches(0.85))
+hd = slide.shapes.add_textbox(Inches(12.53), Inches(23.2), Inches(10.99), Inches(0.85))
 hd.name = "ARCHITECTURE heading"
 htf = hd.text_frame; htf.word_wrap = True; htf.vertical_anchor = MSO_ANCHOR.MIDDLE
 hp = htf.paragraphs[0]; hp.alignment = PP_ALIGN.CENTER
 hr_ = hp.add_run(); hr_.text = "ARCHITECTURE"
 hr_.font.size = Pt(40); hr_.font.bold = True; hr_.font.name = "+mj-lt"
 hr_.font.color.theme_color = MSO_THEME_COLOR.ACCENT_5; hr_.font.color.brightness = -0.5
-text(AX0, 21.2, AWID, 0.6, [[("LAYA-Vision: one forward pass, two typed questions", 28, True, INK)]],
-     align=PP_ALIGN.CENTER, name="Arch title")
 # columns: inputs | encoders | head | questions
 xi, wi = 12.75, 1.9
 xe, we = 15.15, 2.5
 xh, wh = 18.15, 2.0
 xq, wq = 20.65, 2.6
-ya, ha = 22.35, 2.3          # top row: vision tower, choice question
-yb, hb = 26.25, 2.6          # bottom row: language encoder, noul screen
+ya, ha = 24.25, 2.1          # top row: vision tower, choice question
+yb, hb = 27.75, 2.5          # bottom row: language encoder, noul screen
 node(xi, ya + 0.35, wi, 1.6, ["Image"], F_IN, "Image")
 node(xi, yb + 0.5, wi, 1.6, ["Caption /", "context text"], F_IN, "Caption")
 node(xe, ya, we, ha, ["Vision tower", "FROZEN in", "both arms"], F_FROZEN, "Vision tower")
 node(xe, yb, we, hb, ["Language encoder", "full arm: trained", "LoRA arm: adapters"], F_TRAIN, "Language encoder")
-yh, hh = 24.5, 2.2
+yh, hh = 26.1, 2.0
 node(xh, yh, wh, hh, ["Two-layer", "decision head"], F_TRAIN, "Decision head")
 node(xq, ya, wq, ha, ["Choice question", "probabilities over the pack's classes"], F_Q, "Choice question")
 node(xq, yb, wq, hb, ["Noul screen", "P(fake), binary"], F_Q, "Noul screen")
 # bottom row: arbitration -> verdict
-yr, hr = 29.7, 1.7
+yr, hr = 31.0, 1.5
 node(14.3, yr, 6.0, hr, ["Arbitration: choice verdict headlines;", "disagreement labelled 'uncertain'"], F_ARB, "Arbitration")
 node(20.85, yr, 2.4, hr, ["Verdict"], F_ARB, "Verdict")
 # arrows, as in the figure
@@ -212,16 +211,8 @@ arrow(xh + wh, yh + hh - 0.6, xq, yb + 1.3)                      # head -> noul
 arrow(xq + 0.35, ya + ha, 19.6, yr)                              # choice -> arbitration (passes left of the noul box)
 arrow(xq + wq / 2, yb + hb, 20.0, yr)                            # noul -> arbitration
 arrow(20.3, yr + hr / 2, 20.85, yr + hr / 2)                     # arbitration -> verdict
-text(AX0, yr + hr + 0.25, AWID, 1.3, [
-    [("201,161,347 parameters; 114,728,323 trained (encoder + head). Source metadata is never an input.", 24, False, GREY)],
-    [("Each verdict feeds our accounting: decided, held back right, risk.", 24, False, GREY)],
-], name="Arch note")
 
 
-# ---------- column 3 top: the claim (space above RESULTS & ANALYSIS)
-box(24.75, 6.35, 10.5, 5.5, fill=BLUE_DK, radius=0.3, name="Claim box")
-text(25.05, 6.35, 9.9, 5.5, [[("A misinformation score is only as strong as the axis it does not report.", 54, True, WHITE)]],
-     align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, name="Claim")
 
 # ---------- column 3: RESULTS & ANALYSIS as the row table (architecture v2)
 fill_ph(ph[23], [[N("One row per detector: its four axes, then its proof. Orange marks where it broke.")]])

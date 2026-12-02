@@ -29,6 +29,21 @@ Checked through the Hugging Face connector, signed in as RafiulHaiderbro.
 | Image track weights (ResNet18, fusion heads per size) | Ananya | **Not on the Hub account and not in the repo. Needed.** |
 | Stored prediction files (52,135 rows, 53 files) | `swarm/provenance/PATH_MANIFEST.md` | Source for the accounting tab |
 
+### Account and runtime check (2026-12-02, through the connector)
+
+- Account RafiulHaiderbro is **PRO**. That makes ZeroGPU Spaces available
+  (a shared GPU attached per request, included with PRO), so LAYA runs can
+  take about a second instead of several on CPU. Plan stays CPU-first; use
+  ZeroGPU if CPU timing is too slow at the smoke test.
+- The v1 Space **returned HTTP 503** when called: it is asleep or its build
+  failed. Open the Space page to wake it and read the build log before
+  trusting the poster QR.
+- The connector's permissions are read-repos, contribute-repos, jobs, and
+  inference-api, and its tools can read repos and call Spaces. None of its
+  tools writes files or changes Space settings, so the fixes below are made
+  either by the owner in the Hub web editor, or from a build session given a
+  write token and network access to huggingface.co.
+
 ### Fix the live v1 Space before the poster points people to it
 
 The v1 Space is public now, and the poster QR may send visitors there.

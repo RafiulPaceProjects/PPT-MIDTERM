@@ -115,7 +115,7 @@ def heading(x, y, label, name):
 
 # ---------- header ----------
 set_header(153, "Multimodal Misinformation Detection: What Does Each Kind of Evidence Tell Us?", 56)
-set_header(151, "[CONFIRM AUTHORS] Ananya Ganni, Harika Etikela, Rafiul Haider, and Faculty Advisor Dr. Krishna Bathula", 40)
+set_header(151, "Ananya Ganni, Harika Etikela, Rafiul Haider, and Faculty Advisor Dr. Krishna Bathula", 40)
 set_header(150, "Seidenberg School of Computer Science & Information Systems, Pace University", 40)
 
 # ======================= column 1: claim, guess, review, data =======================

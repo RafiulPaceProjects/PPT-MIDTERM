@@ -22,7 +22,7 @@ Decisions kept:
 - **Limits in their own box** in column 4.
 
 ## Owner items still open (placeholders on the poster)
-- [CONFIRM AUTHORS] in the header.
+- Authors confirmed by the owner 2026-12-02; placeholder removed.
 - Text and image track references from the team paper.
 - AI-use disclosure wording.
 - Two QR codes (live demo, paper and code).

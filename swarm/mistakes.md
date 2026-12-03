@@ -554,6 +554,13 @@ Source for every entry below: swarm/consult/REVIEW_FINDINGS_2026-11-29.md.
 - Solution: the original strings are recoverable from git history (commit before d2a00db); no further in-place edits.
 - Status: closed by disclosure; recorded here.
 
+## 2026-12-03: LLaVA-1.6-34B validation score printed as a test score
+
+- What happened: the short paper's Protocol A table (finals/paper/versions/short-v1.0.x) and poster v3 listed LLaVA-1.6-34B standard prompting at 25.7 macro-F1 on the official MMFakeBench test. 25.7 is its VALIDATION macro-F1; its TEST macro-F1 is 25.4 (benchmark paper Table 2 as copied in finals/results/competitors_mmfakebench.md; the verified-number registry also tags 25.7 as validation).
+- Why: the comparison table took the first column of the source row.
+- Solution: poster v3 now prints 0.254 (commit with this entry); the all-in-one notebook loads 25.4 from competitors_mmfakebench.md and asserts it. The short paper's table is not edited here; its fix is owed in the paper source. LAYA's standing does not change (still second, above every verified system except MMD-Agent).
+- Status: open for the short paper only.
+
 ## How this log is kept
 
 Every new issue in a run gets an entry in this file the same day,

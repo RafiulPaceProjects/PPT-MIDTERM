@@ -63,3 +63,7 @@ caption only, as in the paper. Text and image cards were tightened to fit.
   orange with "failed here"; no boxed chips, no triangles.
 - Orange sentences in regular weight; the typical-system row uses solid hairlines.
 - Not changed: uppercase section headings (they are Template 02's).
+
+## Correction 2026-12-03
+LLaVA-1.6-34B standard on the official test is 0.254, not 0.257 (0.257 was its
+validation score). The ladder now prints 0.254. Logged in swarm/mistakes.md.

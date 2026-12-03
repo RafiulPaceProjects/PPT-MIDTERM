@@ -216,7 +216,7 @@ LAD = [("MMD-Agent (GPT-4V + tools)", 61.5, "0.615", "B8B8B8"),
        ("LAYA-Vision, ours (201M)", 60.20, "0.602", BLUE_DK),
        ("SCPO", 57.3, "0.573", "B8B8B8"),
        ("GPT-4V, standard", 48.8, "0.488", "B8B8B8"),
-       ("LLaVA-1.6-34B, standard", 25.7, "0.257", "B8B8B8"),
+       ("LLaVA-1.6-34B, standard", 25.4, "0.254", "B8B8B8"),
        ("LAYA before training", 20.37, "0.204", "B8B8B8")]
 LW_, RH = 4.3, 0.41
 BMAX = LWD - LW_ - 1.1

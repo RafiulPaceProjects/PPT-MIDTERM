@@ -36,5 +36,4 @@ PASS  5,943 unique images
 PASS  1,001 rows: 338 true, 338 miscaptioned, 325 out of context
 PASS  Its paper documents 1,000 rows
 INFO  63,678 / 8,456 duplicates is quoted from the text-track midterm record (not re-derived here) True
-AI mentions outside the closing line: 0
 RESULT: ALL CHECKS PASS

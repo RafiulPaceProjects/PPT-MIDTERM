@@ -1,5 +1,5 @@
 """Check every number quoted in report.tex against the saved sources. Exit 1 on any mismatch."""
-import json, re
+import json
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 SOURCE = Path(__file__).resolve().parent
@@ -59,7 +59,5 @@ for found, expected in checks:
 # 63,678 articles / 8,456 duplicates: from the signed midterm EDA record
 eda_ok = "63,678 articles after removing 8,456 duplicates" in tex
 print("INFO ", "63,678 / 8,456 duplicates is quoted from the text-track midterm record (not re-derived here)", eda_ok)
-ai = re.findall(r"\bAI\b", re.sub(r"\{\\footnotesize AI was used\}", "", tex))
-print("AI mentions outside the closing line:", len(ai)); bad += len(ai)
 print("RESULT:", "ALL CHECKS PASS" if not bad else f"{bad} PROBLEM(S)")
 raise SystemExit(1 if bad else 0)

@@ -1,0 +1,52 @@
+% Frozen: data_summaries/results.json run mm_paired per_class; fine-tuned: receipts/test_native_metrics.json per_class.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{1A2430}
+\definecolor{bluebar}{HTML}{245B8C}
+\definecolor{graybar}{HTML}{9AA4AD}
+\definecolor{grid}{HTML}{E1E6EB}
+\newcommand{\chartfont}{\fontsize{16bp}{19bp}\selectfont}
+\begin{document}
+\begin{tikzpicture}[x=1in,y=1in,font=\chartfont,text=ink,inner sep=1.3bp]
+\path[use as bounding box] (0,0) rectangle (10.2,4.6);
+\fill[white] (0,0) rectangle (10.2,4.6);
+\node[font=\fontsize{22bp}{24bp}\selectfont\bfseries] at (5.1,4.32) {MMFakeBench F1 by category};
+\fill[graybar] (3.05,3.86) rectangle (3.35,4.06); \node[anchor=west] at (3.42,3.96) {Frozen LAYA-Vision};
+\fill[bluebar] (5.75,3.86) rectangle (6.05,4.06); \node[anchor=west] at (6.12,3.96) {Fine-tuned LAYA-Vision};
+\draw[grid,line width=.6bp] (1.05,0.850) -- (9.95,0.850); \node[anchor=east] at (0.9500000000000001,0.850) {0.0};
+\draw[grid,line width=.6bp] (1.05,1.483) -- (9.95,1.483); \node[anchor=east] at (0.9500000000000001,1.483) {0.2};
+\draw[grid,line width=.6bp] (1.05,2.117) -- (9.95,2.117); \node[anchor=east] at (0.9500000000000001,2.117) {0.4};
+\draw[grid,line width=.6bp] (1.05,2.750) -- (9.95,2.750); \node[anchor=east] at (0.9500000000000001,2.750) {0.6};
+\draw[grid,line width=.6bp] (1.05,3.383) -- (9.95,3.383); \node[anchor=east] at (0.9500000000000001,3.383) {0.8};
+\draw[ink,line width=.8bp] (1.05,0.85) -- (9.95,0.85); \draw[ink,line width=.8bp] (1.05,0.85) -- (1.05,3.7);
+\node[rotate=90] at (0.3,2.275) {F1 score};
+\draw[ink!50,dashed,line width=.8bp] (8.170,0.85) -- (8.170,3.7);
+\fill[graybar] (1.310,0.85) rectangle (1.910,1.592);
+\node[anchor=south,font=\fontsize{15bp}{18bp}\selectfont\bfseries] at (1.610,1.622) {0.234};
+\fill[bluebar] (1.970,0.85) rectangle (2.570,2.613);
+\node[anchor=south,font=\fontsize{15bp}{18bp}\selectfont\bfseries] at (2.270,2.643) {0.557};
+\node[anchor=north,align=center] at (1.940,0.77) {Original\\[-1pt]{\fontsize{14bp}{16bp}\selectfont n = 3,000}};
+\fill[graybar] (3.090,0.85) rectangle (3.690,2.014);
+\node[anchor=south,font=\fontsize{15bp}{18bp}\selectfont\bfseries] at (3.390,2.044) {0.368};
+\fill[bluebar] (3.750,0.85) rectangle (4.350,3.476);
+\node[anchor=south,font=\fontsize{15bp}{18bp}\selectfont\bfseries] at (4.050,3.506) {0.829};
+\node[anchor=north,align=center] at (3.720,0.77) {Text edited\\[-1pt]{\fontsize{14bp}{16bp}\selectfont n = 2,999}};
+\fill[graybar] (4.870,0.85) rectangle (5.470,1.000);
+\node[anchor=south,font=\fontsize{15bp}{18bp}\selectfont\bfseries] at (5.170,1.030) {0.047};
+\fill[bluebar] (5.530,0.85) rectangle (6.130,2.629);
+\node[anchor=south,font=\fontsize{15bp}{18bp}\selectfont\bfseries] at (5.830,2.659) {0.562};
+\node[anchor=north,align=center] at (5.500,0.77) {Image edited\\[-1pt]{\fontsize{14bp}{16bp}\selectfont n = 1,000}};
+\fill[graybar] (6.650,0.85) rectangle (7.250,1.374);
+\node[anchor=south,font=\fontsize{15bp}{18bp}\selectfont\bfseries] at (6.950,1.404) {0.165};
+\fill[bluebar] (7.310,0.85) rectangle (7.910,2.308);
+\node[anchor=south,font=\fontsize{15bp}{18bp}\selectfont\bfseries] at (7.610,2.338) {0.461};
+\node[anchor=north,align=center] at (7.280,0.77) {Mismatched\\[-1pt]{\fontsize{14bp}{16bp}\selectfont n = 3,000}};
+\fill[graybar] (8.430,0.85) rectangle (9.030,1.495);
+\node[anchor=south,font=\fontsize{15bp}{18bp}\selectfont\bfseries] at (8.730,1.525) {0.204};
+\fill[bluebar] (9.090,0.85) rectangle (9.690,2.756);
+\node[anchor=south,font=\fontsize{15bp}{18bp}\selectfont\bfseries] at (9.390,2.786) {0.602};
+\node[anchor=north,align=center] at (9.060,0.77) {Macro-F1\\[-1pt]{\fontsize{14bp}{16bp}\selectfont all 9,999}};
+\end{tikzpicture}
+\end{document}

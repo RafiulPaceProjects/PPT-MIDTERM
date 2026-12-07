@@ -85,10 +85,8 @@ def table_geometry(fs):
     return lines, heights, head_h
 
 ABS_TEXT = ("We tested how a publisher cue, the set of training generators, and access to images affected three "
- "misinformation benchmarks. Removing \u201cReuters\u201d had a small effect (0.33 points), broader training sources "
- "improved held-out image AUC (by 0.420 at 224 px), and adding images lowered frozen LAYA-Vision accuracy on "
- "MMFakeBench (27.93% to 26.42%). Fine-tuning raised its macro-F1 from 0.204 to 0.602. Text accuracy of 99.48% inside "
- "WELFake fell to 56.10% on FakeNewsNet and 50.95% on LIAR.")
+ "misinformation benchmarks. Removing \u201cReuters\u201d had a small effect, broader training sources improved held-out "
+ "image AUC, and adding images lowered frozen LAYA-Vision accuracy on MMFakeBench.")   # two sentences (professor revision 1)
 ABS_LINES = wrap_para(ABS_TEXT, 22)
 ABS_H = body_h(len(ABS_LINES))
 # ---------- column 1 budget -> choose the largest table font that leaves comfortable gaps ----------
@@ -199,6 +197,11 @@ COL2_X = 12.9
 pic.left = Inches(COL2_X + (10.2 - FIG_W) / 2)
 cap.left = Inches(COL2_X)
 blockB = IN(pic.height) + 0.14 + IN(cap.height)             # figure + caption
+M_TXT = ("Each task uses its own split and metric: accuracy for text, held-out ROC AUC for images, and four-class "
+ "macro-F1 for MMFakeBench. Figure 1 shows how the three detectors fit into the proposed shared interface.")
+_ml = wrap_para(M_TXT, 22); _old = IN(by[136].height); set_lines(by[136], _ml); by[136].height = Inches(body_h(len(_ml)))
+_dh = IN(by[136].height) - _old
+for _k in (137, 138): by[_k].top = by[_k].top + Inches(_dh)
 c2 = {k: (IN(by[k].top), IN(by[k].top + by[k].height)) for k in range(135, 149)}
 blocks = {"A": (135, 138), "C": (139, 140), "D": (141, 144), "E": (145, 148)}
 span = {k: c2[b][1] - c2[a][0] for k, (a, b) in blocks.items()}
@@ -207,7 +210,7 @@ COL2_END = 34.45
 free = COL2_END - COL_TOP + 0.04 - (span["A"] + blockB + span["C"] + span["D"] + span["E"])
 G2 = free / 4
 print(f"column 2: blocks {span} figure block {blockB:.2f}, gap {G2:.2f} in")
-assert G2 >= 0.4, G2
+assert G2 >= 0.3, G2
 def move_block(ids, new_top):
     dy = new_top - IN(by[ids[0]].top)
     for i in ids: by[i].top = by[i].top + Inches(dy)
@@ -229,9 +232,12 @@ def shift(ids, dy):
 def para(src, text, name, size=22, width=9.95):
     lines = wrap_para(text, size, width)
     sh = clone_text(by[src], lines[:1], name); set_lines(sh, lines); sh.height = Inches(body_h(len(lines))); return sh
+def rewrite(sid, text, size=22, pitch=None):
+    lines = wrap_para(text, size); set_lines(by[sid], lines)
+    by[sid].height = Inches(len(lines) * pitch + 0.03 if pitch else body_h(len(lines)))
 def section(items):
     y, out = 0.0, []
-    for i, (sh, gap) in enumerate(items):
+    for sh, gap in items:
         y += gap; out.append((sh, y)); y += IN(sh.height)
     return out, y
 def stack(sections, top, end, label):
@@ -241,50 +247,78 @@ def stack(sections, top, end, label):
     for placed, h in sections:
         for sh, dy in placed: sh.top = Inches(y + dy)
         y += h + g
+def fit(pics, x0, build, top, end, target):
+    """Largest figure width (<= 10.2 in) that keeps the section gap >= target."""
+    for w10 in range(102, 74, -1):
+        W = w10 / 10
+        for pid, ratio in pics:
+            by[pid].width = Inches(W); by[pid].height = Inches(W * ratio); by[pid].left = Inches(x0 + (10.2 - W) / 2)
+        secs = build(); g = (end - top - sum(h for _, h in secs)) / (len(secs) - 1)
+        if g >= target: print(f"  figure width {W:.1f} in"); return secs
+    raise SystemExit("column does not fit")
+CAP_PITCH = 0.29
+
+# ---- column 3: text and image results ----
 E3 = {
- 154: "Logistic regression scored 95.24%, random forest 93.84% and naive Bayes 87.60%. Without \u201cReuters\u201d, the cleaned SVM lost 0.33 points, so the cue helps a little but does not explain the score.",
- 158: "Alone, the SVM scored 62.21% on FakeNewsNet and 46.57% on LIAR; DistilBERT scored 55.87% and 51.42%. ISOT\u2019s 99.97% is not a fair test, since its articles also appear in WELFake.",
- 162: "Trained on CIFAKE alone, AUC fell from 0.619 (32 px) to 0.467 (224 px). Trained on the other GenImage generators it rose from 0.693 to 0.886; the ResNet18 comparator scored 0.649 to 0.696.",
+ "base": "Logistic regression, random forest and naive Bayes all scored lower. Removing \u201cReuters\u201d cost the cleaned SVM only 0.33 points, so the cue does not explain the high score.",
+ "transfer": "Disagreement between the two models is a warning sign. Accuracy was 99.88% when they agreed and 87.13% on the 303 WELFake articles where they disagreed (63.51% vs 41.13% on FakeNewsNet). On LIAR they disagreed on 6,641 of 12,810 claims and the signal failed. Expected calibration error rose from 0.018 on WELFake to 0.255 on FakeNewsNet.",
+ "image": "Removing CLIP lowered 224 px held-out AUC by 0.052 and removing DINOv2 by 0.029; removing frequency features raised it by 0.013. ADM (0.775) and VQDM (0.800) were the hardest held-out generators. Retrained on all seven, the detector reached 0.818 AUC on CIFAKE at 32 px but 0.427 at 224 px, and 0.592 to 0.665 on StyleGAN faces.",
 }
-for pid in (152, 156, 160):
-    pc = by[pid]; r = pc.height / pc.width; pc.width = Inches(9.6); pc.height = int(Inches(9.6) * r); pc.left = Inches(24.9 + 0.3)
-secs3 = []
-for sub, txt, pic, cap, key, nm in ((150, 151, 152, 153, 154, "Text baseline note"), (154, 155, 156, 157, 158, "Text transfer note"), (158, 159, 160, 161, 162, "Image transfer note")):
-    ex = para(151, E3[key], nm)
-    secs3.append(section([(by[sub], 0), (by[txt], 0.11), (by[pic], 0.21), (by[cap], 0.14), (ex, 0.2)]))
+n_base = para(151, E3["base"], "Text baseline note")
+n_tr = para(151, E3["transfer"], "Text transfer note")
+n_im = para(151, E3["image"], "Image transfer note")
+R3 = 1683 / 3060
+def build3():
+    return [section([(by[150], 0), (by[151], 0.11), (by[152], 0.21), (by[153], 0.14), (n_base, 0.2)]),
+            section([(by[154], 0), (by[155], 0.11), (by[156], 0.21), (by[157], 0.14), (n_tr, 0.2)]),
+            section([(by[158], 0), (by[159], 0.11), (by[160], 0.21), (by[161], 0.14), (n_im, 0.2)])]
+secs3 = fit([(152, R3), (156, R3), (160, R3)], 24.9, build3, 6.57, 34.4, 0.36)
 stack(secs3, 6.57, 34.4, "column 3")
-LIM = ("The three tasks use different data and scores, so they cannot be compared with each other. WELFake was viewed during "
- "development, and FakeNewsNet has only 426 articles from a third-party text copy. The MMFakeBench test split was inspected "
- "before the fine-tuned model was scored, and the model was chosen on 105 tuning items, so we read its gain as descriptive.")
-CON = ("Do not trust a detector on its test score alone. Text accuracy fell below the guess-real reference on both new sources, "
- "broader image training improved held-out AUC, and fine-tuning improved MMFakeBench macro-F1 but not NewsCLIPpings or VERITE "
- "accuracy. Next, we plan to retest on fresh data, compare image effects within source groups, test more news sources and image "
- "generators, and build a demo that says \u201cuncertain\u201d when unsure.")
+
+# ---- column 4: image + caption results ----
+FIG8 = "figures/fig8_mmfakebench_per_category_f1.png"
+blip = by[167]._element.find('.//' + qn('a:blip'))
+sl.part.related_part(blip.get(qn('r:embed')))._blob = open(FIG8, 'rb').read()
+svgb = blip.find('.//{http://schemas.microsoft.com/office/drawing/2016/SVG/main}svgBlip')
+assert svgb is not None
+sl.part.related_part(svgb.get(qn('r:embed')))._blob = open(FIG8.replace('.png', '.svg'), 'rb').read()
+R8 = 1380 / 3060
+rewrite(164, "On 9,999 common MMFakeBench test pairs, four-class accuracy was 27.93% with text alone and 26.42% with image and text, below the 30.0% majority-label reference. The frozen model almost never flagged edited images (2.6% recall).")
+rewrite(166, "With image and text fixed, fine-tuning raised four-class macro-F1 from 0.204 to 0.602 and accuracy to 61.30% (Figure 8). Text edits became easiest to spot (F1 0.829); most remaining errors confused original and mismatched pairs. Mean confidence (0.833) still exceeded accuracy.")
+rewrite(168, "Figure 8. F1 per MMFakeBench category and macro-F1 (the mean of the four F1 scores) for frozen and fine-tuned LAYA-Vision on 9,999 matched test pairs. Paired macro-F1 gain: 0.398 (95% interval 0.385\u20130.411).", size=18, pitch=CAP_PITCH)
+oth_h = clone_text(by[169], ["Other image\u2013caption tests"], "Other tests heading")
+oth_t = para(170, "Fine-tuning did not carry over: NewsCLIPpings accuracy went from 51.41% to 51.04% (two balanced classes) and VERITE from 34.67% to 35.06% (three classes). On VERITE, adding the image changed frozen accuracy by \u22120.2 points (95% interval \u22123.6 to +3.1).", "Other tests text")
+LIM = ("The tasks use different data and metrics, so scores are not comparable across tasks. WELFake was viewed during "
+ "development, and FakeNewsNet has only 426 articles. The MMFakeBench test split had been inspected and the model was "
+ "chosen on 105 tuning items, so its gain is descriptive.")
+CON = ("Do not trust a detector on its test score alone: each track looked strong on familiar data but did not hold on new "
+ "sources, generators or benchmarks. Next, we will retest on fresh data, compare image effects within source groups, add "
+ "news sources and generators, and build a demo that says \u201cuncertain\u201d when unsure.")
 limH = clone_text(by[171], ["LIMITATIONS"], "Limitations heading")
 limT = para(172, LIM, "Limitations text")
-set_lines(by[172], wrap_para(CON, 22)); by[172].height = Inches(body_h(len(wrap_para(CON, 22))))
+rewrite(172, CON)
 refs_txt = " ".join(l.strip() for l in by[174].text_frame.text.split("\n"))
 import re as _re
 ref_items = [x.strip() for x in _re.split(r"(?=\[\d\])", refs_txt) if x.strip()]
 ref_lines = [ln for r in ref_items for ln in wrap_para(r, 18)]
 set_lines(by[174], ref_lines, size=18)
-REF_PITCH = 22.0 / 72                      # 18 pt text on a 22 pt line
 for para_el in by[174]._element.findall('.//' + qn('a:p')):
     pPr = para_el.find(qn('a:pPr'))
     if pPr is None:
-        pPr = etree.SubElement(para_el, qn('a:pPr')); para_el.insert(0, pPr)
+        pPr = etree.Element(qn('a:pPr')); para_el.insert(0, pPr)
     for old in pPr.findall(qn('a:lnSpc')): pPr.remove(old)
     ln = etree.Element(qn('a:lnSpc')); etree.SubElement(ln, qn('a:spcPts'), val="2200"); pPr.insert(0, ln)
-by[174].height = Inches(len(ref_lines) * REF_PITCH + 0.05)
-secs4 = [
- section([(by[163], 0), (by[164], 0.11)]),
- section([(by[165], 0), (by[166], 0.11), (by[167], 0.21), (by[168], 0.14)]),
- section([(by[169], 0), (by[170], 0.11)]),
- section([(limH, 0), (limT, 0.2)]),
- section([(by[171], 0), (by[172], 0.2)]),
- section([(by[173], 0), (by[174], 0.2)]),
- section([(by[175], 0), (by[176], 0.2)]),
-]
+by[174].height = Inches(len(ref_lines) * 22.0 / 72 + 0.05)
+def build4():
+    return [section([(by[163], 0), (by[164], 0.11)]),
+            section([(by[165], 0), (by[166], 0.11), (by[167], 0.21), (by[168], 0.14)]),
+            section([(oth_h, 0), (oth_t, 0.11)]),
+            section([(by[169], 0), (by[170], 0.11)]),
+            section([(limH, 0), (limT, 0.2)]),
+            section([(by[171], 0), (by[172], 0.2)]),
+            section([(by[173], 0), (by[174], 0.2)]),
+            section([(by[175], 0), (by[176], 0.2)])]
+secs4 = fit([(167, R8)], 36.9, build4, 6.57, 30.75, 0.32)
 stack(secs4, 6.57, 30.75, "column 4")
 p.save(DST)
 print(f"table top {TOP:.2f}, bottom {TABLE_BOTTOM:.2f}, caption bottom ~{TABLE_BOTTOM + 0.2 + 0.35:.2f} (key findings at 30.73)")

@@ -18,13 +18,35 @@ p = Presentation(SRC); sl = p.slides[0]
 by = {s.shape_id: s for s in sl.shapes}
 IN = lambda emu: emu / 914400
 REG = "/System/Library/Fonts/Supplemental/Arial.ttf"
+WRAPPED, PARA_END = set(), set()
 def wrap_para(text, size, width=9.95):
-    f = ImageFont.truetype(REG, size * 10); lines, cur = [], ""
-    for w in text.split():
-        t = (cur + " " + w).strip()
-        if f.getlength(t) / 10 / 72 <= width: cur = t
-        else: lines.append(cur); cur = w
-    return lines + [cur]
+    out = _wrap_para(text, size, width)
+    WRAPPED.update(out[:-1]); PARA_END.add(out[-1]); return out
+def _wrap_para(text, size, width=9.95):
+    """Same line count as greedy wrapping, but breaks chosen to minimise squared slack (even right edge)."""
+    f = ImageFont.truetype(REG, size * 10); words = text.split()
+    W = lambda s: f.getlength(s) / 10 / 72
+    greedy, cur = [], ""
+    for w in words:
+        t_ = (cur + " " + w).strip()
+        if W(t_) <= width: cur = t_
+        else: greedy.append(cur); cur = w
+    greedy.append(cur); n = len(greedy)
+    if n < 3: return greedy
+    N = len(words); INF = float("inf")
+    cost = lambda i, j, last: (INF if W(" ".join(words[i:j])) > width else (0 if last else (width - W(" ".join(words[i:j]))) ** 2))
+    dp = [[INF] * (N + 1) for _ in range(n + 1)]; bk = [[0] * (N + 1) for _ in range(n + 1)]; dp[0][0] = 0
+    for k in range(1, n + 1):
+        for j in range(k, N + 1):
+            for i in range(k - 1, j):
+                if dp[k - 1][i] == INF: continue
+                c = dp[k - 1][i] + cost(i, j, k == n and j == N)
+                if c < dp[k][j]: dp[k][j] = c; bk[k][j] = i
+    if dp[n][N] == INF: return greedy
+    out, j = [], N
+    for k in range(n, 0, -1):
+        i = bk[k][j]; out.append(" ".join(words[i:j])); j = i
+    return out[::-1]
 BODY_PITCH = 25.74 / 72
 def body_h(n): return n * BODY_PITCH + 0.02
 def set_lines(shape, lines, size=None):
@@ -396,10 +418,11 @@ def justify_columns():
             pe, txt, size = info[k]; nxt = info[k + 1][1].split()
             if not nxt or not txt.strip(): continue
             f = ImageFont.truetype(REG, size * 10)
-            if f.getlength(txt + " " + nxt[0]) / 10 / 72 > 9.95:   # greedy wrap would have broken here: wrapped line
+            is_wrapped = txt in WRAPPED or (txt not in PARA_END and f.getlength(txt + " " + nxt[0]) / 10 / 72 > 9.95)
+            if is_wrapped:
                 slack_pt = (9.95 - f.getlength(txt) / 10 / 72) * 72
-                spc = int(slack_pt * 100 / len(txt))               # extra tracking in 1/100 pt per character
-                if 0 < spc <= 120:
+                spc = int(slack_pt * 100 / len(txt) * 1.02)               # extra tracking in 1/100 pt per character
+                if 0 < spc <= 160:
                     pe.findall(qn('a:r'))[0].find(qn('a:rPr')).set('spc', str(spc)); n_lines += 1
     print(f"justified {n_lines} wrapped lines in {n_shapes} text blocks")
 justify_columns()

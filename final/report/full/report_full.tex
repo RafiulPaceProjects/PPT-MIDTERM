@@ -20,7 +20,7 @@
 \titleformat{\subsection}{\normalsize\bfseries\color{navy}}{\thesubsection}{0.5em}{}
 \titlespacing*{\section}{0pt}{8pt}{3pt}
 \titlespacing*{\subsection}{0pt}{5pt}{2pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
 \setlist{nosep,leftmargin=1.4em}
 \renewcommand{\arraystretch}{1.05}
 \newcommand{\figw}[2]{\includegraphics[width=#2\textwidth]{figures/#1}}
@@ -60,7 +60,7 @@ CS 668 Analytics Capstone, Seidenberg School of Computer Science and Information
 \item Report every result with its baseline, its uncertainty where we can estimate it, and its limits, including results that did not go the way we predicted.
 \end{itemize}
 
-\textbf{Contribution.} The project's contribution is a common design, targeted evidence comparisons within three tasks, together with a record of which common benchmark shortcuts were present in each. The three detectors are scored separately and the shared verdict interface (verdict, confidence, explanation) and the demo app are planned, not built (Figure~\ref{fig:arch}).
+\textbf{Contribution.} The project's contribution is a common design, targeted evidence comparisons within three tasks, together with a record of which common benchmark shortcuts were present in each. The three detectors are scored separately. The capstone deck shows a prototype of the proposed interface. End-to-end operation remains unverified for SARD (Figure~\ref{fig:arch}).
 
 \section{Literature review and research gap}
 \textbf{Shortcuts and spurious cues.} Geirhos et al.\ describe shortcut learning: models that solve a benchmark through cues that do not transfer to the intended task \cite{geirhos}. This is the central worry of our project, and each track tests it with a different cue.
@@ -133,7 +133,7 @@ Very short (under 20 words) & 0.09\% & 3.06\%\\
 \textbf{Outside datasets.} ISOT (10,000 sampled from 39,105) lies entirely inside WELFake, so it is a familiar-source check. FakeNewsNet shrank from 556 raw rows to 426 usable articles (513 after dropping blank text, 448 after dropping texts under 200 characters, 426 after exact duplicates; 245 real, 181 fake; median 2,825 characters); always guessing ``real'' scores 57.5\%. LIAR contains 12,810 short claims, 44.1\% fake (always guessing ``real'' scores 55.9\%); these are single statements, not articles, which already differs from the training distribution.
 
 \subsection{Exploratory data analysis: image track}
-\textbf{Method.} The image track checked the composition of every pool, looked for shortcuts that would let a detector separate real from fake without looking at the generator, and recorded how each external set differs from the training data. The setup is from the executed Part 2 notebook.
+\textbf{Method.} The image track checked pool composition, audited shortcuts, and measured transfer to held-out generators and external image sets. The reported image results come from the executed Part 2 notebook; earlier Part 1 image claims are omitted because the original notebook is unavailable.
 
 \textbf{Composition and balance.} The GenImage training pool is exactly balanced: 14,000 real images and 2,000 fakes from each of seven generators (ADM, BigGAN, GLIDE, Midjourney, Stable Diffusion 1.5, VQDM and Wukong), 28,000 in all. The evaluation pool uses 3,500 real images and 500 fakes per generator, 7,000 in all, and none of these images is used for training. External sets add 10,000 CIFAKE training images, 4,000 CIFAKE test images and 2,000 StyleGAN face images (Table~\ref{tab:eda_img}). Real images are subsampled to match the fake count in each fold, so a detector cannot gain from class frequency.
 
@@ -147,7 +147,7 @@ CIFAKE (train / test) & \multicolumn{2}{c}{10,000 / 4,000 images} & Fakes are St
 StyleGAN faces (test) & \multicolumn{2}{c}{2,000 images} & New generator and new content (faces).\\
 \bottomrule\end{tabularx}\end{table}
 
-\textbf{Shortcut audit.} Generated-image benchmarks can be solved from file format alone (real images stored as JPEG, fakes as PNG) \cite{grommelt}. We therefore re-encoded every image, real or fake, the same way: center crop, resize from the original to the target size, and JPEG with a random quality drawn from one range. BigGAN images are natively 128 pixels, so at 224 pixels they are up-sampled, which could act as a resize cue; we list this as a limitation rather than correct for it. A first single-source experiment (ResNet18 trained on CIFAKE) reached about 96\% on CIFAKE but sat near chance (AUC 0.43 to 0.58) on BigGAN, ADM, GLIDE, VQDM, Midjourney and StyleGAN faces, so a model trained on one generator learns that generator. That finding is why the main experiment trains on several generators and holds one out at a time. Image sizes of 32, 64, 128 and 224 pixels were chosen because size changes how much fine detail a detector can see.
+\textbf{Shortcut audit.} Generated-image benchmarks can be solved from file format alone (real images stored as JPEG, fakes as PNG) \cite{grommelt}. We therefore re-encoded every image, real or fake, the same way: center crop, resize from the original to the target size, and JPEG with a random quality drawn from one range. BigGAN images are natively 128 pixels, so at 224 pixels they are up-sampled, which could act as a resize cue; we list this as a limitation rather than correct for it. Image sizes of 32, 64, 128 and 224 pixels were chosen because size changes how much fine detail a detector can see.
 
 \subsection{Exploratory data analysis: image plus caption track}
 \textbf{Method.} Three benchmarks were audited before any model was run: class counts, duplicate text and images, overlap between splits, decoding failures, and whether the metadata alone predicts the label. Counts are from the Stage 00 audit record.
@@ -164,7 +164,7 @@ VERITE & 1,001 rows: 338 true, 338 miscaptioned, 325 out of context; 663 unique 
 \textbf{Source fields reveal the label.} MMFakeBench records where each text and image came from. There are 14 distinct source pairs and 13 of them contain only one label. A rule that uses only these two fields, fitted on the 1,000 validation rows and scored on test, reaches 91.5\% accuracy and macro-F1 0.851. It labels every original and every mismatched item correctly, misses 250 text-altered items and calls 600 of 1,000 image-altered items original. When fitted and scored on the test data it reaches 95.0\%, an in-sample ceiling. We therefore never give the model the source fields, and we read every MMFakeBench score against this reference.
 
 \section{System architecture and methodology}
-Figure~\ref{fig:arch} shows the overall design: three detectors, one for each kind of evidence, each producing task-specific scores. The shared interface that would combine them into a verdict, confidence and explanation is proposed, not built.
+Figure~\ref{fig:arch} shows the overall design: three detectors, one for each kind of evidence, each producing task-specific scores. A shared interface for these experiments is proposed. The capstone deck shows an interface prototype. End-to-end operation remains unverified for SARD.
 \begin{figure}[H]\centering\figw{fig02_system_overview_architecture__source_015f_fig1__10p2x5p8in.pdf}{0.5}
 \caption{System architecture. Each detector produces task-specific scores; the shared interface is planned.}\label{fig:arch}\end{figure}
 
@@ -204,7 +204,7 @@ Compute & Image features and probes on a Colab T4 GPU; LAYA experiments on a ren
 \end{table}
 
 \subsection{Metrics}
-\textbf{Accuracy} is the share of correct answers. A \textbf{majority baseline} is the accuracy of always giving the most common label; every accuracy is read against it. \textbf{ROC AUC} is the probability that a randomly chosen fake receives a higher score than a randomly chosen real image; it runs from 0.5 (guessing) to 1 and does not depend on a threshold. \textbf{Balanced accuracy} averages recall over the classes. \textbf{Macro-F1} averages the F1 score of each class with equal weight, so a model that ignores a rare class is penalized; it is not percent correct. \textbf{Expected calibration error (ECE)} measures the gap between a model's confidence and its accuracy (15 equal-width bins for the text detectors, 10 for LAYA-Vision), and the \textbf{Brier score} is the mean squared error of predicted probabilities.
+\textbf{Accuracy} is the share of correct answers. A \textbf{majority baseline} is the accuracy of always giving the most common label; every accuracy is read against it. \textbf{ROC AUC} is the probability that a randomly chosen fake receives a higher score than a randomly chosen real image; it ranges from 0 to 1, with 0.5 expected for random ranking, and is independent of the decision threshold. \textbf{Balanced accuracy} averages recall over the classes. \textbf{Macro-F1} averages the F1 score of each class with equal weight, so a model that ignores a rare class is penalized; it is not percent correct. \textbf{Expected calibration error (ECE)} measures the gap between a model's confidence and its accuracy (15 equal-width bins for the text detectors, 10 for LAYA-Vision), and the \textbf{Brier score} is the mean squared error of predicted probabilities.
 
 \subsection{Evaluation procedures}
 \begin{itemize}
@@ -234,7 +234,7 @@ LIAR & 12,810 & 0.4657 & 0.3632 & 0.5142 & 0.4302 & 0.5095 & 0.2294\\
 \bottomrule\end{tabular}\end{table}
 The SVM on its own scored 62.21\% on FakeNewsNet, the only external score above its baseline; on LIAR it scored 46.57\%, below the 55.9\% baseline. DistilBERT was better calibrated on WELFake (ECE 0.0066) but far less so on FakeNewsNet (0.4178). Calibration error of the ensemble rose from 0.0177 on WELFake to 0.2553 on FakeNewsNet: the model stayed confident while its accuracy fell.
 
-\textbf{A warning sign: two-model disagreement.} On WELFake the ensemble was right 99.88\% of the time when the two models agreed and 87.13\% on the 303 articles where they disagreed. On FakeNewsNet the figures were 63.51\% and 41.13\% (141 disagreements). On LIAR the models disagreed on 6,641 of 12,810 claims and the signal failed (47.92\% when agreeing, 53.77\% when disagreeing). Disagreement could therefore flag uncertain articles for long news text, but not for short claims.
+\textbf{A warning sign: two-model disagreement.} On WELFake, the linear SVM and DistilBERT disagreed on 303 test articles; the probability-averaging ensemble was right on 87.13\% of those cases, compared with 99.88\% when the two models agreed. On FakeNewsNet the figures were 63.51\% and 41.13\% (141 disagreements). On LIAR the models disagreed on 6,641 of 12,810 claims and the signal failed (47.92\% when agreeing, 53.77\% when disagreeing). Disagreement could therefore flag uncertain articles for long news text, but not for short claims.
 
 \subsection{Image: more generators help, but transfer is fragile}
 \textbf{Which cues carry transfer (Table~\ref{tab:imgA}).} Averaged over held-out generators, the fusion of all three cues beat each cue alone at every size, and AUC rose with size from 0.693 at 32 pixels to 0.886 at 224 pixels.
@@ -288,24 +288,24 @@ Macro-F1 & 0.204 & & 0.602 & \\
 \caption{F1 per MMFakeBench category and macro-F1 for frozen and fine-tuned LAYA-Vision on 9,999 matched test pairs.}\label{fig:mm}\end{figure}
 Text edits became the easiest class (F1 0.829). Most remaining errors confuse original with mismatched pairs: of 3,000 original items 951 were called mismatched, and of 3,000 mismatched items 1,424 were called original. The model's mean confidence (0.833) still exceeded its accuracy (expected calibration error 0.222, Brier score 0.583 on the test split).
 
-\textbf{Pre-registered predictions.} Table~\ref{tab:hyp} lists the five hypotheses written before any run and what happened. The primary prediction (H1) was met; the two transfer predictions (H2, H3) were not.
+\textbf{Pre-registered predictions.} Table~\ref{tab:hyp} lists the five hypotheses written before any run and what happened. The primary result met H1. Neither the NewsCLIPpings specialist (H2) nor transfer to VERITE (H3) reached its accuracy target.
 \begin{table}[H]\centering\small
 \caption{Pre-registered predictions and outcomes.}\label{tab:hyp}
 \begin{tabularx}{\textwidth}{@{}l Y Y c@{}}\toprule
  & Predicted & Observed & Met?\\\midrule
 H1 & Macro-F1 gain of at least 0.03 with interval above zero on MMFakeBench & Gain 0.398 (0.385 to 0.411); met on test, not on the 105-item tuning split & Yes (test)\\
-H2 & NewsCLIPpings accuracy 0.55--0.65 after fine-tuning & 0.5104 & No\\
+H2 & NewsCLIPpings specialist accuracy 0.55--0.65 & 0.5104 & No\\
 H3 & VERITE accuracy 0.38--0.48 (transfer only) & 0.3506 & No\\
 H4 & Minimum per-class recall on tuning at least 0.25 & 0.613 & Yes\\
 H5 & Temperature scaling lowers ECE below 0.15, accuracy unchanged & ECE 0.1941 to 0.0778 on tuning; accuracy unchanged & Yes\\
 \bottomrule\end{tabularx}\end{table}
 
-\textbf{Other image-caption benchmarks.} Fine-tuning did not carry over. NewsCLIPpings accuracy went from 51.41\% to 51.04\% (two balanced classes, so 50\% is guessing) and VERITE from 34.67\% to 35.06\% (three classes). On VERITE, adding the image changed frozen accuracy by $-0.2$ points (95\% interval $-3.6$ to $+3.1$). On a 1,000-item MMFakeBench sample the difference was $+0.1$ points (interval $-2.7$ to $+3.0$).
+\textbf{Other image-caption benchmarks.} The NewsCLIPpings specialist scored 51.04\% accuracy versus 51.41\% for the base checkpoint on 7,024 pairs (50\% chance). On 1,001 VERITE pairs, transfer from MMFakeBench reached 35.06\% versus 34.67\% for the base checkpoint. Adding the image on VERITE changed frozen accuracy by $-0.2$ points (95\% interval $-3.6$ to $+3.1$). On a 1,000-item MMFakeBench sample the difference was $+0.1$ points (interval $-2.7$ to $+3.0$).
 
 \textbf{Dataset provenance.} The source-field rule of Section 3.6 reaches 91.5\% on MMFakeBench, far above the fine-tuned model's 61.30\%, so the benchmark can be solved from metadata and a high score does not mean the content was understood.
 
 \subsection{Comparative analysis across the three tracks}
-Three patterns repeat. (1) \emph{A high score in familiar conditions did not predict the score under changed evidence}: in all three tracks something fell, as the shared ``lost accuracy when the evidence changed'' finding. (2) \emph{Better training helped, but only partly}: more generators lifted image AUC and fine-tuning lifted MMFakeBench macro-F1, yet the same detectors fell below guessing on CIFAKE at larger sizes and did not improve on NewsCLIPpings or VERITE. (3) \emph{Confidence did not track accuracy}: ECE rose sharply on new text sources, and LAYA-Vision stayed confident while being wrong. We do not compare scores across tracks: the data and metrics differ.
+Three patterns repeat. (1) \emph{A high score in familiar conditions did not predict the score under changed evidence}: in all three tracks something fell, as the shared ``lost accuracy when the evidence changed'' finding. (2) \emph{Better training helped, but only partly}: more generators lifted image AUC and fine-tuning lifted MMFakeBench macro-F1, but the image detector fell below chance on CIFAKE at larger sizes, and the NewsCLIPpings specialist and VERITE transfer missed their targets. (3) \emph{Confidence did not track accuracy}: ECE rose sharply on new text sources, and LAYA-Vision stayed confident while being wrong. We do not compare scores across tracks: the data and metrics differ.
 
 \subsection{Limitations}
 \begin{itemize}
@@ -314,13 +314,13 @@ Three patterns repeat. (1) \emph{A high score in familiar conditions did not pre
 \item The MMFakeBench test split had been inspected before the fine-tuned model was scored, and the model was chosen on only 105 tuning items, so the gain is descriptive. The tuning split cannot separate similar configurations.
 \item CIFAKE is mostly a dataset shift, not a new generator, and GenImage was read from a third-party mirror. A single seed was reported for the image fusion head's headline numbers except where ranges are given.
 \item Blur tests from an earlier ResNet18 run are not reported because their outputs are not archived.
-\item The shared verdict interface and the demo app are planned, not built.
+\item The shared interface is proposed for these experiments. The capstone deck shows an interface prototype. End-to-end operation remains unverified for SARD.
 \end{itemize}
 
 \section{Conclusions, future work and references}
 \textbf{Conclusions.} A high benchmark score did not show that a detector had learned what makes content false. All three detectors lost accuracy when the evidence changed, and better training helped only partly. Misinformation detectors therefore need varied training data and testing outside the benchmark they were trained on.
 
-\textbf{Future work.} Retest on fresh data, and train without source cues on more varied sources. Add retrieved evidence, such as fact-check articles, and let each detector answer ``Uncertain'' instead of guessing. The demo app could become a screening tool that explains its verdicts to fact-checkers and newsrooms, and extend to social media, other languages and video.
+\textbf{Future work.} Retest on fresh data, and train without source cues on more varied sources. Add retrieved evidence, such as fact-check articles, and let each detector answer ``Uncertain'' instead of guessing. A future end-to-end system could explain its outputs to fact-checkers and newsrooms, and could later extend to social media, other languages and video.
 
 \textbf{Acknowledgement.} This research was supported in part by computational resources provided through the National Artificial Intelligence Research Resource (NAIRR) Pilot, via the National Research Platform (NRP) JupyterHub, used for model training and experimentation.
 
@@ -349,17 +349,17 @@ Three patterns repeat. (1) \emph{A high score in familiar conditions did not pre
 \end{thebibliography}\end{multicols}
 
 \section{Code repositories and demonstrations}
-All code, saved results and notebooks behind this report are in one public repository that needs no sign-in:
+Code, notebooks and saved results:
 \begin{itemize}
-\item \textbf{Repository:} \url{https://github.com/RafiulPaceProjects/PPT-MIDTERM} (branch \texttt{presentation/eda-baselines}). The links below are pinned to a commit so they keep showing the version this report describes.
-\item \textbf{Notebooks (executed, with saved outputs):} \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/cea3002497fab4799b08ba7cba5d0660e7e5e2fb/final/01_Exploratory_Data_Analysis.ipynb}{01 Exploratory Data Analysis}, \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/cea3002497fab4799b08ba7cba5d0660e7e5e2fb/final/02_Baseline_Evaluation.ipynb}{02 Baseline Evaluation} and \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/cea3002497fab4799b08ba7cba5d0660e7e5e2fb/final/03_Fine_Tuning.ipynb}{03 Fine-Tuning}; and the text track \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/cea3002497fab4799b08ba7cba5d0660e7e5e2fb/final/text_track/Capstone_Harika_FINAL_Text_Track.ipynb}{(WELFake, ISOT, FakeNewsNet, LIAR)}.
-\item \textbf{Saved results:} \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/tree/cea3002497fab4799b08ba7cba5d0660e7e5e2fb/final/data_summaries}{\texttt{final/data\_summaries}} (EDA record, run results) and \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/tree/cea3002497fab4799b08ba7cba5d0660e7e5e2fb/final/receipts}{\texttt{final/receipts}} (tuning grid, selected model, test-once scores, calibration, hypothesis verdicts).
-\item \textbf{Demonstration:} none yet. The demo app (verdict, confidence and explanation for a text, an image, or an image with caption) is planned and appears in the architecture as a proposed component.
+\item \textbf{Repository:} \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/tree/presentation/eda-baselines}{PPT-MIDTERM, SARD presentation branch}.
+\item \textbf{Notebooks:} \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/presentation/eda-baselines/final/01_Exploratory_Data_Analysis.ipynb}{Exploratory data analysis}, \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/presentation/eda-baselines/final/02_Baseline_Evaluation.ipynb}{baseline evaluation}, \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/presentation/eda-baselines/final/03_Fine_Tuning.ipynb}{fine-tuning}, and \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/presentation/eda-baselines/final/text_track/Capstone_Harika_FINAL_Text_Track.ipynb}{the text track}.
+\item \textbf{Saved results:} \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/tree/presentation/eda-baselines/final/data_summaries}{\texttt{final/data\_summaries}} and \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/tree/presentation/eda-baselines/final/receipts}{\texttt{final/receipts}} (tuning, selected model, test-once scores, calibration and hypotheses).
+\item \textbf{Demonstration:} the capstone deck shows an interface prototype. End-to-end operation remains unverified for SARD.
 \end{itemize}
 
-\vspace{6pt}
+\vspace{0pt}
 \footnotesize\textbf{Contact.} Ananya Saravani Ganni: ag77876n@pace.edu \quad Harika Etikela: he64457n@pace.edu \quad Rafiul Haider: rh43950n@pace.edu\\ Dr.\ Krishna Bathula (advisor): kbathula@pace.edu
 
-\vspace{8pt}
+\vspace{0pt}
 AI was used
 \end{document}

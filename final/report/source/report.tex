@@ -12,7 +12,7 @@
 \newcommand{\figcap}[1]{{\footnotesize\itshape\color[gray]{0.3} #1}\par\vspace{2pt}}
 \begin{document}
 \begin{center}
-{\LARGE\bfseries Multimodal Misinformation: What Does Each Kind of Evidence Tell Us?}\\[3pt]
+{\LARGE\bfseries Testing Input Evidence and System Decisions in Misinformation Classification}\\[3pt]
 Ananya Saravani Ganni, Harika Etikela, Raf{}iul Haider \,$\cdot$\, Advisor: Dr.\ Krishna Bathula\\[1pt]
 {\small\itshape CS 668 Analytics Capstone, Seidenberg School of CSIS, Pace University, 2026}
 \end{center}
@@ -27,7 +27,7 @@ Ananya Saravani Ganni, Harika Etikela, Raf{}iul Haider \,$\cdot$\, Advisor: Dr.\
 \small Images: detector score (AUC), 224 px, unseen generators & \small 0.467 when trained on one dataset (CIFAKE) & \small Trained on seven generators instead & \small 0.886\\
 \small Image + caption: balanced score (macro-F1) & \small 0.204 off the shelf & \small Extra training & \small 0.602\\\bottomrule
 \end{tabular}\par
-\figcap{Reading the scores: higher is better. AUC runs from 0.5 (guessing) to 1 (perfect). Macro-F1 runs from 0 to 1 and counts every category equally. A ``majority baseline'' is what you get by always giving the most common answer.}
+\figcap{Reading the scores: higher is better. AUC runs from 0 to 1, with 0.5 expected for random ranking. Macro-F1 runs from 0 to 1 and counts every category equally. A ``majority baseline'' is what you get by always giving the most common answer.}
 
 \sect{Data we used, and what exploring it showed}
 {\footnotesize\renewcommand{\arraystretch}{1.05}
@@ -46,7 +46,7 @@ Image + caption & MMFakeBench [2] & 10,000 test items, 4 classes: 3,000 original
 \end{tabular}}\par\vspace{2pt}
 {\footnotesize\textbf{Detectors.} Text: linear SVM (TF-IDF) and fine-tuned DistilBERT [5], probabilities averaged. Image: frozen CLIP and DINOv2 plus frequency features with a trained classifier; ResNet18 baseline. Image + caption: LAYA-Vision [3], frozen and fine-tuned.}\par\vspace{2pt}
 \begin{center}\includegraphics[width=0.62\textwidth]{figures/fig1_workflow.pdf}\end{center}\vspace{-5pt}
-\figcap{Figure 1. Three detectors, scored separately, with a shared verdict format. The demo app is planned.}
+\figcap{Figure 1. Three detectors are scored separately. A shared interface is proposed for these experiments; the capstone deck shows an interface prototype, but end-to-end operation has not been verified for SARD.}
 
 \sect{News text: great on familiar news, weak on new sources}
 \begin{center}\includegraphics[width=0.86\textwidth]{figures/fig2_text.pdf}\end{center}\vspace{-6pt}\par
@@ -55,7 +55,7 @@ Image + caption & MMFakeBench [2] & 10,000 test items, 4 classes: 3,000 original
 \textbf{A shortcut.} The news agency name ``Reuters'' appeared in 61.8\% of real but only 1.6\% of fake training articles. Removing it from cleaned text barely changed accuracy (96.5\% to 96.2\%, SVM). Tools that explain predictions (LIME [7], SHAP [8]) show other source and style words also matter.
 \end{minipage}\hfill
 \begin{minipage}[t]{0.485\textwidth}\small
-\textbf{A warning sign.} We used two text models. When they disagreed, their combined answer was right less often: 87.1\% against 99.9\% on familiar news, and 41.1\% against 63.5\% on FakeNewsNet. This did not hold for LIAR's short claims.
+\textbf{A warning sign.} The linear SVM and DistilBERT disagreed on 303 WELFake test articles. Their probability-averaging ensemble was right less often on disagreements: 87.1\% against 99.9\% on familiar news, and 41.1\% against 63.5\% on FakeNewsNet. This did not hold for LIAR's short claims.
 \end{minipage}
 
 \newpage
@@ -68,10 +68,10 @@ Can the detector tell a real photo from a generated one? A ``generator'' is the 
 \sect{Image + caption: extra training helped on one test only}
 Here the model judges a picture and its caption together. ``Fine-tuned'' means it received extra training.\par\vspace{2pt}
 \includegraphics[width=\textwidth]{figures/fig5_combined.pdf}\par
-\figcap{Figure 5. Compare bars within a benchmark only. Macro-F1 averages per-category F1 and is not percent correct. The fine-tuned model was chosen on a 105-item tuning split; the MMFakeBench test split was scored once (9,999 pairs).}
-{\small\textbf{Without extra training} (frozen model), it picked the right one of four MMFakeBench categories 27.93\% of the time from text alone and 26.42\% with the image added, so the image did not help. \textbf{With extra training,} macro-F1 rose from 0.204 to 0.602 (gain +0.398, 95\% range +0.385 to +0.411), but NewsCLIPpings and VERITE did not improve. \textbf{A caution:} two fields saying where an item came from (provenance) reached 91.5\% accuracy when fitted on validation data (95.0\% as an in-sample ceiling). A high score does not always mean the content was understood.}\par\vspace{3pt}
-{\small\textbf{The takeaway:} do not trust a detector on its test score alone. Next steps are to test the two-model warning sign on more news sources, rely less on publisher style, test more image sources and generators, and build a demo that says ``uncertain'' when unsure. Interested in extending this? Contact us below.}\par\vspace{3pt}
-{\small\textbf{Limits.} The three areas use different data and scores, so they cannot be compared with each other. The familiar-news test set (WELFake) was viewed during development. The new-source set (FakeNewsNet) has only 426 articles, from a third-party text copy. The MMFakeBench test split had been inspected before the fine-tuned model was scored, and the model was chosen on only 105 tuning items, so read that gain as descriptive. Blur tests from an earlier ResNet18 run are not reported because their saved outputs are not yet archived.}\par\vspace{2pt}
+\figcap{Figure 5. Compare bars within each benchmark. Blue bars show the MMFakeBench model on 9,999 matched pairs, the NewsCLIPpings specialist, and transfer of the MMFakeBench model to VERITE. Macro-F1 averages per-category F1.}
+{\small\textbf{Without extra training} (frozen model), it picked the right one of four MMFakeBench categories 27.93\% of the time from text alone and 26.42\% with the image added, so the image did not help. \textbf{With extra training,} macro-F1 rose from 0.204 to 0.602 (gain +0.398, 95\% range +0.385 to +0.411). In separate evaluations, the NewsCLIPpings specialist scored 51.04\% versus 51.41\% for the base checkpoint, while the MMFakeBench-trained checkpoint scored 35.06\% on VERITE versus 34.67\% for the base checkpoint. \textbf{A caution:} two fields saying where an item came from (provenance) reached 91.5\% accuracy when fitted on validation data (95.0\% as an in-sample ceiling). A high score does not always mean the content was understood.}\par\vspace{3pt}
+{\small\textbf{The takeaway:} do not trust a detector on its test score alone. Next steps are to test the two-model warning sign on more news sources, rely less on publisher style, test more image sources and generators, and develop the proposed shared interface and verify its end-to-end operation, including an ``uncertain'' option. Interested in extending this? Contact us below.}\par\vspace{3pt}
+{\small\textbf{Limits.} The three areas use different data and scores, so they cannot be compared with each other. The familiar-news test set (WELFake) was viewed during development. The new-source set (FakeNewsNet) has only 426 articles, from a third-party text copy. The MMFakeBench test split had been inspected before the fine-tuned model was scored, and the model was chosen on only 105 tuning items, so read that gain as descriptive. Earlier Part 1 image claims are omitted because the original notebook is unavailable; the image results reported here are from the verified Part 2 GenImage analysis. Blur tests from an earlier ResNet18 run are not reported because their saved outputs are not archived.}\par\vspace{2pt}
 \hrule\vspace{2pt}
 {\footnotesize\textbf{Contact}\\
 Ananya Saravani Ganni: ag77876n@pace.edu \quad Harika Etikela: he64457n@pace.edu \quad Raf{}iul Haider: rh43950n@pace.edu \quad Dr.\ Krishna Bathula (advisor): kbathula@pace.edu}\par\vspace{2pt}

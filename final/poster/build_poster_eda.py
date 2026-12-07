@@ -164,7 +164,7 @@ tcap.top = Inches(TABLE_BOTTOM + 0.2)
 
 # ---------- column 2: WELFake figure (now Figure 2) above 'Text detector' ----------
 pic, cap = by[129], by[130]
-FIG_W = 8.0
+FIG_W = 9.2
 ratio = pic.height / pic.width
 pic.width, pic.height = Inches(FIG_W), int(Inches(FIG_W) * ratio)
 COL2_X = 12.9

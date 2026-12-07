@@ -28,7 +28,7 @@ PASS  10,000 test items
 PASS  3,000 original, 3,000 text altered, 1,000 image altered, 3,000 mismatched 
 PASS  109 test rows repeat text 
 PASS  28 image groups 
-PASS  7,024 pairs, balanced 3,512 real, 3,512 falsified 
+PASS  7,024 validation pairs, balanced 3,512 real, 3,512 falsified 
 PASS  5,943 unique images 
 PASS  1,001 rows: 338 true, 338 miscaptioned, 325 out of context 
 PASS  Its paper documents 1,000 rows 

@@ -40,7 +40,7 @@ checks = [  # (text as it appears in the report, expected value as the same stri
  ("3,000 original, 3,000 text altered, 1,000 image altered, 3,000 mismatched", "3,000 original, 3,000 text altered, 1,000 image altered, 3,000 mismatched"),
  ("109 test rows repeat text", f"{eda['datasets']['MMFakeBench']['duplicate_normalized_text_rows']} test rows repeat text"),
  ("28 image groups", f"{eda['datasets']['MMFakeBench']['image_byte_duplicate_groups_crossing_val_test']} image groups"),
- ("7,024 pairs, balanced 3,512 real, 3,512 falsified", f"{eda['datasets']['NewsCLIPpings']['rows']:,} pairs, balanced {eda['datasets']['NewsCLIPpings']['class_support']['pristine']:,} real, {eda['datasets']['NewsCLIPpings']['class_support']['falsified']:,} falsified"),
+ ("7,024 validation pairs, balanced 3,512 real, 3,512 falsified", f"{eda['datasets']['NewsCLIPpings']['rows']:,} validation pairs, balanced {eda['datasets']['NewsCLIPpings']['class_support']['pristine']:,} real, {eda['datasets']['NewsCLIPpings']['class_support']['falsified']:,} falsified"),
  ("5,943 unique images", f"{eda['datasets']['NewsCLIPpings']['unique_images_streamed']:,} unique images"),
  ("1,001 rows: 338 true, 338 miscaptioned, 325 out of context", f"{eda['datasets']['VERITE']['rows']:,} rows: {eda['datasets']['VERITE']['class_support']['true']} true, {eda['datasets']['VERITE']['class_support']['miscaptioned']} miscaptioned, {eda['datasets']['VERITE']['class_support']['out-of-context']} out of context"),
  ("Its paper documents 1,000 rows", f"Its paper documents {eda['datasets']['VERITE']['documented_rows']:,} rows"),

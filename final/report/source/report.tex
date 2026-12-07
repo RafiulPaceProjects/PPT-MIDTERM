@@ -13,7 +13,7 @@
 \begin{document}
 \begin{center}
 {\LARGE\bfseries Multimodal Misinformation: What Does Each Kind of Evidence Tell Us?}\\[3pt]
-Ananya Saravani Ganni, Harika Etikela, Rafiul Haider \,$\cdot$\, Advisor: Dr.\ Krishna Bathula\\[1pt]
+Ananya Saravani Ganni, Harika Etikela, Raf{}iul Haider \,$\cdot$\, Advisor: Dr.\ Krishna Bathula\\[1pt]
 {\small\itshape CS 668 Analytics Capstone, Seidenberg School of CSIS, Pace University, 2026}
 \end{center}
 \vspace{-5pt}\hrule\vspace{4pt}
@@ -35,13 +35,13 @@ Ananya Saravani Ganni, Harika Etikela, Rafiul Haider \,$\cdot$\, Advisor: Dr.\ K
 \toprule\textbf{Track} & \textbf{Dataset} & \textbf{Size and labels} & \textbf{What exploring it showed}\\\midrule
 Text & WELFake [4] & 63,678 articles after removing 8,456 duplicates; split 70/15/15 & Always guessing ``real'' scores 54.6\%. The word ``Reuters'' is a shortcut (see below).\\
  & ISOT & 10,000 articles sampled from 39,105 & Every article also appears in WELFake, so it is not an unseen test.\\
- & FakeNewsNet [6] & 426 articles (245 real, 181 fake) left from 556 after cleaning & Text is a third-party copy; 0 articles overlap WELFake. Majority baseline 57.5\%.\\
+ & FakeNewsNet [6] & 426 articles (245 real, 181 fake) left from 556 after cleaning & Text is a third-party copy; a first-200-letter check found 1 of 426 articles in WELFake. Majority baseline 57.5\%.\\
  & LIAR [9] & 12,810 short claims, 44.1\% fake & Claims, not articles. Majority baseline 55.9\%.\\\midrule
 Image & CIFAKE [10] & 10,000 train and 4,000 test images; fakes from Stable Diffusion v1.4 & Its fakes are close relatives of generators in training, so it tests a new dataset more than a new generator.\\
  & GenImage [11] & Seven generators, each held out in turn; 28,000 training and 7,000 evaluation images; real images matched to the fake count & Tests whether a detector spots a generator it never saw.\\
  & StyleGAN faces & 2,000 test images & New generator and new content (faces).\\\midrule
 Image + caption & MMFakeBench [2] & 10,000 test items, 4 classes: 3,000 original, 3,000 text altered, 1,000 image altered, 3,000 mismatched & Source names give away the label: a rule using only the source, fitted on validation data, reached 91.5\%. 109 test rows repeat text; 28 image groups appear in both validation and test; 1 image file is corrupt.\\
- & NewsCLIPpings & 7,024 pairs, balanced 3,512 real, 3,512 falsified & 5,943 unique images, so images are reused across pairs.\\
+ & NewsCLIPpings & 7,024 validation pairs, balanced 3,512 real, 3,512 falsified & 5,943 unique images, so images are reused across pairs.\\
  & VERITE & 1,001 rows: 338 true, 338 miscaptioned, 325 out of context & Its paper documents 1,000 rows. We could not resolve the one-row difference.\\\bottomrule
 \end{tabular}}\par\vspace{2pt}
 {\footnotesize\textbf{Detectors.} Text: linear SVM (TF-IDF) and fine-tuned DistilBERT [5], probabilities averaged. Image: frozen CLIP and DINOv2 plus frequency features with a trained classifier; ResNet18 baseline. Image + caption: LAYA-Vision [3], frozen and fine-tuned.}\par\vspace{2pt}
@@ -74,7 +74,7 @@ Here the model judges a picture and its caption together. ``Fine-tuned'' means i
 {\small\textbf{Limits.} The three areas use different data and scores, so they cannot be compared with each other. The familiar-news test set (WELFake) was viewed during development. The new-source set (FakeNewsNet) has only 426 articles, from a third-party text copy. The MMFakeBench test split had been inspected before the fine-tuned model was scored, and the model was chosen on only 105 tuning items, so read that gain as descriptive. Blur tests from an earlier ResNet18 run are not reported because their saved outputs are not yet archived.}\par\vspace{2pt}
 \hrule\vspace{2pt}
 {\footnotesize\textbf{Contact}\\
-Ananya Saravani Ganni: ag77876n@pace.edu \quad Harika Etikela: he64457n@pace.edu \quad Rafiul Haider: rh43950n@pace.edu \quad Dr.\ Krishna Bathula (advisor): kbathula@pace.edu}\par\vspace{2pt}
+Ananya Saravani Ganni: ag77876n@pace.edu \quad Harika Etikela: he64457n@pace.edu \quad Raf{}iul Haider: rh43950n@pace.edu \quad Dr.\ Krishna Bathula (advisor): kbathula@pace.edu}\par\vspace{2pt}
 {\scriptsize\textbf{Acknowledgement.} This research was supported in part by computational resources provided through the National Artificial Intelligence Research Resource (NAIRR) Pilot, via the National Research Platform (NRP) JupyterHub, used for model training and experimentation.\\[0pt]
 [1] Geirhos et al., Shortcut learning in deep neural networks, Nat.\ Mach.\ Intell., 2020. [2] Liu et al., MMFakeBench, ICLR, 2025. [3] ConvAI Innovations, Laya model card, accessed Nov.\ 16, 2026. [4] Verma et al., WELFake, IEEE TCSS, 2021. [5] Sanh et al., DistilBERT, 2019. [6] Shu et al., FakeNewsNet, arXiv:1809.01286, 2018. [7] Ribeiro et al., LIME, KDD, 2016. [8] Lundberg and Lee, SHAP, NeurIPS, 2017. [9] Wang, LIAR, ACL, 2017. [10] Bird and Lotfi, CIFAKE, IEEE Access, 2024. [11] Zhu et al., GenImage, NeurIPS Datasets and Benchmarks, 2023.}\par\vspace{3pt}
 {\footnotesize AI was used}

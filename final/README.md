@@ -20,4 +20,4 @@ The full training run, with its logs, is in `../finals/notebook/LAYA_MainRun_Exe
 - [Five-slide rapid talk PDF and editable PowerPoint](rapid-talk/)
 - [Revision and requirements checklists](checklists/)
 
-The poster QR opens the revised full report. The standalone abstract uses the verified GenImage results. Pace's published A-15 remains the program record. Physical print proof, team review, and advisor approval are pending.
+The team-reviewed poster QR opens the team-reviewed full report. The standalone abstract uses the verified GenImage results. Pace's published A-15 remains the program record. Physical print proof and advisor approval are pending.

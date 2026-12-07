@@ -4,10 +4,10 @@
     36
   ],
   "page_count": 1,
-  "pdf_sha256": "a2eb0f26bdf14e0b64444e041c1340267f340f20fd6652ed617170b644e759f6",
-  "pptx_sha256": "2433df7e77a2e72b6aacd29c869586bfc177dcfc8582bcd48e132f19ff84628b",
-  "source_pptx_sha256": "b57cffec1a4c40c0ed4a588331ba34bb17598e6eb302cbbfd375020b5825a79f",
-  "embedded_vector_artworks": 8,
+  "pdf_sha256": "0f8a5c0ea66929e50841560eec58de0dc44987321cb353368c59918f599e972e",
+  "pptx_sha256": "a7c4a04875350a92966828167457d7157f0e38ea7b0333967af09d3071e77d67",
+  "source_pptx_sha256": "43706170eb32839bd2c8961195d3f1d6d23bd82f7a026b936e6ab10a3ff430e0",
+  "embedded_vector_artworks": 0,
   "figure_order": [
     1,
     2,
@@ -60,12 +60,17 @@
       "caption_gap_in": 0.14
     }
   },
-  "report_url": "https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/a43cb2d4d5bbc1d7a741ae98948fbf3a61f5ab9b/final/report/SARD26_Full_Report_CS668_Team3.pdf",
+  "report_url": "https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/267a0e8125239a7328d7d97806b5281e7292a1cc/final/report/SARD26_Full_Report_CS668_Team3.pdf",
   "verified_text": [
     "NewsCLIPpings specialist and VERITE transfer",
     "SVM and DistilBERT disagreement",
     "four Pace contacts",
-    "NAIRR acknowledgement",
-    "AI disclosure"
-  ]
+    "NAIRR acknowledgement"
+  ],
+  "embedded_raster_research_figures": 8,
+  "research_figure_effective_ppi": [
+    200,
+    213
+  ],
+  "team_review": "Confirmed by the user"
 }

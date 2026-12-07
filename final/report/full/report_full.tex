@@ -1,0 +1,356 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=4pt]{caption}
+\usepackage[hidelinks,colorlinks=true,urlcolor=blue!55!black,linkcolor=black]{hyperref}
+\definecolor{navy}{HTML}{1F3A5F}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=1.4em}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\figw}[2]{\includegraphics[width=#2\textwidth]{figures/#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\emergencystretch=3em
+\begin{document}
+\pagestyle{plain}
+
+\begin{center}
+{\LARGE\bfseries\color{navy} Testing Input Evidence and System Decisions\\[2pt] in Misinformation Classification}\\[6pt]
+{\large Full project report for the SARD 2026 poster}\\[6pt]
+Ananya Saravani Ganni, Harika Etikela, Rafiul Haider \quad Advisor: Dr.\ Krishna Bathula\\
+CS 668 Analytics Capstone, Seidenberg School of Computer Science and Information Systems, Pace University, 2026\\[4pt]
+{\small Code and data summaries: \url{https://github.com/RafiulPaceProjects/PPT-MIDTERM} (see Section~8)}
+\end{center}
+
+\vspace{2pt}\hrule\vspace{6pt}
+{\small\textbf{How this report is organized.} It follows the SARD 2026 guideline for the document behind the poster's QR code: (1) research problem and objectives; (2) literature review and research gap; (3) dataset sources and preparation; (4) system architecture and methodology; (5) experimental settings, models and evaluation procedures; (6) complete results, comparative analysis and limitations; (7) conclusions, future work and references; (8) links to code repositories and demonstrations. A shorter two-page summary is also published in the same repository.}
+\vspace{2pt}\hrule
+
+\section{Research problem and objectives}
+\textbf{Problem.} A misinformation detector can score very well on the benchmark it was trained on and still fail on a new source, a new image generator, or an altered picture. One reason is shortcut learning: the model uses a cue that happens to correlate with the label in that benchmark, such as a publisher name, the visual signature of one generator, or the field that says where an item came from, instead of evidence about whether the content is false \cite{geirhos}. A high test score therefore does not show that a detector learned what makes content false.
+
+\textbf{Research questions.} We study three kinds of evidence, one question for each:
+\begin{enumerate}
+\item \textbf{Text.} Does a text detector rely on a single publisher word, and does its accuracy hold on news from sources it never saw?
+\item \textbf{Image.} Does training on more image generators help a detector on generators it has never seen, and how does image size change the answer?
+\item \textbf{Image plus caption.} Does showing the image help a vision-language model that judges an image together with its caption, and does extra training on a small set change what it can do?
+\end{enumerate}
+
+\textbf{Objectives.}
+\begin{itemize}
+\item Build one detector for each kind of evidence (text, image, image plus caption) and score each on data it was trained on and on data from outside that benchmark.
+\item Change one piece of evidence at a time (remove a cue, hold out a generator, add or remove the image) so that a change in score can be attributed to that piece.
+\item Audit every dataset before using it, and report cues, duplicates and overlaps that would inflate a score.
+\item Report every result with its baseline, its uncertainty where we can estimate it, and its limits, including results that did not go the way we predicted.
+\end{itemize}
+
+\textbf{Contribution.} The project's contribution is a common design, targeted evidence comparisons within three tasks, together with a record of which common benchmark shortcuts were present in each. The three detectors are scored separately and the shared verdict interface (verdict, confidence, explanation) and the demo app are planned, not built (Figure~\ref{fig:arch}).
+
+\section{Literature review and research gap}
+\textbf{Shortcuts and spurious cues.} Geirhos et al.\ describe shortcut learning: models that solve a benchmark through cues that do not transfer to the intended task \cite{geirhos}. This is the central worry of our project, and each track tests it with a different cue.
+
+\textbf{Text.} WELFake \cite{welfake} merges several earlier news collections into one labeled set of about 72\,000 articles, and has become a common training set for fake-news classifiers. FakeNewsNet \cite{fnn} collects news articles with PolitiFact fact-check labels, and LIAR \cite{liar} provides short PolitiFact statements with six truthfulness labels, which we map to two. DistilBERT \cite{distilbert} is a smaller, faster version of BERT that we fine-tune. Explanation tools such as LIME \cite{lime} and SHAP \cite{shap} show which words a text model relies on, which motivated our check that source and style words other than one publisher name also matter.
+
+\textbf{Images.} CIFAKE \cite{cifake} pairs real photographs with images made by Stable Diffusion v1.4. GenImage \cite{genimage} provides real images and images from many generators so that detectors can be tested on a generator they were not trained on. Two known pitfalls shaped our setup. Generated-image detectors can learn file-format differences (for example real images stored as JPEG and fakes as PNG) \cite{grommelt}, so we re-encode every image the same way. Generators leave frequency traces from up-sampling \cite{frank}, while features from large pretrained models such as CLIP \cite{clip} transfer across generators when used with a simple classifier \cite{ojha}; DINOv2 \cite{dino} offers self-supervised features that keep more local texture. We use all three cues and compare them. ResNet18 \cite{resnet} is our fine-tuned single-source reference.
+
+\textbf{Images with captions.} MMFakeBench \cite{mmfake} is a mixed-source benchmark for large vision-language models with three kinds of distortion: textual veracity distortion, visual veracity distortion, and cross-modal consistency distortion (mismatched image and text). NewsCLIPpings \cite{ncp} builds out-of-context image and caption pairs automatically, and VERITE \cite{verite} was built to control unimodal bias, that is, to stop a detector from succeeding using only the text or only the image. LAYA-Vision \cite{laya} is the vision-language checkpoint we evaluate frozen and fine-tuned. Low-rank adaptation \cite{lora} and temperature scaling \cite{guo} are the parameter-efficient training and calibration methods we compare against full fine-tuning.
+
+\textbf{Research gap.} The works above mostly report how well a model scores on a benchmark. They do not, within one study, apply the same kind of intervention to text, images, and image-caption pairs: change the evidence available to the detector (a publisher cue, the generators seen in training, whether the image is shown) and measure how far the score moves. Our own audit also found that benchmarks differ in how much they leak: a rule that uses only the source fields of MMFakeBench reaches 91.5\% accuracy, and ISOT lies entirely inside WELFake. The gap this project addresses is therefore a comparison across three tasks of how much of a detector's score survives when the evidence changes, with every benchmark audited first.
+
+\section{Dataset sources and preparation}
+Ten datasets are used. Table~\ref{tab:data} gives size, labels, and what exploring each one showed; the subsections give sources and preparation steps. Sizes are from the saved exploratory data analysis (EDA) record and from the executed notebooks.
+
+\begin{table}[H]\centering\small
+\caption{Datasets, sizes and what exploring each showed.}\label{tab:data}
+\begin{tabularx}{\textwidth}{@{}l l Y Y@{}}
+\toprule
+Track & Dataset & Size and labels & What exploring it showed\\
+\midrule
+Text & WELFake & 63,678 articles after 8,456 duplicates removed; train/val/test 44,574 / 9,552 / 9,552 & Always guessing ``real'' scores 54.6\%. ``Reuters'' in 61.8\% of real but 1.6\% of fake training articles.\\
+Text & ISOT & 10,000 articles sampled from 39,105 & Every article also appears in WELFake; not an unseen test.\\
+Text & FakeNewsNet & 426 articles (245 real, 181 fake), kept from 556 after cleaning & Third-party copy of the text; a first-200-letter check found 1 of 426 articles in WELFake. Majority 57.5\%.\\
+Text & LIAR & 12,810 short claims, 44.1\% fake & Claims, not articles. Majority 55.9\%.\\
+Image & CIFAKE & 10,000 train, 4,000 test images; fakes from Stable Diffusion v1.4 & Close relatives of this generator are in GenImage training: a new dataset more than a new generator.\\
+Image & GenImage & 7 generators; 28,000 training and 7,000 evaluation images sampled & Each generator is held out in turn. All images get the same crop, resize and JPEG steps.\\
+Image & StyleGAN faces & 2,000 test images & New generator and new content (faces).\\
+Image + caption & MMFakeBench & 10,000 test items: 3,000 original, 3,000 text altered, 1,000 image altered, 3,000 mismatched & Source fields reveal the label (91.5\% rule). 109 test rows repeat text; 28 image groups in both validation and test; 1 image fails to decode.\\
+Image + caption & NewsCLIPpings & 7,024 validation pairs: 3,512 real, 3,512 falsified & Balanced by construction; 5,943 unique images, so images are reused across pairs.\\
+Image + caption & VERITE & 1,001 rows: 338 true, 338 miscaptioned, 325 out of context & Documentation lists 1,000 rows; the one-row difference is unresolved.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Text datasets}
+\textbf{WELFake} \cite{welfake}: 72,134 articles; the text field is the title joined to the body. We removed 8,456 exact duplicates, leaving 63,678, and split them 70/15/15 (stratified by label, seed 42) into 44,574 training, 9,552 validation and 9,552 test articles. \textbf{ISOT:} the true and fake collections were combined, title and body joined, empty texts and texts with conflicting labels dropped, duplicates removed, and 10,000 articles sampled (seed 42) from 39,105. \textbf{LIAR} \cite{liar}: the training, validation and test files were combined; pants-fire, false and barely-true became ``fake'' and half-true, mostly-true and true became ``real''; after removing duplicates 12,810 claims remain. \textbf{FakeNewsNet} \cite{fnn} (PolitiFact portion): 556 rows in the raw file; removing blank text left 513, removing texts shorter than 200 characters left 448, and removing exact duplicates left 426 (245 real, 181 fake; median length 2,825 characters). The text comes from a third-party copy rather than the original pages.
+
+\subsection{Image datasets}
+\textbf{GenImage} \cite{genimage} was read from a third-party Hugging Face mirror (Tiny-GenImage) of seven generators: ADM, BigGAN, GLIDE, Midjourney, Stable Diffusion 1.5, VQDM and Wukong. The training split provides the training pools (28,000 images sampled) and the validation split provides 7,000 evaluation images never used in training. \textbf{CIFAKE} \cite{cifake} was downloaded from Kaggle; 10,000 training and 4,000 test images were used. \textbf{StyleGAN faces} supply 2,000 test images. To remove file-format shortcuts \cite{grommelt}, every image, real or fake, is center-cropped, resized from its original to the target size (32, 64, 128 or 224 pixels), and re-saved as JPEG with a random quality drawn from the same range.
+
+\subsection{Image-caption datasets}
+\textbf{MMFakeBench} \cite{mmfake}: the official test split has 10,000 items in four classes; one image fails to decode, so 9,999 are scored. For training, 700 items were carved from MMFakeBench into 490 training, 105 tuning and 105 calibration records, shuffled with a pinned seed. The source fields (text source and image source) are never given to the model. \textbf{NewsCLIPpings} \cite{ncp}: the 7,024 validation pairs use VisualNews images that were streamed from a 91\,GB archive and never saved; its annotations are on disk. \textbf{VERITE} \cite{verite}: 1,001 rows from the repository CSV; it is scored only, never trained on.
+
+\subsection{What the audit found}
+The audit changed how results are read. (i) \emph{Label shortcuts:} a rule that uses only the two source fields of MMFakeBench reaches 91.5\% accuracy when fitted on validation data (14 distinct source pairs; 95.0\% when fitted and scored on the same test data, an in-sample ceiling). (ii) \emph{Overlap:} ISOT lies inside WELFake, and CIFAKE's generator is a close relative of generators in GenImage training. (iii) \emph{Leakage and duplicates:} 109 MMFakeBench test rows repeat text and 28 image groups appear in both validation and test. (iv) \emph{Size and balance:} FakeNewsNet is small (426), NewsCLIPpings is balanced by construction, and VERITE's row count differs from its documentation by one.
+
+\section{System architecture and methodology}
+Figure~\ref{fig:arch} shows the overall design: three detectors, one for each kind of evidence, each producing task-specific scores. The shared interface that would combine them into a verdict, confidence and explanation is proposed, not built.
+\begin{figure}[H]\centering\figw{fig02_system_overview_architecture__source_015f_fig1__10p2x5p8in.pdf}{0.78}
+\caption{System architecture. Each detector produces task-specific scores; the shared interface is planned.}\label{fig:arch}\end{figure}
+
+\subsection{Text detector}
+Articles are turned into TF-IDF features (50,000 terms, word unigrams and bigrams, minimum document frequency 2). Four classical models are trained on them: naive Bayes, logistic regression, a linear support vector machine (SVM) and a random forest. A DistilBERT model is fine-tuned on the raw text. The final text detector averages the fake-class probabilities of a calibrated linear SVM (Platt scaling fitted on the validation split) and the fine-tuned DistilBERT. To test the publisher cue, a separate SVM is refit with the token ``reuters'' removed and evaluated on the same 9,552 test articles. Figure~\ref{fig:text} shows the data flow.
+\begin{figure}[H]\centering\figw{fig01_welfake_text_workflow__source_015f_fig2__10p2x4p4in.pdf}{0.78}
+\caption{WELFake data preparation, model fitting and evaluation. ISOT overlaps WELFake.}\label{fig:text}\end{figure}
+
+\subsection{Image detector}
+Three kinds of cue are extracted from each image: 42 frequency numbers (radial power spectrum of the noise residual and of the image, plus residual and colour statistics), 512 numbers from CLIP ViT-B/16, and 768 numbers from DINOv2-small (the class token and the mean patch token). Images of every size are up-sampled to 224 pixels for CLIP and DINOv2, so the backbones are identical. Each block is standardized and scaled by one over the square root of its size, and the blocks are concatenated into a fusion vector scored by a small multilayer perceptron (one hidden layer of 256 units, GELU, dropout 0.3). The detector is trained and tested separately at four image sizes. Removing one block at a time shows which cue carries transfer. A fine-tuned ResNet18 is the single-source reference. Figure~\ref{fig:img} shows the pipeline.
+\begin{figure}[H]\centering\figw{fig03_image_pipeline__source_015f_fig3__10p2x4p0in.pdf}{0.78}
+\caption{Image pipeline. The fusion head is fitted on frozen features; the fine-tuned ResNet18 is a separate comparator.}\label{fig:img}\end{figure}
+
+\subsection{Image plus caption detector}
+LAYA-Vision \cite{laya} is a vision-language checkpoint with about 201 million parameters that answers typed questions about an image and its caption: a native choice question (which class is this?) and a binary question (would this be labelled fake?). It is used in three ways (Figure~\ref{fig:laya}): frozen with text only, frozen with image and text, and fine-tuned. Fine-tuning trains the language encoder and the decision head (114.7 million parameters) with the vision tower frozen; a second arm trains low-rank adapters \cite{lora} instead. Two training losses (``rlcd'' and ``soft\_ce'') and three step budgets (245, 490 and 735) make a 12-run grid. The model sees the image and caption only, never the source fields. A temperature is fitted on the 105 reserved calibration records after selection \cite{guo}.
+\begin{figure}[H]\centering\figw{fig04_laya_multimodal_pipeline__source_015f_fig4__10p2x3p5in.pdf}{0.78}
+\caption{LAYA-Vision pipeline. The reported metrics use the four native classes.}\label{fig:laya}\end{figure}
+
+\section{Experimental settings, models and evaluation procedures}
+\subsection{Settings by track}
+\begin{table}[H]\centering\small
+\caption{Models and settings. All seeds are fixed so a run can be repeated.}\label{tab:settings}
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+Component & Setting\\
+\midrule
+Text split & 70/15/15 stratified, seed 42; 44,574 / 9,552 / 9,552\\
+TF-IDF & 50,000 features, 1--2 grams, minimum document frequency 2\\
+Classical models & Naive Bayes; logistic regression (C = 1.0, 1,000 iterations); linear SVM (C = 1.0, 1,000 iterations); random forest (100 trees); seed 42\\
+Reuters ablation & Linear SVM refit with the token ``reuters'' removed from the cleaned TF-IDF vocabulary\\
+DistilBERT & distilbert-base-uncased; maximum length 256 tokens; 2 epochs; learning rate 2e-5; batch size 16 (training) and 64 (evaluation); seed 42\\
+Text ensemble & Average of fake-class probabilities: Platt-calibrated SVM and DistilBERT; decision at 0.5\\
+Image sizes & 32, 64, 128 and 224 pixels; every model trained and tested at each size\\
+Image cues & 42 frequency features; CLIP ViT-B/16 (512); DINOv2-small (768); fusion of all three\\
+Fusion head & MLP 256 hidden units, GELU, dropout 0.3; AdamW, learning rate 1e-3, weight decay 1e-2; up to 60 epochs with early stopping (patience 8); small Gaussian feature noise; decision threshold set on validation images from the training generators only\\
+Generalization design & Leave-one-generator-out over seven GenImage generators, plus one fold that holds out the Stable Diffusion family (SD1.5 and Wukong); single-source comparison trained on CIFAKE only; fine-tuned ResNet18 reference\\
+LAYA grid & Full arm (language encoder and head, 114.7M parameters trained; encoder learning rate 1e-5, head 1e-3) and LoRA arm; losses rlcd and soft\_ce; 245, 490, 735 steps; 12 runs; selection on tuning split only\\
+LAYA data & 490 training, 105 tuning and 105 calibration records from MMFakeBench; MMFakeBench test split scored once; NewsCLIPpings and VERITE scored with no training on VERITE\\
+Compute & Image features and probes on a Colab T4 GPU; LAYA experiments on a rented GPU pod; NAIRR Pilot resources via NRP JupyterHub for model training and experimentation\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Metrics}
+\textbf{Accuracy} is the share of correct answers. A \textbf{majority baseline} is the accuracy of always giving the most common label; every accuracy is read against it. \textbf{ROC AUC} is the probability that a randomly chosen fake receives a higher score than a randomly chosen real image; it runs from 0.5 (guessing) to 1 and does not depend on a threshold. \textbf{Balanced accuracy} averages recall over the classes. \textbf{Macro-F1} averages the F1 score of each class with equal weight, so a model that ignores a rare class is penalized; it is not percent correct. \textbf{Expected calibration error (ECE)} measures the gap between a model's confidence and its accuracy (15 equal-width bins for the text detectors, 10 for LAYA-Vision), and the \textbf{Brier score} is the mean squared error of predicted probabilities.
+
+\subsection{Evaluation procedures}
+\begin{itemize}
+\item \textbf{Text.} Models are fitted on the training split, tuned on validation, and scored once on the 9,552 held-out WELFake test articles. FakeNewsNet and LIAR are zero-shot external tests (nothing from them is used in training). ISOT is reported but labelled as overlapping WELFake.
+\item \textbf{Image.} Each generator is held out in turn; AUC is the mean over single-generator folds and ranges are 95\% bootstrap intervals. The final detector is retrained on all seven generators and scored on CIFAKE and StyleGAN faces. Ablations are paired: the drop in AUC when one cue is removed is computed on the same bootstrap samples.
+\item \textbf{Image plus caption.} The frozen model is scored on the full 10,000-item test split (9,999 decodable) under two input conditions, text only and image plus text, so the only change is the image. The fine-tuned model is scored once on the same rows and the two are compared with a paired bootstrap. The winner is chosen on the 105-item tuning split alone, and the success rule fixed in advance was a gain of at least 0.03 macro-F1, a bootstrap interval whose lower end is above zero, and no class recall dropping by more than 5 points.
+\item \textbf{Pre-registered predictions.} Five hypotheses (H1 to H5) about the LAYA experiment were written down before any cell ran, including the values we expected. Section~\ref{sec:results} reports each as met or not met.
+\end{itemize}
+
+\section{Complete results, comparative analysis and limitations}\label{sec:results}
+\subsection{Text: strong inside WELFake, weak on new sources}
+\textbf{Baselines.} The linear SVM on raw text reached 97.44\% on the 9,552 held-out WELFake articles, ahead of logistic regression, random forest and naive Bayes, and far above the 54.6\% majority baseline (Table~\ref{tab:base}, Figure~\ref{fig:base}).
+\begin{table}[H]\centering\small
+\caption{WELFake baselines. Validation and test accuracy; macro-F1 on test.}\label{tab:base}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Model & Val.\ accuracy & Test accuracy & Test macro-F1\\\midrule
+Linear SVM (raw text) & 0.9735 & 0.9744 & 0.9741\\
+Linear SVM (cleaned text) & 0.9679 & 0.9649 & 0.9646\\
+Linear SVM, ``reuters'' removed & 0.9640 & 0.9616 & 0.9612\\
+Logistic regression & 0.9563 & 0.9524 & 0.9520\\
+Random forest & 0.9415 & 0.9384 & 0.9377\\
+Naive Bayes & 0.8771 & 0.8760 & 0.8755\\
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[H]\centering\figw{fig5_welfake_raw_baseline.pdf}{0.62}
+\caption{Accuracy on 9,552 WELFake test articles. The majority-class reference is 54.6\%.}\label{fig:base}\end{figure}
+
+\textbf{The ``Reuters'' cue.} ``Reuters'' appears in 61.8\% of real but only 1.6\% of fake training articles, a possible shortcut. Removing it from cleaned text lowered accuracy from 96.49\% to 96.16\% (0.33 points). The cue helps a little but does not explain the score.
+
+\textbf{Transfer to new sources.} The two-model ensemble scored 99.48\% on WELFake, 56.10\% on FakeNewsNet and 50.95\% on LIAR, both external scores below their majority baselines (57.5\% and 55.9\%). ISOT reached 99.97\% but is not a fair test because its articles also appear in WELFake (Table~\ref{tab:trans}, Figure~\ref{fig:trans}).
+\begin{table}[H]\centering\small
+\caption{Text accuracy and expected calibration error (ECE) by test set. Majority baselines: WELFake 54.6\%, ISOT 54.2\%, FakeNewsNet 57.5\%, LIAR 55.9\%.}\label{tab:trans}
+\begin{tabular}{@{}l r rr rr rr@{}}\toprule
+ & & \multicolumn{2}{c}{SVM} & \multicolumn{2}{c}{DistilBERT} & \multicolumn{2}{c}{Ensemble}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Test set & $n$ & Acc. & ECE & Acc. & ECE & Acc. & ECE\\\midrule
+WELFake test & 9,552 & 0.9736 & 0.0048 & 0.9924 & 0.0066 & 0.9948 & 0.0177\\
+ISOT (overlaps WELFake) & 10,000 & 0.9960 & 0.0055 & 0.9994 & 0.0005 & 0.9997 & 0.0054\\
+FakeNewsNet & 426 & 0.6221 & 0.2528 & 0.5587 & 0.4178 & 0.5610 & 0.2553\\
+LIAR & 12,810 & 0.4657 & 0.3632 & 0.5142 & 0.4302 & 0.5095 & 0.2294\\
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[H]\centering\figw{fig6_text_ensemble_external_tests.pdf}{0.62}
+\caption{Text test accuracy. ISOT overlaps WELFake. FakeNewsNet and LIAR are external tests.}\label{fig:trans}\end{figure}
+The SVM on its own scored 62.21\% on FakeNewsNet, the only external score above its baseline; on LIAR it scored 46.57\%, below the 55.9\% baseline. DistilBERT was better calibrated on WELFake (ECE 0.0066) but far less so on FakeNewsNet (0.4178). Calibration error of the ensemble rose from 0.0177 on WELFake to 0.2553 on FakeNewsNet: the model stayed confident while its accuracy fell.
+
+\textbf{A warning sign: two-model disagreement.} On WELFake the ensemble was right 99.88\% of the time when the two models agreed and 87.13\% on the 303 articles where they disagreed. On FakeNewsNet the figures were 63.51\% and 41.13\% (141 disagreements). On LIAR the models disagreed on 6,641 of 12,810 claims and the signal failed (47.92\% when agreeing, 53.77\% when disagreeing). Disagreement could therefore flag uncertain articles for long news text, but not for short claims.
+
+\subsection{Image: more generators help, but transfer is fragile}
+\textbf{Which cues carry transfer (Table~\ref{tab:imgA}).} Averaged over held-out generators, the fusion of all three cues beat each cue alone at every size, and AUC rose with size from 0.693 at 32 pixels to 0.886 at 224 pixels.
+\begin{table}[H]\centering\small
+\caption{Mean held-out AUC over single-generator folds, by image size.}\label{tab:imgA}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Model & 32 px & 64 px & 128 px & 224 px\\\midrule
+Frequency features & 0.564 & 0.577 & 0.604 & 0.684\\
+CLIP & 0.667 & 0.689 & 0.771 & 0.851\\
+DINOv2 & 0.666 & 0.711 & 0.767 & 0.811\\
+Fusion of all cues & 0.693 & 0.775 & 0.852 & 0.886\\
+\bottomrule\end{tabular}\end{table}
+Removing one cue from the fusion changed held-out AUC by the following (positive means the cue helps; Table~\ref{tab:imgD}): CLIP mattered most at 128 and 224 pixels (drop 0.041 and 0.052), DINOv2 at 32 and 64 pixels (0.019 and 0.058), and frequency features never helped by more than 0.003 and slightly hurt at 128 and 224 pixels (change of $-0.003$ and $-0.013$).
+\begin{table}[H]\centering\small
+\caption{Held-out AUC drop when one cue is removed from the fusion (paired 95\% range).}\label{tab:imgD}
+\begin{tabular}{@{}rlrrr@{}}\toprule
+Size & Cue removed & AUC without & Drop & 95\% range\\\midrule
+32 & frequency & 0.691 & 0.002 & $-0.002$ to 0.006\\
+32 & CLIP & 0.689 & 0.004 & $-0.001$ to 0.009\\
+32 & DINOv2 & 0.674 & 0.019 & 0.013 to 0.025\\
+64 & frequency & 0.772 & 0.003 & 0.000 to 0.006\\
+64 & CLIP & 0.752 & 0.024 & 0.019 to 0.029\\
+64 & DINOv2 & 0.717 & 0.058 & 0.052 to 0.064\\
+128 & frequency & 0.855 & $-0.003$ & $-0.006$ to 0.000\\
+128 & CLIP & 0.811 & 0.041 & 0.037 to 0.046\\
+128 & DINOv2 & 0.805 & 0.046 & 0.041 to 0.052\\
+224 & frequency & 0.899 & $-0.013$ & $-0.016$ to $-0.011$\\
+224 & CLIP & 0.835 & 0.052 & 0.047 to 0.057\\
+224 & DINOv2 & 0.858 & 0.029 & 0.024 to 0.033\\
+\bottomrule\end{tabular}\end{table}
+
+\textbf{One dataset versus seven generators (Figure~\ref{fig:imgfig}).} Trained on CIFAKE alone, held-out AUC fell as image size grew, from 0.619 at 32 pixels to 0.467 at 224 pixels. Trained on the other GenImage generators it rose from 0.693 to 0.886, a gain of 0.074 at 32 pixels and 0.420 at 224 pixels (0.216 at 64 and 0.350 at 128). The fine-tuned ResNet18 scored 0.649, 0.675 and 0.696 at 32, 64 and 128 pixels (no 224-pixel result).
+\begin{figure}[H]\centering\figw{genimage_heldout_auc_by_resolution.pdf}{0.62}
+\caption{Mean ROC AUC across seven GenImage holdout folds. ResNet18 has no 224 px result.}\label{fig:imgfig}\end{figure}
+
+\textbf{Which generators were hard (224 px).} Held-out AUC for the fusion detector was highest for BigGAN (0.978), SD1.5 (0.947) and GLIDE (0.943), and lowest for ADM (0.775) and VQDM (0.800); Midjourney scored 0.840, Wukong 0.920 and the whole Stable Diffusion family fold 0.838. Frequency features alone were close to chance on SD1.5, VQDM and Wukong (0.475 on the Stable Diffusion family fold), while CLIP alone did best on ADM and GLIDE (0.804 and 0.971).
+
+\textbf{External image sets (Table~\ref{tab:imgE}).} The seven-generator detector reached 0.818 AUC on CIFAKE at 32 pixels but 0.502, 0.394 and 0.427 at 64, 128 and 224 pixels, at or below guessing at larger sizes. On StyleGAN faces it stayed between 0.592 and 0.665. CIFAKE is a dataset shift more than a generator shift, because its Stable Diffusion v1.4 fakes are close to generators in training, yet the larger sizes still fell below chance, so size-specific cues learned on GenImage do not carry over.
+\begin{table}[H]\centering\small
+\caption{Final fusion detector (all seven generators) on external test sets. AUC with 95\% range.}\label{tab:imgE}
+\begin{tabular}{@{}rlrrrr@{}}\toprule
+Size & Test set & $n$ & AUC & 95\% range & Balanced acc.\\\midrule
+32 & CIFAKE test & 4,000 & 0.818 & 0.805--0.832 & 0.714\\
+32 & StyleGAN faces & 2,000 & 0.592 & 0.568--0.616 & 0.534\\
+64 & CIFAKE test & 4,000 & 0.502 & 0.484--0.521 & 0.507\\
+64 & StyleGAN faces & 2,000 & 0.665 & 0.641--0.689 & 0.606\\
+128 & CIFAKE test & 4,000 & 0.394 & 0.376--0.412 & 0.474\\
+128 & StyleGAN faces & 2,000 & 0.641 & 0.613--0.664 & 0.576\\
+224 & CIFAKE test & 4,000 & 0.427 & 0.410--0.446 & 0.448\\
+224 & StyleGAN faces & 2,000 & 0.615 & 0.590--0.640 & 0.553\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Image plus caption: extra training helped on one benchmark only}
+\textbf{Frozen model.} On the 9,999 decodable MMFakeBench test items the frozen model gave the right one of four classes 27.93\% of the time from text alone and 26.42\% with the image added, both below the 30.0\% majority-label reference. The 95\% interval of the image-minus-text difference was $-2.4$ to $-0.5$ points. Frozen macro-F1 with image and text was 0.204. It almost never flagged edited images (recall 2.6\%, F1 0.047) and over-used the ``text altered'' answer (recall 52.4\%).
+
+\textbf{Fine-tuned model.} The selected model (full arm, soft\_ce loss, 735 steps, tuning macro-F1 0.739) was scored once on the same rows. Macro-F1 rose from 0.204 to 0.602 (paired gain 0.398, 95\% interval 0.385 to 0.411) and accuracy to 61.30\% (balanced accuracy 59.62\%).
+\begin{table}[H]\centering\small
+\caption{MMFakeBench test, 9,999 pairs: F1 per class (precision / recall) for the frozen and fine-tuned model.}\label{tab:mm}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & \multicolumn{2}{c}{Frozen} & \multicolumn{2}{c}{Fine-tuned}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Class (support) & F1 & Prec. / Rec. & F1 & Prec. / Rec.\\\midrule
+Original (3,000) & 0.234 & 0.260 / 0.213 & 0.557 & 0.507 / 0.617\\
+Text altered (2,999) & 0.368 & 0.283 / 0.524 & 0.829 & 0.824 / 0.834\\
+Image altered (1,000) & 0.047 & 0.274 / 0.026 & 0.562 & 0.622 / 0.512\\
+Mismatched (3,000) & 0.165 & 0.214 / 0.135 & 0.461 & 0.507 / 0.422\\
+Macro-F1 & 0.204 & & 0.602 & \\
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[H]\centering\figw{fig8_mmfakebench_per_category_f1.pdf}{0.70}
+\caption{F1 per MMFakeBench category and macro-F1 for frozen and fine-tuned LAYA-Vision on 9,999 matched test pairs.}\label{fig:mm}\end{figure}
+Text edits became the easiest class (F1 0.829). Most remaining errors confuse original with mismatched pairs: of 3,000 original items 951 were called mismatched, and of 3,000 mismatched items 1,424 were called original. The model's mean confidence (0.833) still exceeded its accuracy (expected calibration error 0.222, Brier score 0.583 on the test split).
+
+\textbf{Pre-registered predictions.} Table~\ref{tab:hyp} lists the five hypotheses written before any run and what happened. The primary prediction (H1) was met; the two transfer predictions (H2, H3) were not.
+\begin{table}[H]\centering\small
+\caption{Pre-registered predictions and outcomes.}\label{tab:hyp}
+\begin{tabularx}{\textwidth}{@{}l Y Y c@{}}\toprule
+ & Predicted & Observed & Met?\\\midrule
+H1 & Macro-F1 gain of at least 0.03 with interval above zero on MMFakeBench & Gain 0.398 (0.385 to 0.411); met on test, not on the 105-item tuning split & Yes (test)\\
+H2 & NewsCLIPpings accuracy 0.55--0.65 after fine-tuning & 0.5104 & No\\
+H3 & VERITE accuracy 0.38--0.48 (transfer only) & 0.3506 & No\\
+H4 & Minimum per-class recall on tuning at least 0.25 & 0.613 & Yes\\
+H5 & Temperature scaling lowers ECE below 0.15, accuracy unchanged & ECE 0.1941 to 0.0778 on tuning; accuracy unchanged & Yes\\
+\bottomrule\end{tabularx}\end{table}
+
+\textbf{Other image-caption benchmarks.} Fine-tuning did not carry over. NewsCLIPpings accuracy went from 51.41\% to 51.04\% (two balanced classes, so 50\% is guessing) and VERITE from 34.67\% to 35.06\% (three classes). On VERITE, adding the image changed frozen accuracy by $-0.2$ points (95\% interval $-3.6$ to $+3.1$). On a 1,000-item MMFakeBench sample the difference was $+0.1$ points (interval $-2.7$ to $+3.0$).
+
+\textbf{Dataset provenance.} A rule that used only the two source fields reached 91.5\% accuracy on MMFakeBench when fitted on validation data and scored on test (macro-F1 0.851; it labels all mismatched items correctly and no image-altered item as original); fitted and scored on the test data it reached 95.0\%, an in-sample ceiling. The fine-tuned model's 61.30\% is far below such a rule, which shows the benchmark can be solved from metadata and that a high score does not mean the content was understood.
+
+\subsection{Comparative analysis across the three tracks}
+\begin{table}[H]\centering\small
+\caption{What changed, and what happened to the score.}\label{tab:cross}
+\begin{tabularx}{\textwidth}{@{}l Y Y Y@{}}\toprule
+Track & Evidence changed & Familiar setting & Changed setting\\\midrule
+Text & New news source & 99.48\% on WELFake & 56.10\% FakeNewsNet; 50.95\% LIAR (both below majority)\\
+Image & Training generators; image size & AUC 0.467 (CIFAKE only) at 224 px & AUC 0.886 (other generators), but 0.427 on CIFAKE test at 224 px\\
+Image + caption & Image shown; extra training & 27.93\% text only (frozen) & 26.42\% with image; macro-F1 0.204 to 0.602 after training\\
+\bottomrule\end{tabularx}\end{table}
+Three patterns repeat. (1) \emph{A high score in familiar conditions did not predict the score under changed evidence}: in all three tracks something fell, as the shared ``lost accuracy when the evidence changed'' finding. (2) \emph{Better training helped, but only partly}: more generators lifted image AUC and fine-tuning lifted MMFakeBench macro-F1, yet the same detectors fell below guessing on CIFAKE at larger sizes and did not improve on NewsCLIPpings or VERITE. (3) \emph{Confidence did not track accuracy}: ECE rose sharply on new text sources, and LAYA-Vision stayed confident while being wrong. We do not compare scores across tracks: the data and metrics differ.
+
+\subsection{Limitations}
+\begin{itemize}
+\item The three tracks use different data and metrics, so scores cannot be compared with each other.
+\item The WELFake test set was viewed during development, and FakeNewsNet has only 426 articles from a third-party text copy, so its 56.10\% has a wide uncertainty.
+\item The MMFakeBench test split had been inspected before the fine-tuned model was scored, and the model was chosen on only 105 tuning items, so the gain is descriptive. The tuning split cannot separate similar configurations.
+\item CIFAKE is mostly a dataset shift, not a new generator, and GenImage was read from a third-party mirror. A single seed was reported for the image fusion head's headline numbers except where ranges are given.
+\item Blur tests from an earlier ResNet18 run are not reported because their outputs are not archived.
+\item The shared verdict interface and the demo app are planned, not built.
+\end{itemize}
+
+\section{Conclusions, future work and references}
+\textbf{Conclusions.} A high benchmark score did not show that a detector had learned what makes content false. All three detectors lost accuracy when the evidence changed, and better training helped only partly. Misinformation detectors therefore need varied training data and testing outside the benchmark they were trained on.
+
+\textbf{Future work.} Retest on fresh data, and train without source cues on more varied sources. Add retrieved evidence, such as fact-check articles, and let each detector answer ``Uncertain'' instead of guessing. The demo app could become a screening tool that explains its verdicts to fact-checkers and newsrooms, and extend to social media, other languages and video.
+
+\textbf{Acknowledgement.} This research was supported in part by computational resources provided through the National Artificial Intelligence Research Resource (NAIRR) Pilot, via the National Research Platform (NRP) JupyterHub, used for model training and experimentation.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{geirhos} R.\ Geirhos et al., Shortcut learning in deep neural networks, \emph{Nature Machine Intelligence}, 2020.
+\bibitem{welfake} P.\ K.\ Verma et al., WELFake: Word embedding over linguistic features for fake news detection, \emph{IEEE Trans.\ Computational Social Systems}, 2021.
+\bibitem{fnn} K.\ Shu et al., FakeNewsNet: A data repository with news content, social context and spatiotemporal information, arXiv:1809.01286, 2018.
+\bibitem{liar} W.\ Y.\ Wang, ``Liar, liar pants on fire'': A new benchmark dataset for fake news detection, \emph{ACL}, 2017.
+\bibitem{distilbert} V.\ Sanh et al., DistilBERT, a distilled version of BERT, 2019.
+\bibitem{lime} M.\ T.\ Ribeiro et al., ``Why should I trust you?'' Explaining the predictions of any classifier (LIME), \emph{KDD}, 2016.
+\bibitem{shap} S.\ Lundberg and S.-I.\ Lee, A unified approach to interpreting model predictions (SHAP), \emph{NeurIPS}, 2017.
+\bibitem{cifake} J.\ J.\ Bird and A.\ Lotfi, CIFAKE: Image classification and explainable identification of AI-generated synthetic images, \emph{IEEE Access}, 2024.
+\bibitem{genimage} M.\ Zhu et al., GenImage: A million-scale benchmark for detecting AI-generated image, \emph{NeurIPS Datasets and Benchmarks}, 2023.
+\bibitem{grommelt} P.\ Grommelt et al., Fake or JPEG? Revealing common biases in generated image detection datasets, 2024.
+\bibitem{frank} J.\ Frank et al., Leveraging frequency analysis for deep fake image recognition, \emph{ICML}, 2020.
+\bibitem{ojha} U.\ Ojha, Y.\ Li and Y.\ J.\ Lee, Towards universal fake image detectors that generalize across generative models, \emph{CVPR}, 2023.
+\bibitem{clip} A.\ Radford et al., Learning transferable visual models from natural language supervision (CLIP), \emph{ICML}, 2021.
+\bibitem{dino} M.\ Oquab et al., DINOv2: Learning robust visual features without supervision, 2023.
+\bibitem{resnet} K.\ He et al., Deep residual learning for image recognition, \emph{CVPR}, 2016.
+\bibitem{mmfake} X.\ Liu et al., MMFakeBench: A mixed-source multimodal misinformation detection benchmark for LVLMs, \emph{ICLR}, 2025 (arXiv:2406.08772).
+\bibitem{ncp} G.\ Luo, T.\ Darrell and A.\ Rohrbach, NewsCLIPpings: Automatic generation of out-of-context multimodal media, \emph{EMNLP}, 2021.
+\bibitem{verite} S.\ Papadopoulos et al., VERITE: A robust benchmark for multimodal misinformation detection accounting for unimodal bias, 2023.
+\bibitem{laya} ConvAI Innovations, Laya model card, accessed Nov.\ 16, 2026.
+\bibitem{lora} E.\ J.\ Hu et al., LoRA: Low-rank adaptation of large language models, \emph{ICLR}, 2022.
+\bibitem{guo} C.\ Guo et al., On calibration of modern neural networks, \emph{ICML}, 2017.
+\end{thebibliography}
+
+\section{Code repositories and demonstrations}
+All code, saved results and notebooks behind this report are in one public repository that needs no sign-in:
+\begin{itemize}
+\item \textbf{Repository:} \url{https://github.com/RafiulPaceProjects/PPT-MIDTERM} (branch \texttt{presentation/eda-baselines}). The links below are pinned to a commit so they keep showing the version this report describes.
+\item \textbf{Notebooks (executed, with saved outputs):} \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/cea3002497fab4799b08ba7cba5d0660e7e5e2fb/final/01_Exploratory_Data_Analysis.ipynb}{01 Exploratory Data Analysis}, \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/cea3002497fab4799b08ba7cba5d0660e7e5e2fb/final/02_Baseline_Evaluation.ipynb}{02 Baseline Evaluation} and \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/cea3002497fab4799b08ba7cba5d0660e7e5e2fb/final/03_Fine_Tuning.ipynb}{03 Fine-Tuning}; and the text track \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/cea3002497fab4799b08ba7cba5d0660e7e5e2fb/final/text_track/Capstone_Harika_FINAL_Text_Track.ipynb}{(WELFake, ISOT, FakeNewsNet, LIAR)}.
+\item \textbf{Saved results:} \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/tree/cea3002497fab4799b08ba7cba5d0660e7e5e2fb/final/data_summaries}{\texttt{final/data\_summaries}} (EDA record, run results) and \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/tree/cea3002497fab4799b08ba7cba5d0660e7e5e2fb/final/receipts}{\texttt{final/receipts}} (tuning grid, selected model, test-once scores, calibration, hypothesis verdicts).
+\item \textbf{Report and poster sources:} \texttt{final/report} (this report and the two-page summary, with the scripts that build and check their numbers) and \texttt{final/poster} (poster file and build script).
+\item \textbf{Demonstration:} none yet. The demo app (verdict, confidence and explanation for a text, an image, or an image with caption) is planned and appears in the architecture as a proposed component.
+\end{itemize}
+
+\vspace{6pt}
+\textbf{Contact.} Ananya Saravani Ganni: ag77876n@pace.edu \quad Harika Etikela: he64457n@pace.edu \quad Rafiul Haider: rh43950n@pace.edu \quad Dr.\ Krishna Bathula (advisor): kbathula@pace.edu
+
+\vspace{8pt}
+AI was used
+\end{document}

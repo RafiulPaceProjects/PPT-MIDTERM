@@ -84,6 +84,32 @@ def table_geometry(fs):
     head_h = fs * LINE_K / 72 + 0.2
     return lines, heights, head_h
 
+# ---------- trim blank top/bottom margins inside the column 2 figure images (PNG and SVG copies) ----------
+import io as _io, re as _re2
+from PIL import Image as _Img, ImageChops as _Chops
+def trim_fig(pid, pad_in=0.08):
+    pic = by[pid]; blip = pic._element.find('.//' + qn('a:blip'))
+    ppart = sl.part.related_part(blip.get(qn('r:embed')))
+    im = _Img.open(_io.BytesIO(ppart.blob)).convert('RGB'); W, H = im.size
+    bb = _Chops.difference(im, _Img.new('RGB', im.size, (255, 255, 255))).point(lambda v: 255 if v > 12 else 0).getbbox()
+    pad = int(pad_in * W / IN(pic.width) * 1.0)
+    y0, y1 = max(0, bb[1] - pad), min(H, bb[3] + pad)
+    buf = _io.BytesIO(); im.crop((0, y0, W, y1)).save(buf, 'PNG'); ppart._blob = buf.getvalue()
+    sv = blip.find('.//{http://schemas.microsoft.com/office/drawing/2016/SVG/main}svgBlip')
+    spart = sl.part.related_part(sv.get(qn('r:embed'))); t = spart.blob.decode('utf8')
+    head = _re2.search(r'<svg[^>]*>', t).group(0)
+    vb = [float(v) for v in _re2.search(r'viewBox="([^"]+)"', head).group(1).split()]
+    k = vb[3] / H; nvb = f'{vb[0]} {vb[1] + y0 * k:.3f} {vb[2]} {(y1 - y0) * k:.3f}'
+    hm = _re2.search(r'height="([\d.]+)([a-z]*)"', head)
+    nh = f'height="{float(hm.group(1)) * (y1 - y0) / H:.3f}{hm.group(2)}"'
+    nhead = _re2.sub(r'viewBox="[^"]+"', f'viewBox="{nvb}"', head).replace(hm.group(0), nh)
+    spart._blob = t.replace(head, nhead, 1).encode('utf8')
+    old_h = IN(pic.height); pic.height = int(pic.width * (y1 - y0) / W)
+    print(f"  trimmed figure {pid}: {old_h:.2f} in -> {IN(pic.height):.2f} in tall")
+for _pid, _cap in ((129, 130), (137, 138), (143, 144), (147, 148)):
+    _gap = by[_cap].top - (by[_pid].top + by[_pid].height)
+    trim_fig(_pid)
+    by[_cap].top = by[_pid].top + by[_pid].height + Inches(0.14)
 ABS_TEXT = ("We tested how a publisher cue, the set of training generators, and access to images affected three "
  "misinformation benchmarks. Removing \u201cReuters\u201d had a small effect, broader training sources improved held-out "
  "image AUC, and adding images lowered frozen LAYA-Vision accuracy on MMFakeBench.")   # two sentences (professor revision 1)
@@ -195,7 +221,7 @@ tcap.top = Inches(TABLE_BOTTOM + 0.2)
 
 # ---------- column 2: WELFake figure (now Figure 2) above 'Text detector' ----------
 pic, cap = by[129], by[130]
-FIG_W = 9.2
+FIG_W = 10.2
 ratio = pic.height / pic.width
 pic.width, pic.height = Inches(FIG_W), int(Inches(FIG_W) * ratio)
 COL2_X = 12.9
@@ -207,6 +233,19 @@ M_TXT = ("Each task uses its own split and metric: accuracy for text, held-out R
 _ml = wrap_para(M_TXT, 22); _old = IN(by[136].height); set_lines(by[136], _ml); by[136].height = Inches(body_h(len(_ml)))
 _dh = IN(by[136].height) - _old
 for _k in (137, 138): by[_k].top = by[_k].top + Inches(_dh)
+DET = {
+ 140: ("The ensemble averages fake-class probabilities from a calibrated linear SVM on TF-IDF features and a fine-tuned "
+       "DistilBERT, trained on a 70/15/15 split (Figure 2). The Reuters test uses a separate cleaned-text SVM.", ()),
+ 142: ("A small MLP head combines frozen CLIP ViT-B/16 and DINOv2-small embeddings with 42 radial frequency features. Each "
+       "GenImage generator is held out in turn at 32, 64, 128 and 224 px, with CIFAKE-only training as the comparison "
+       "(Figure 3). The decision threshold is set on a 15% validation split of the training data, and ranges are 95% "
+       "bootstrap intervals.", (143, 144)),
+ 146: ("We vary the input to a frozen LAYA-Vision checkpoint, then compare frozen and fine-tuned checkpoints with image and "
+       "text fixed (Figure 4). The fine-tuned model was chosen on a 105-item tuning split, and the test split was scored once.", (147, 148)),
+}
+for _tid, (_txt, _below) in DET.items():
+    _ln = wrap_para(_txt, 22); _o = IN(by[_tid].height); set_lines(by[_tid], _ln); by[_tid].height = Inches(body_h(len(_ln)))
+    for _k in _below: by[_k].top = by[_k].top + Inches(IN(by[_tid].height) - _o)
 c2 = {k: (IN(by[k].top), IN(by[k].top + by[k].height)) for k in range(135, 149)}
 blocks = {"A": (135, 138), "C": (139, 140), "D": (141, 144), "E": (145, 148)}
 span = {k: c2[b][1] - c2[a][0] for k, (a, b) in blocks.items()}

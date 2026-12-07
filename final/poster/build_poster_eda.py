@@ -286,20 +286,20 @@ def section(items):
     return out, y
 def stack(sections, top, end, label):
     heights = [h for _, h in sections]; g = (end - top - sum(heights)) / (len(sections) - 1)
-    print(f"{label}: section heights {[round(h,2) for h in heights]}, gap {g:.2f} in"); assert 0.3 <= g <= 0.9, g
+    print(f"{label}: section heights {[round(h,2) for h in heights]}, gap {g:.2f} in"); assert 0.2 <= g <= 0.9, g
     y = top
     for placed, h in sections:
         for sh, dy in placed: sh.top = Inches(y + dy)
         y += h + g
 def fit(pics, x0, build, top, end, target):
     """Largest figure width (<= 10.2 in) that keeps the section gap >= target."""
-    for w10 in range(102, 74, -1):
+    for w10 in range(102, 54, -1):
         W = w10 / 10
         for pid, ratio in pics:
             by[pid].width = Inches(W); by[pid].height = Inches(W * ratio); by[pid].left = Inches(x0 + (10.2 - W) / 2)
         secs = build(); g = (end - top - sum(h for _, h in secs)) / (len(secs) - 1)
         if g >= target: print(f"  figure width {W:.1f} in"); return secs
-    raise SystemExit("column does not fit")
+    raise SystemExit(f"column does not fit: gap at smallest figure {g:.2f} in, section heights {[round(h,2) for _, h in secs]}")
 CAP_PITCH = 0.29
 
 # ---- column 3: text and image results ----
@@ -326,21 +326,33 @@ sl.part.related_part(blip.get(qn('r:embed')))._blob = open(FIG8, 'rb').read()
 svgb = blip.find('.//{http://schemas.microsoft.com/office/drawing/2016/SVG/main}svgBlip')
 assert svgb is not None
 sl.part.related_part(svgb.get(qn('r:embed')))._blob = open(FIG8.replace('.png', '.svg'), 'rb').read()
-R8 = 1380 / 3060
-rewrite(164, "On 9,999 common MMFakeBench test pairs, four-class accuracy was 27.93% with text alone and 26.42% with image and text, below the 30.0% majority-label reference. The frozen model almost never flagged edited images (2.6% recall).")
-rewrite(166, "With image and text fixed, fine-tuning raised four-class macro-F1 from 0.204 to 0.602 and accuracy to 61.30% (Figure 8). Text edits became easiest to spot (F1 0.829); most remaining errors confused original and mismatched pairs. Mean confidence (0.833) still exceeded accuracy.")
+R8 = 1080 / 3060
+rewrite(164, "Frozen, four-class accuracy on 9,999 common pairs was 27.93% with text alone and 26.42% with image and text, below the 30.0% majority-label reference. Edited images had 2.6% recall.")
+rewrite(166, "With input fixed, fine-tuning raised macro-F1 from 0.204 to 0.602 and accuracy to 61.30% (Figure 8). Text edits were easiest to spot (F1 0.829); most errors confused original with mismatched pairs.")
 rewrite(168, "Figure 8. F1 per MMFakeBench category and macro-F1 (the mean of the four F1 scores) for frozen and fine-tuned LAYA-Vision on 9,999 matched test pairs. Paired macro-F1 gain: 0.398 (95% interval 0.385\u20130.411).", size=18, pitch=CAP_PITCH)
 oth_h = clone_text(by[169], ["Other image\u2013caption tests"], "Other tests heading")
-oth_t = para(170, "Fine-tuning did not carry over: NewsCLIPpings accuracy went from 51.41% to 51.04% (two balanced classes) and VERITE from 34.67% to 35.06% (three classes). On VERITE, adding the image changed frozen accuracy by \u22120.2 points (95% interval \u22123.6 to +3.1).", "Other tests text")
-LIM = ("The tasks use different data and metrics, so scores are not comparable across tasks. WELFake was viewed during "
- "development, and FakeNewsNet has only 426 articles. The MMFakeBench test split had been inspected and the model was "
- "chosen on 105 tuning items, so its gain is descriptive.")
-CON = ("Do not trust a detector on its test score alone: each track looked strong on familiar data but did not hold on new "
- "sources, generators or benchmarks. Next, we will retest on fresh data, compare image effects within source groups, add "
- "news sources and generators, and build a demo that says \u201cuncertain\u201d when unsure.")
+oth_t = para(170, "Fine-tuning did not carry over: NewsCLIPpings accuracy went from 51.41% to 51.04% and VERITE from 34.67% to 35.06%. Adding the image changed frozen VERITE accuracy by \u22120.2 points (95% interval \u22123.6 to +3.1).", "Other tests text")
+LIM = ("Tasks use different data and metrics, so scores are not comparable. WELFake was viewed during development, FakeNewsNet has only 426 articles, and the MMFakeBench model was chosen on 105 tuning items after the test split was inspected, so its gain is descriptive.")
+CON_PARAS = [
+ "A high benchmark score did not show that a detector had learned what makes content false. All three detectors lost accuracy when the evidence changed, and better training helped only partly. Misinformation detectors therefore need varied training data and testing outside the benchmark they were trained on.",
+ "In future: retest on fresh data, and train without source cues on more varied sources. Add retrieved evidence, such as fact-check articles, and let each detector answer \u201cUncertain\u201d instead of guessing.",
+ "The demo app could become a screening tool that explains its verdicts to fact-checkers and newsrooms, and extend to social media, other languages and video.",
+]
 limH = clone_text(by[171], ["LIMITATIONS"], "Limitations heading")
 limT = para(172, LIM, "Limitations text")
-rewrite(172, CON)
+_cl, _starts = [], []
+for _p in CON_PARAS:
+    _starts.append(len(_cl)); _cl += wrap_para(_p, 22)
+set_lines(by[172], _cl)
+for _k, _pe in enumerate(by[172]._element.findall('.//' + qn('a:p'))):
+    if _k in _starts[1:]:
+        _pp = _pe.find(qn('a:pPr'))
+        if _pp is None:
+            _pp = etree.Element(qn('a:pPr')); _pe.insert(0, _pp)
+        for _o in _pp.findall(qn('a:spcBef')): _pp.remove(_o)
+        _sb = etree.Element(qn('a:spcBef')); etree.SubElement(_sb, qn('a:spcPts'), val="900")
+        _ln = _pp.find(qn('a:lnSpc')); (_ln.addnext(_sb) if _ln is not None else _pp.insert(0, _sb))
+by[172].height = Inches(body_h(len(_cl)) + 0.125 * (len(_starts) - 1))
 refs_txt = " ".join(l.strip() for l in by[174].text_frame.text.split("\n"))
 import re as _re
 ref_items = [x.strip() for x in _re.split(r"(?=\[\d\])", refs_txt) if x.strip()]
@@ -362,7 +374,7 @@ def build4():
             section([(by[171], 0), (by[172], 0.2)]),
             section([(by[173], 0), (by[174], 0.2)]),
             section([(by[175], 0), (by[176], 0.2)])]
-secs4 = fit([(167, R8)], 36.9, build4, 6.57, 30.75, 0.32)
+secs4 = fit([(167, R8)], 36.9, build4, 6.57, 30.75, 0.26)
 stack(secs4, 6.57, 30.75, "column 4")
 p.save(DST)
 print(f"table top {TOP:.2f}, bottom {TABLE_BOTTOM:.2f}, caption bottom ~{TABLE_BOTTOM + 0.2 + 0.35:.2f} (key findings at 30.73)")

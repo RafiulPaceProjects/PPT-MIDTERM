@@ -17,6 +17,27 @@ LINE_K = 1.22                      # rendered line height = 1.22 x font size (me
 p = Presentation(SRC); sl = p.slides[0]
 by = {s.shape_id: s for s in sl.shapes}
 IN = lambda emu: emu / 914400
+REG = "/System/Library/Fonts/Supplemental/Arial.ttf"
+def wrap_para(text, size, width=9.95):
+    f = ImageFont.truetype(REG, size * 10); lines, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if f.getlength(t) / 10 / 72 <= width: cur = t
+        else: lines.append(cur); cur = w
+    return lines + [cur]
+BODY_PITCH = 25.74 / 72
+def body_h(n): return n * BODY_PITCH + 0.02
+def set_lines(shape, lines, size=None):
+    body = shape._element.find('.//' + qn('p:txBody'))
+    paras = body.findall(qn('a:p'))
+    while len(paras) < len(lines):
+        c = copy.deepcopy(paras[0]); paras[-1].addnext(c); paras = body.findall(qn('a:p'))
+    for extra in paras[len(lines):]: body.remove(extra)
+    for para, text in zip(body.findall(qn('a:p')), lines):
+        runs = para.findall(qn('a:r'))
+        for extra in runs[1:]: para.remove(extra)
+        runs[0].find(qn('a:t')).text = text
+        if size: runs[0].find(qn('a:rPr')).set('sz', str(int(size * 100)))
 
 # ---------- table content ----------
 rows = [
@@ -63,9 +84,16 @@ def table_geometry(fs):
     head_h = fs * LINE_K / 72 + 0.2
     return lines, heights, head_h
 
+ABS_TEXT = ("We tested how a publisher cue, the set of training generators, and access to images affected three "
+ "misinformation benchmarks. Removing \u201cReuters\u201d had a small effect (0.33 points), broader training sources "
+ "improved held-out image AUC (by 0.420 at 224 px), and adding images lowered frozen LAYA-Vision accuracy on "
+ "MMFakeBench (27.93% to 26.42%). Fine-tuning raised its macro-F1 from 0.204 to 0.602. Text accuracy of 99.48% inside "
+ "WELFake fell to 56.10% on FakeNewsNet and 50.95% on LIAR.")
+ABS_LINES = wrap_para(ABS_TEXT, 22)
+ABS_H = body_h(len(ABS_LINES))
 # ---------- column 1 budget -> choose the largest table font that leaves comfortable gaps ----------
 COL_TOP, COL_END = 5.9, 30.35      # key-findings panel starts at 30.73
-fixed = 2.51 + 1.8 + 1.8           # abstract, introduction, literature blocks (heading + text)
+fixed = 0.7 + ABS_H + 1.8 + 1.8    # abstract, introduction, literature blocks (heading + text)
 choice = None
 for fs in (22, 21, 20, 19, 18):
     lines, heights, head_h = table_geometry(fs)
@@ -110,7 +138,7 @@ retext(by[140], "(Figure 1)", "(Figure 2)")               # text-detector paragr
 # ---------- column 1 ----------
 def put(sid, top): by[sid].top = Inches(top)
 y = COL_TOP
-put(117, y); put(118, y + 0.7);            y += 2.51 + GAP     # abstract
+put(117, y); put(118, y + 0.7); set_lines(by[118], ABS_LINES); by[118].height = Inches(ABS_H); y += 0.7 + ABS_H + GAP   # abstract
 put(119, y); put(120, y + 0.7);            y += 1.8 + GAP      # introduction
 put(121, y); put(122, y + 0.7);            y += 1.8 + GAP      # literature
 put(123, y)                                                     # datasets + EDA heading
@@ -197,6 +225,66 @@ move_block(range(145, 149), endD + G2)
 # ---------- column 3: spread sections so it ends with the others ----------
 def shift(ids, dy):
     for i in ids: by[i].top = by[i].top + Inches(dy)
-shift(range(154, 158), 0.5); shift(range(158, 162), 1.0)
+
+def para(src, text, name, size=22, width=9.95):
+    lines = wrap_para(text, size, width)
+    sh = clone_text(by[src], lines[:1], name); set_lines(sh, lines); sh.height = Inches(body_h(len(lines))); return sh
+def section(items):
+    y, out = 0.0, []
+    for i, (sh, gap) in enumerate(items):
+        y += gap; out.append((sh, y)); y += IN(sh.height)
+    return out, y
+def stack(sections, top, end, label):
+    heights = [h for _, h in sections]; g = (end - top - sum(heights)) / (len(sections) - 1)
+    print(f"{label}: section heights {[round(h,2) for h in heights]}, gap {g:.2f} in"); assert 0.3 <= g <= 0.9, g
+    y = top
+    for placed, h in sections:
+        for sh, dy in placed: sh.top = Inches(y + dy)
+        y += h + g
+E3 = {
+ 154: "Logistic regression scored 95.24%, random forest 93.84% and naive Bayes 87.60%. Without \u201cReuters\u201d, the cleaned SVM lost 0.33 points, so the cue helps a little but does not explain the score.",
+ 158: "Alone, the SVM scored 62.21% on FakeNewsNet and 46.57% on LIAR; DistilBERT scored 55.87% and 51.42%. ISOT\u2019s 99.97% is not a fair test, since its articles also appear in WELFake.",
+ 162: "Trained on CIFAKE alone, AUC fell from 0.619 (32 px) to 0.467 (224 px). Trained on the other GenImage generators it rose from 0.693 to 0.886; the ResNet18 comparator scored 0.649 to 0.696.",
+}
+for pid in (152, 156, 160):
+    pc = by[pid]; r = pc.height / pc.width; pc.width = Inches(9.6); pc.height = int(Inches(9.6) * r); pc.left = Inches(24.9 + 0.3)
+secs3 = []
+for sub, txt, pic, cap, key, nm in ((150, 151, 152, 153, 154, "Text baseline note"), (154, 155, 156, 157, 158, "Text transfer note"), (158, 159, 160, 161, 162, "Image transfer note")):
+    ex = para(151, E3[key], nm)
+    secs3.append(section([(by[sub], 0), (by[txt], 0.11), (by[pic], 0.21), (by[cap], 0.14), (ex, 0.2)]))
+stack(secs3, 6.57, 34.4, "column 3")
+LIM = ("The three tasks use different data and scores, so they cannot be compared with each other. WELFake was viewed during "
+ "development, and FakeNewsNet has only 426 articles from a third-party text copy. The MMFakeBench test split was inspected "
+ "before the fine-tuned model was scored, and the model was chosen on 105 tuning items, so we read its gain as descriptive.")
+CON = ("Do not trust a detector on its test score alone. Text accuracy fell below the guess-real reference on both new sources, "
+ "broader image training improved held-out AUC, and fine-tuning improved MMFakeBench macro-F1 but not NewsCLIPpings or VERITE "
+ "accuracy. Next, we plan to retest on fresh data, compare image effects within source groups, test more news sources and image "
+ "generators, and build a demo that says \u201cuncertain\u201d when unsure.")
+limH = clone_text(by[171], ["LIMITATIONS"], "Limitations heading")
+limT = para(172, LIM, "Limitations text")
+set_lines(by[172], wrap_para(CON, 22)); by[172].height = Inches(body_h(len(wrap_para(CON, 22))))
+refs_txt = " ".join(l.strip() for l in by[174].text_frame.text.split("\n"))
+import re as _re
+ref_items = [x.strip() for x in _re.split(r"(?=\[\d\])", refs_txt) if x.strip()]
+ref_lines = [ln for r in ref_items for ln in wrap_para(r, 18)]
+set_lines(by[174], ref_lines, size=18)
+REF_PITCH = 22.0 / 72                      # 18 pt text on a 22 pt line
+for para_el in by[174]._element.findall('.//' + qn('a:p')):
+    pPr = para_el.find(qn('a:pPr'))
+    if pPr is None:
+        pPr = etree.SubElement(para_el, qn('a:pPr')); para_el.insert(0, pPr)
+    for old in pPr.findall(qn('a:lnSpc')): pPr.remove(old)
+    ln = etree.Element(qn('a:lnSpc')); etree.SubElement(ln, qn('a:spcPts'), val="2200"); pPr.insert(0, ln)
+by[174].height = Inches(len(ref_lines) * REF_PITCH + 0.05)
+secs4 = [
+ section([(by[163], 0), (by[164], 0.11)]),
+ section([(by[165], 0), (by[166], 0.11), (by[167], 0.21), (by[168], 0.14)]),
+ section([(by[169], 0), (by[170], 0.11)]),
+ section([(limH, 0), (limT, 0.2)]),
+ section([(by[171], 0), (by[172], 0.2)]),
+ section([(by[173], 0), (by[174], 0.2)]),
+ section([(by[175], 0), (by[176], 0.2)]),
+]
+stack(secs4, 6.57, 30.75, "column 4")
 p.save(DST)
 print(f"table top {TOP:.2f}, bottom {TABLE_BOTTOM:.2f}, caption bottom ~{TABLE_BOTTOM + 0.2 + 0.35:.2f} (key findings at 30.73)")

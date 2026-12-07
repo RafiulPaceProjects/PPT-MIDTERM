@@ -25,7 +25,7 @@ rows = [
  ("Text: ISOT", "10,000 articles sampled from 39,105",
   "Every article also appears in WELFake, so it is a familiar-source check, not an unseen test."),
  ("Text: FakeNewsNet", "426 articles (245 real, 181 fake) kept from 556 after cleaning",
-  "Text comes from a third-party copy; no overlap with WELFake. Always guessing “real” scores 57.5%."),
+  "Third-party copy of the text. A first-200-letter check found 1 of 426 articles in WELFake. Always guessing “real” scores 57.5%."),
  ("Text: LIAR", "12,810 short claims, 44.1% fake",
   "Claims, not articles. Always guessing “real” scores 55.9%."),
  ("Image: CIFAKE", "10,000 training and 4,000 test images; fakes from Stable Diffusion v1.4",

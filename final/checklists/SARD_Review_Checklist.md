@@ -19,4 +19,4 @@ The editable PowerPoint retains the original four-column Pace template. The expo
 - Ananya’s executed Part 2 notebook, Tables A and C, in data/reports/cifake_artifacts/2_Image_Track_CIFAKE_Part2_Generalization.ipynb.
 - Frozen input ablation in data/reports/baseline_study/mmfakebench_test_ablation_2026-10-25.json.
 - Paired checkpoint comparison in data/processed/midterm/trained_mmfakebench_test_v1/test_once.json.
-- [Public two-page team report reached by the QR](https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/0e66787233ecdbc0e395e8a36868c7376ff18f79/final/report/SARD26_Report_CS668_Team3.pdf).
+- [Public two-page team report reached by the QR](https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/dbf218a9a202d85e1a94716278395b718c2318d4/final/report/SARD26_Report_CS668_Team3.pdf).

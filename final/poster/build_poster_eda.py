@@ -89,9 +89,14 @@ ABS_TEXT = ("We tested how a publisher cue, the set of training generators, and 
  "image AUC, and adding images lowered frozen LAYA-Vision accuracy on MMFakeBench.")   # two sentences (professor revision 1)
 ABS_LINES = wrap_para(ABS_TEXT, 22)
 ABS_H = body_h(len(ABS_LINES))
+INTRO_TEXT = ("Detectors can score well on familiar data by using cues such as a publisher name or a generator\u2019s visual "
+ "signature. We ask whether a text detector relies on one publisher word, whether more training generators help on "
+ "unseen ones, and whether adding the image helps an image\u2013caption model.")
+INTRO_LINES = wrap_para(INTRO_TEXT, 22)
+INTRO_H = body_h(len(INTRO_LINES))
 # ---------- column 1 budget -> choose the largest table font that leaves comfortable gaps ----------
 COL_TOP, COL_END = 5.9, 30.35      # key-findings panel starts at 30.73
-fixed = 0.7 + ABS_H + 1.8 + 1.8    # abstract, introduction, literature blocks (heading + text)
+fixed = 0.7 + ABS_H + 0.7 + INTRO_H + 1.8    # abstract, introduction, literature blocks (heading + text)
 choice = None
 for fs in (22, 21, 20, 19, 18):
     lines, heights, head_h = table_geometry(fs)
@@ -99,7 +104,7 @@ for fs in (22, 21, 20, 19, 18):
     data_block = 1.3 + H + 0.2 + 0.4
     gap = (COL_END - COL_TOP - fixed - data_block) / 3
     print(f"font {fs} pt: table {H:.2f} in, lines {lines}, section gap {gap:.2f} in")
-    if gap >= 0.45 and choice is None: choice = (fs, lines, heights, head_h, H, gap)
+    if gap >= 0.35 and choice is None: choice = (fs, lines, heights, head_h, H, gap)
 FS, LINES, HEIGHTS, HEAD_H, H, GAP = choice
 print("chosen table font:", FS, "pt")
 
@@ -137,7 +142,7 @@ retext(by[140], "(Figure 1)", "(Figure 2)")               # text-detector paragr
 def put(sid, top): by[sid].top = Inches(top)
 y = COL_TOP
 put(117, y); put(118, y + 0.7); set_lines(by[118], ABS_LINES); by[118].height = Inches(ABS_H); y += 0.7 + ABS_H + GAP   # abstract
-put(119, y); put(120, y + 0.7);            y += 1.8 + GAP      # introduction
+put(119, y); put(120, y + 0.7); set_lines(by[120], INTRO_LINES); by[120].height = Inches(INTRO_H); y += 0.7 + INTRO_H + GAP   # introduction
 put(121, y); put(122, y + 0.7);            y += 1.8 + GAP      # literature
 put(123, y)                                                     # datasets + EDA heading
 hd = by[123].text_frame.paragraphs[0].runs[0]; hd.text = "DATASETS AND EXPLORATORY DATA ANALYSIS"

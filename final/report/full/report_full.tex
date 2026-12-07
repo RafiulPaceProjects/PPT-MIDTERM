@@ -39,7 +39,7 @@ CS 668 Analytics Capstone, Seidenberg School of Computer Science and Information
 \end{center}
 
 \vspace{2pt}\hrule\vspace{6pt}
-{\small\textbf{How this report is organized.} It follows the SARD 2026 guideline for the document behind the poster's QR code: (1) research problem and objectives; (2) literature review and research gap; (3) dataset sources and preparation; (4) system architecture and methodology; (5) experimental settings, models and evaluation procedures; (6) complete results, comparative analysis and limitations; (7) conclusions, future work and references; (8) links to code repositories and demonstrations. A shorter two-page summary is also published in the same repository.}
+{\small\textbf{How this report is organized.} It follows the SARD 2026 guideline for the document behind the poster's QR code: (1) research problem and objectives; (2) literature review and research gap; (3) dataset sources, preparation and exploratory data analysis for the text, image and image-plus-caption tracks; (4) system architecture and methodology; (5) experimental settings, models and evaluation procedures; (6) complete results, comparative analysis and limitations; (7) conclusions, future work and references; (8) links to code repositories and demonstrations. A shorter two-page summary is also published in the same repository.}
 \vspace{2pt}\hrule
 
 \section{Research problem and objectives}
@@ -73,25 +73,25 @@ CS 668 Analytics Capstone, Seidenberg School of Computer Science and Information
 
 \textbf{Research gap.} The works above mostly report how well a model scores on a benchmark. They do not, within one study, apply the same kind of intervention to text, images, and image-caption pairs: change the evidence available to the detector (a publisher cue, the generators seen in training, whether the image is shown) and measure how far the score moves. Our own audit also found that benchmarks differ in how much they leak: a rule that uses only the source fields of MMFakeBench reaches 91.5\% accuracy, and ISOT lies entirely inside WELFake. The gap this project addresses is therefore a comparison across three tasks of how much of a detector's score survives when the evidence changes, with every benchmark audited first.
 
-\section{Dataset sources and preparation}
-Ten datasets are used. Table~\ref{tab:data} gives size, labels, and what exploring each one showed; the subsections give sources and preparation steps. Sizes are from the saved exploratory data analysis (EDA) record and from the executed notebooks.
+\section{Dataset sources, preparation and exploratory data analysis}
+Ten datasets are used. Table~\ref{tab:data} gives size, labels, and what exploring each one showed; Sections 3.1 to 3.3 give sources and preparation steps, and Sections 3.4 to 3.6 give the exploratory analysis for each of the three tracks. Sizes are from the saved exploratory data analysis (EDA) record and from the executed notebooks.
 
 \begin{table}[H]\centering\small
-\caption{Datasets, sizes and what exploring each showed.}\label{tab:data}
-\begin{tabularx}{\textwidth}{@{}l l Y Y@{}}
+\caption{Datasets and sizes (what exploring each one showed is in Sections 3.4 to 3.6).}\label{tab:data}
+\begin{tabularx}{\textwidth}{@{}l l Y@{}}
 \toprule
-Track & Dataset & Size and labels & What exploring it showed\\
+Track & Dataset & Size and labels\\
 \midrule
-Text & WELFake & 63,678 articles after 8,456 duplicates removed; train/val/test 44,574 / 9,552 / 9,552 & Always guessing ``real'' scores 54.6\%. ``Reuters'' in 61.8\% of real but 1.6\% of fake training articles.\\
-Text & ISOT & 10,000 articles sampled from 39,105 & Every article also appears in WELFake; not an unseen test.\\
-Text & FakeNewsNet & 426 articles (245 real, 181 fake), kept from 556 after cleaning & Third-party copy of the text; a first-200-letter check found 1 of 426 articles in WELFake. Majority 57.5\%.\\
-Text & LIAR & 12,810 short claims, 44.1\% fake & Claims, not articles. Majority 55.9\%.\\
-Image & CIFAKE & 10,000 train, 4,000 test images; fakes from Stable Diffusion v1.4 & Close relatives of this generator are in GenImage training: a new dataset more than a new generator.\\
-Image & GenImage & 7 generators; 28,000 training and 7,000 evaluation images sampled & Each generator is held out in turn. All images get the same crop, resize and JPEG steps.\\
-Image & StyleGAN faces & 2,000 test images & New generator and new content (faces).\\
-Image + caption & MMFakeBench & 10,000 test items: 3,000 original, 3,000 text altered, 1,000 image altered, 3,000 mismatched & Source fields reveal the label (91.5\% rule). 109 test rows repeat text; 28 image groups in both validation and test; 1 image fails to decode.\\
-Image + caption & NewsCLIPpings & 7,024 validation pairs: 3,512 real, 3,512 falsified & Balanced by construction; 5,943 unique images, so images are reused across pairs.\\
-Image + caption & VERITE & 1,001 rows: 338 true, 338 miscaptioned, 325 out of context & Documentation lists 1,000 rows; the one-row difference is unresolved.\\
+Text & WELFake & 63,678 articles after 8,456 duplicates removed; train/val/test 44,574 / 9,552 / 9,552\\
+Text & ISOT & 10,000 articles sampled from 39,105\\
+Text & FakeNewsNet & 426 articles (245 real, 181 fake), kept from 556 after cleaning\\
+Text & LIAR & 12,810 short claims, 44.1\% fake\\
+Image & CIFAKE & 10,000 train, 4,000 test images; fakes from Stable Diffusion v1.4\\
+Image & GenImage & 7 generators; 28,000 training and 7,000 evaluation images sampled\\
+Image & StyleGAN faces & 2,000 test images\\
+Image + caption & MMFakeBench & 10,000 test items: 3,000 original, 3,000 text altered, 1,000 image altered, 3,000 mismatched\\
+Image + caption & NewsCLIPpings & 7,024 validation pairs: 3,512 real, 3,512 falsified\\
+Image + caption & VERITE & 1,001 rows: 338 true, 338 miscaptioned, 325 out of context\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -105,12 +105,67 @@ Image + caption & VERITE & 1,001 rows: 338 true, 338 miscaptioned, 325 out of co
 \subsection{Image-caption datasets}
 \textbf{MMFakeBench} \cite{mmfake}: the official test split has 10,000 items in four classes; one image fails to decode, so 9,999 are scored. For training, 700 items were carved from MMFakeBench into 490 training, 105 tuning and 105 calibration records, shuffled with a pinned seed. The source fields (text source and image source) are never given to the model. \textbf{NewsCLIPpings} \cite{ncp}: the 7,024 validation pairs use VisualNews images that were streamed from a 91\,GB archive and never saved; its annotations are on disk. \textbf{VERITE} \cite{verite}: 1,001 rows from the repository CSV; it is scored only, never trained on.
 
-\subsection{What the audit found}
-The audit changed how results are read. (i) \emph{Label shortcuts:} a rule that uses only the two source fields of MMFakeBench reaches 91.5\% accuracy when fitted on validation data (14 distinct source pairs; 95.0\% when fitted and scored on the same test data, an in-sample ceiling). (ii) \emph{Overlap:} ISOT lies inside WELFake, and CIFAKE's generator is a close relative of generators in GenImage training. (iii) \emph{Leakage and duplicates:} 109 MMFakeBench test rows repeat text and 28 image groups appear in both validation and test. (iv) \emph{Size and balance:} FakeNewsNet is small (426), NewsCLIPpings is balanced by construction, and VERITE's row count differs from its documentation by one.
+\subsection{Exploratory data analysis: text track}
+\textbf{Method.} Before any model was fitted, the text track counted every cleaning step, checked class balance in each split, compared article length, listed the words that separate the classes, and measured style markers. All figures below are from the executed text-track notebook.
+
+\textbf{Cleaning and balance.} The raw WELFake file has 72,134 rows with no invalid labels, no empty articles and no identical texts with conflicting labels. Removing 8,456 exact duplicates (11.7\% of the file) left 63,678 articles. Almost all duplicates were labeled fake (8,219 fake, 237 real), so deduplication moved the class balance: the cleaned data is 54.6\% real (34,791) and 45.4\% fake (28,887). The stratified split keeps the fake share at 45.4\% in training, validation and test. Reading samples confirmed the label direction: label 0 reads like wire-service news (``(Reuters) --\,'') and label 1 like sensational posts (``BREAKING:'').
+
+\textbf{Article length.} Real articles are somewhat longer than fake ones, but the distributions overlap heavily, so length alone is not a reliable signal (Table~\ref{tab:eda_text}). About 56\% of articles exceed roughly 380 words and 80\% exceed roughly 190 words, so the 256-token input limit used for DistilBERT means the model reads mainly the beginning of most articles.
+
+\textbf{Words, source and style.} The words that lean most toward real articles read like news reporting (reuters, said, washington, president, state, york, week, told). The words that lean toward fake articles read like web and social-media language and political names (image, video, fact, hillary, like, know, watch, clinton). Table~\ref{tab:eda_text} shows that fake articles use more capital letters, more exclamation and question marks, and more often contain the word ``video,'' while ``Reuters'' appears in 61.8\% of real and 1.6\% of fake training articles. This is the source cue that the ``Reuters'' ablation in Section~\ref{sec:results} tests, and it is why WELFake accuracy alone cannot show understanding.
+
+\begin{table}[H]\centering\small
+\caption{Text EDA on cleaned WELFake (training data for the style rows). Length is in words.}\label{tab:eda_text}
+\begin{tabular}{@{}lrr@{}}\toprule
+Measure & Real (34,791) & Fake (28,887)\\\midrule
+Mean / median length & 589 / 438 & 512 / 387\\
+25th--75th percentile length & 251--795 & 242--571\\
+Longest article & 14,650 & 24,243\\
+Share of letters that are capitals (mean) & 4.9\% & 7.9\%\\
+Exclamation marks per article & 0.16 & 0.87\\
+Articles with at least one ``!'' & 8\% & 35\%\\
+Question marks per article & 0.54 & 1.44\\
+Contains ``Reuters'' & 61.8\% & 1.6\%\\
+Contains ``video'' & 7.6\% & 34.4\%\\
+Very short (under 20 words) & 0.09\% & 3.06\%\\
+\bottomrule\end{tabular}\end{table}
+
+\textbf{Outside datasets.} ISOT (10,000 sampled from 39,105) lies entirely inside WELFake, so it is a familiar-source check. FakeNewsNet shrank from 556 raw rows to 426 usable articles (513 after dropping blank text, 448 after dropping texts under 200 characters, 426 after exact duplicates; 245 real, 181 fake; median 2,825 characters); always guessing ``real'' scores 57.5\%. LIAR contains 12,810 short claims, 44.1\% fake (always guessing ``real'' scores 55.9\%); these are single statements, not articles, which already differs from the training distribution.
+
+\subsection{Exploratory data analysis: image track}
+\textbf{Method.} The image track checked the composition of every pool, looked for shortcuts that would let a detector separate real from fake without looking at the generator, and recorded how each external set differs from the training data. The setup is from the executed Part 2 notebook.
+
+\textbf{Composition and balance.} The GenImage training pool is exactly balanced: 14,000 real images and 2,000 fakes from each of seven generators (ADM, BigGAN, GLIDE, Midjourney, Stable Diffusion 1.5, VQDM and Wukong), 28,000 in all. The evaluation pool uses 3,500 real images and 500 fakes per generator, 7,000 in all, and none of these images is used for training. External sets add 10,000 CIFAKE training images, 4,000 CIFAKE test images and 2,000 StyleGAN face images (Table~\ref{tab:eda_img}). Real images are subsampled to match the fake count in each fold, so a detector cannot gain from class frequency.
+
+\begin{table}[H]\centering\small
+\caption{Image sets used and what exploring each showed.}\label{tab:eda_img}
+\begin{tabularx}{\textwidth}{@{}l r r Y@{}}\toprule
+Set & Real & Fake & Finding\\\midrule
+GenImage training & 14,000 & 14,000 (7 $\times$ 2,000) & Balanced; one pool per generator allows leave-one-out folds.\\
+GenImage evaluation & 3,500 & 3,500 (7 $\times$ 500) & Never trained on; supplies the held-out generator.\\
+CIFAKE (train / test) & \multicolumn{2}{c}{10,000 / 4,000 images} & Fakes are Stable Diffusion v1.4, a close relative of two training generators: a dataset shift more than a generator shift.\\
+StyleGAN faces (test) & \multicolumn{2}{c}{2,000 images} & New generator and new content (faces).\\
+\bottomrule\end{tabularx}\end{table}
+
+\textbf{Shortcut audit.} Generated-image benchmarks can be solved from file format alone (real images stored as JPEG, fakes as PNG) \cite{grommelt}. We therefore re-encoded every image, real or fake, the same way: center crop, resize from the original to the target size, and JPEG with a random quality drawn from one range. BigGAN images are natively 128 pixels, so at 224 pixels they are up-sampled, which could act as a resize cue; we list this as a limitation rather than correct for it. A first single-source experiment (ResNet18 trained on CIFAKE) reached about 96\% on CIFAKE but sat near chance (AUC 0.43 to 0.58) on BigGAN, ADM, GLIDE, VQDM, Midjourney and StyleGAN faces, so a model trained on one generator learns that generator. That finding is why the main experiment trains on several generators and holds one out at a time. Image sizes of 32, 64, 128 and 224 pixels were chosen because size changes how much fine detail a detector can see.
+
+\subsection{Exploratory data analysis: image plus caption track}
+\textbf{Method.} Three benchmarks were audited before any model was run: class counts, duplicate text and images, overlap between splits, decoding failures, and whether the metadata alone predicts the label. Counts are from the Stage 00 audit record.
+
+\begin{table}[H]\centering\small
+\caption{Image-caption benchmark EDA.}\label{tab:eda_mm}
+\begin{tabularx}{\textwidth}{@{}l Y Y@{}}\toprule
+Benchmark & Composition & Audit findings\\\midrule
+MMFakeBench (official test) & 10,000 items: 3,000 original, 3,000 text altered, 1,000 image altered, 3,000 mismatched; 1,000 validation rows; 11,000 referenced images present & Majority label is 30.0\%. 1 text-altered test image fails to decode (truncated PNG), so 9,999 are scored. 53 groups (109 rows) of repeated text in test; 3 test texts also appear in validation; 28 image groups appear identically in validation and test. 100 test rows have empty source fields, all of them image-altered.\\
+NewsCLIPpings (validation) & 7,024 pairs: 3,512 real, 3,512 falsified; 5,943 unique images; four source strategies with 1,756 rows each & Balanced by construction, so 50\% is guessing. Images are reused across pairs, and the terms for image reuse are unresolved.\\
+VERITE & 1,001 rows: 338 true, 338 miscaptioned, 325 out of context; 663 unique image names, 664 files in the archive & Documentation lists 1,000 rows (324 out of context); the one-row difference is unresolved.\\
+\bottomrule\end{tabularx}\end{table}
+
+\textbf{Source fields reveal the label.} MMFakeBench records where each text and image came from. There are 14 distinct source pairs and 13 of them contain only one label. A rule that uses only these two fields, fitted on the 1,000 validation rows and scored on test, reaches 91.5\% accuracy and macro-F1 0.851. It labels every original and every mismatched item correctly, misses 250 text-altered items and calls 600 of 1,000 image-altered items original. When fitted and scored on the test data it reaches 95.0\%, an in-sample ceiling. We therefore never give the model the source fields, and we read every MMFakeBench score against this reference.
 
 \section{System architecture and methodology}
 Figure~\ref{fig:arch} shows the overall design: three detectors, one for each kind of evidence, each producing task-specific scores. The shared interface that would combine them into a verdict, confidence and explanation is proposed, not built.
-\begin{figure}[H]\centering\figw{fig02_system_overview_architecture__source_015f_fig1__10p2x5p8in.pdf}{0.6}
+\begin{figure}[H]\centering\figw{fig02_system_overview_architecture__source_015f_fig1__10p2x5p8in.pdf}{0.5}
 \caption{System architecture. Each detector produces task-specific scores; the shared interface is planned.}\label{fig:arch}\end{figure}
 
 \subsection{Text detector}
@@ -229,7 +284,7 @@ Image altered (1,000) & 0.047 & 0.274 / 0.026 & 0.562 & 0.622 / 0.512\\
 Mismatched (3,000) & 0.165 & 0.214 / 0.135 & 0.461 & 0.507 / 0.422\\
 Macro-F1 & 0.204 & & 0.602 & \\
 \bottomrule\end{tabular}\end{table}
-\begin{figure}[H]\centering\figw{fig8_mmfakebench_per_category_f1.pdf}{0.62}
+\begin{figure}[H]\centering\figw{fig8_mmfakebench_per_category_f1.pdf}{0.52}
 \caption{F1 per MMFakeBench category and macro-F1 for frozen and fine-tuned LAYA-Vision on 9,999 matched test pairs.}\label{fig:mm}\end{figure}
 Text edits became the easiest class (F1 0.829). Most remaining errors confuse original with mismatched pairs: of 3,000 original items 951 were called mismatched, and of 3,000 mismatched items 1,424 were called original. The model's mean confidence (0.833) still exceeded its accuracy (expected calibration error 0.222, Brier score 0.583 on the test split).
 
@@ -247,7 +302,7 @@ H5 & Temperature scaling lowers ECE below 0.15, accuracy unchanged & ECE 0.1941 
 
 \textbf{Other image-caption benchmarks.} Fine-tuning did not carry over. NewsCLIPpings accuracy went from 51.41\% to 51.04\% (two balanced classes, so 50\% is guessing) and VERITE from 34.67\% to 35.06\% (three classes). On VERITE, adding the image changed frozen accuracy by $-0.2$ points (95\% interval $-3.6$ to $+3.1$). On a 1,000-item MMFakeBench sample the difference was $+0.1$ points (interval $-2.7$ to $+3.0$).
 
-\textbf{Dataset provenance.} A rule that used only the two source fields reached 91.5\% accuracy on MMFakeBench when fitted on validation data and scored on test (macro-F1 0.851; it labels all mismatched items correctly and no image-altered item as original); fitted and scored on the test data it reached 95.0\%, an in-sample ceiling. The fine-tuned model's 61.30\% is far below such a rule, which shows the benchmark can be solved from metadata and that a high score does not mean the content was understood.
+\textbf{Dataset provenance.} The source-field rule of Section 3.6 reaches 91.5\% on MMFakeBench, far above the fine-tuned model's 61.30\%, so the benchmark can be solved from metadata and a high score does not mean the content was understood.
 
 \subsection{Comparative analysis across the three tracks}
 Three patterns repeat. (1) \emph{A high score in familiar conditions did not predict the score under changed evidence}: in all three tracks something fell, as the shared ``lost accuracy when the evidence changed'' finding. (2) \emph{Better training helped, but only partly}: more generators lifted image AUC and fine-tuning lifted MMFakeBench macro-F1, yet the same detectors fell below guessing on CIFAKE at larger sizes and did not improve on NewsCLIPpings or VERITE. (3) \emph{Confidence did not track accuracy}: ECE rose sharply on new text sources, and LAYA-Vision stayed confident while being wrong. We do not compare scores across tracks: the data and metrics differ.
@@ -299,7 +354,6 @@ All code, saved results and notebooks behind this report are in one public repos
 \item \textbf{Repository:} \url{https://github.com/RafiulPaceProjects/PPT-MIDTERM} (branch \texttt{presentation/eda-baselines}). The links below are pinned to a commit so they keep showing the version this report describes.
 \item \textbf{Notebooks (executed, with saved outputs):} \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/cea3002497fab4799b08ba7cba5d0660e7e5e2fb/final/01_Exploratory_Data_Analysis.ipynb}{01 Exploratory Data Analysis}, \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/cea3002497fab4799b08ba7cba5d0660e7e5e2fb/final/02_Baseline_Evaluation.ipynb}{02 Baseline Evaluation} and \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/cea3002497fab4799b08ba7cba5d0660e7e5e2fb/final/03_Fine_Tuning.ipynb}{03 Fine-Tuning}; and the text track \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/cea3002497fab4799b08ba7cba5d0660e7e5e2fb/final/text_track/Capstone_Harika_FINAL_Text_Track.ipynb}{(WELFake, ISOT, FakeNewsNet, LIAR)}.
 \item \textbf{Saved results:} \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/tree/cea3002497fab4799b08ba7cba5d0660e7e5e2fb/final/data_summaries}{\texttt{final/data\_summaries}} (EDA record, run results) and \href{https://github.com/RafiulPaceProjects/PPT-MIDTERM/tree/cea3002497fab4799b08ba7cba5d0660e7e5e2fb/final/receipts}{\texttt{final/receipts}} (tuning grid, selected model, test-once scores, calibration, hypothesis verdicts).
-\item \textbf{Report and poster sources:} \texttt{final/report} (this report and the two-page summary, with the scripts that build and check their numbers) and \texttt{final/poster} (poster file and build script).
 \item \textbf{Demonstration:} none yet. The demo app (verdict, confidence and explanation for a text, an image, or an image with caption) is planned and appears in the architecture as a proposed component.
 \end{itemize}
 

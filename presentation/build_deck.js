@@ -209,11 +209,11 @@ async function main() {
   s.addText("Words carry the signal, partly through style", { placeholder: "title" });
   badge(s, "text");
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 1.6, w: 4.6, h: 3.9, rectRadius: 0.15, fill: { color: C.background2 }, line: { type: "none" } });
-  s.addText("97.4%", { x: 0.9, y: 1.9, w: 2.0, h: 0.9, fontSize: 40, bold: true, color: C.accent1, fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
+  s.addText("96.5%", { x: 0.9, y: 1.9, w: 2.0, h: 0.9, fontSize: 40, bold: true, color: C.accent1, fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
   s.addImage({ data: extra.arrow, x: 2.85, y: 2.15, w: 0.45, h: 0.45 });
   s.addText("96.2%", { x: 3.35, y: 1.9, w: 1.8, h: 0.9, fontSize: 40, bold: true, color: C.accent4, fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
-  s.addText('Linear SVM test accuracy with the word "reuters" removed', { x: 0.9, y: 2.9, w: 4.0, h: 0.7, fontSize: 15, color: C.text1, margin: 0, isTextBox: true });
-  s.addText("About 1.3 points come from a single source word.", { x: 0.9, y: 3.8, w: 4.0, h: 0.9, fontSize: 16, bold: true, color: C.text1, margin: 0, isTextBox: true });
+  s.addText('Cleaned-text linear SVM test accuracy, before and after removing the word "reuters"', { x: 0.9, y: 2.9, w: 4.0, h: 0.7, fontSize: 15, color: C.text1, margin: 0, isTextBox: true });
+  s.addText("Removing one source word costs only 0.3 points.", { x: 0.9, y: 3.8, w: 4.0, h: 0.9, fontSize: 16, bold: true, color: C.text1, margin: 0, isTextBox: true });
   s.addText("Next for the text track", { x: 5.6, y: 1.6, w: 4.2, h: 0.5, fontSize: 18, bold: true, color: C.text1, fontFace: THEME.headFontFace, margin: 0, isTextBox: true });
   const tNext = [["Ensemble", "SVM + DistilBERT, soft voting"], ["Explanations", "LIME and SHAP feature comparison"], ["New datasets", "ISOT and LIAR, no retraining"]];
   tNext.forEach(([h, d], i) => {
@@ -224,7 +224,7 @@ async function main() {
   });
   sideNote(s, "Results so far report accuracy; precision, recall and F1 come with the next phase.", 1.6, 1.7);
   credit(s, "Text track midterm results, Harika Etikela.");
-  s.addNotes("Harika: removing just the word Reuters drops the SVM from 97.4% to 96.2%, so part of the score is outlet style. Next we build the SVM plus DistilBERT ensemble, compare features with LIME and SHAP, and test on ISOT and LIAR without retraining.");
+  s.addNotes("Harika: removing just the word Reuters lowers the cleaned-text SVM from 96.5% to 96.2%, a 0.3-point drop, so the cue is not the only signal, although other source terms were kept. Next we build the SVM plus DistilBERT ensemble, compare features with LIME and SHAP, and test on ISOT and LIAR without retraining.");
 
   // =====================================================================
   // IMAGE TRACK
@@ -438,7 +438,7 @@ async function main() {
 
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Backup" });
   s.addText("Backup: where to find everything", { placeholder: "title" });
-  const finds = [["Showcase folder", "MIDTERM_PRETRAINED_BASELINE/README.md"], ["Executed notebooks", "notebooks/01 to 04, each with self-checks"], ["Detailed dashboard", "http://localhost:8501"], ["Plain-language dashboard", "http://localhost:8502"]];
+  const finds = [["Showcase folder", "MIDTERM_PRETRAINED_BASELINE/README.md"], ["Executed notebooks", "notebooks/01 to 04, each with self-checks"], ["Final notebooks", "final/ folder: EDA, Baseline, Fine-tune"], ["Report and poster", "final/report and final/poster"]];
   finds.forEach(([h, d], i) => {
     const x = 0.6 + (i % 2) * 6.15, y = 1.6 + Math.floor(i / 2) * 2.0;
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 5.9, h: 1.6, rectRadius: 0.15, fill: { color: C.background2 }, line: { type: "none" } });

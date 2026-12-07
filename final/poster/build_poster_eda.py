@@ -376,5 +376,32 @@ def build4():
             section([(by[175], 0), (by[176], 0.2)])]
 secs4 = fit([(167, R8)], 36.9, build4, 6.57, 30.75, 0.26)
 stack(secs4, 6.57, 30.75, "column 4")
+# ---------- justify: distribute every wrapped line (all but the last line of each paragraph) ----------
+def justify_columns():
+    n_shapes = n_lines = 0
+    for sh in sl.shapes:
+        if not sh.has_text_frame or IN(sh.width) < 9.5: continue
+        ps = sh._element.findall('.//' + qn('a:p'))
+        if len(ps) < 2: continue
+        info = []
+        for pe in ps:
+            rs = pe.findall(qn('a:r'))
+            if len(rs) != 1: info = None; break
+            rp = rs[0].find(qn('a:rPr'))
+            if rp is None or rp.get('sz') is None or rp.get('b') == '1': info = None; break
+            info.append((pe, rs[0].find(qn('a:t')).text or "", int(rp.get('sz')) / 100))
+        if not info: continue
+        n_shapes += 1
+        for k in range(len(info) - 1):
+            pe, txt, size = info[k]; nxt = info[k + 1][1].split()
+            if not nxt or not txt.strip(): continue
+            f = ImageFont.truetype(REG, size * 10)
+            if f.getlength(txt + " " + nxt[0]) / 10 / 72 > 9.95:   # greedy wrap would have broken here: wrapped line
+                slack_pt = (9.95 - f.getlength(txt) / 10 / 72) * 72
+                spc = int(slack_pt * 100 / len(txt))               # extra tracking in 1/100 pt per character
+                if 0 < spc <= 120:
+                    pe.findall(qn('a:r'))[0].find(qn('a:rPr')).set('spc', str(spc)); n_lines += 1
+    print(f"justified {n_lines} wrapped lines in {n_shapes} text blocks")
+justify_columns()
 p.save(DST)
 print(f"table top {TOP:.2f}, bottom {TABLE_BOTTOM:.2f}, caption bottom ~{TABLE_BOTTOM + 0.2 + 0.35:.2f} (key findings at 30.73)")

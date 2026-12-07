@@ -1,0 +1,174 @@
+{
+ "source": "LAYA_MainRun_Executed.ipynb cell 33 saved output",
+ "tune_items": 105,
+ "runs": [
+  {
+   "arm": "full",
+   "loss": "rlcd",
+   "steps": 245,
+   "tune_macro_f1": 0.5667,
+   "tune_accuracy": 0.562,
+   "recall": {
+    "original": 0.281,
+    "textual": 0.906,
+    "visual": 0.6,
+    "mismatch": 0.484
+   },
+   "trainable_params": 114728323
+  },
+  {
+   "arm": "full",
+   "loss": "rlcd",
+   "steps": 490,
+   "tune_macro_f1": 0.588,
+   "tune_accuracy": 0.6,
+   "recall": {
+    "original": 0.5,
+    "textual": 0.906,
+    "visual": 0.6,
+    "mismatch": 0.387
+   },
+   "trainable_params": 114728323
+  },
+  {
+   "arm": "full",
+   "loss": "rlcd",
+   "steps": 735,
+   "tune_macro_f1": 0.6061,
+   "tune_accuracy": 0.619,
+   "recall": {
+    "original": 0.375,
+    "textual": 0.938,
+    "visual": 0.7,
+    "mismatch": 0.516
+   },
+   "trainable_params": 114728323
+  },
+  {
+   "arm": "full",
+   "loss": "soft_ce",
+   "steps": 245,
+   "tune_macro_f1": 0.5954,
+   "tune_accuracy": 0.6,
+   "recall": {
+    "original": 0.375,
+    "textual": 0.906,
+    "visual": 0.7,
+    "mismatch": 0.484
+   },
+   "trainable_params": 114728323
+  },
+  {
+   "arm": "full",
+   "loss": "soft_ce",
+   "steps": 490,
+   "tune_macro_f1": 0.6598,
+   "tune_accuracy": 0.667,
+   "recall": {
+    "original": 0.594,
+    "textual": 0.906,
+    "visual": 0.8,
+    "mismatch": 0.452
+   },
+   "trainable_params": 114728323
+  },
+  {
+   "arm": "full",
+   "loss": "soft_ce",
+   "steps": 735,
+   "tune_macro_f1": 0.7389,
+   "tune_accuracy": 0.743,
+   "recall": {
+    "original": 0.656,
+    "textual": 0.969,
+    "visual": 0.7,
+    "mismatch": 0.613
+   },
+   "trainable_params": 114728323
+  },
+  {
+   "arm": "lora",
+   "loss": "rlcd",
+   "steps": 245,
+   "tune_macro_f1": 0.4597,
+   "tune_accuracy": 0.59,
+   "recall": {
+    "original": 0.281,
+    "textual": 0.969,
+    "visual": 0.0,
+    "mismatch": 0.71
+   },
+   "trainable_params": 12603715
+  },
+  {
+   "arm": "lora",
+   "loss": "rlcd",
+   "steps": 490,
+   "tune_macro_f1": 0.4505,
+   "tune_accuracy": 0.61,
+   "recall": {
+    "original": 0.875,
+    "textual": 0.969,
+    "visual": 0.0,
+    "mismatch": 0.161
+   },
+   "trainable_params": 12603715
+  },
+  {
+   "arm": "lora",
+   "loss": "rlcd",
+   "steps": 735,
+   "tune_macro_f1": 0.1946,
+   "tune_accuracy": 0.333,
+   "recall": {
+    "original": 1.0,
+    "textual": 0.062,
+    "visual": 0.1,
+    "mismatch": 0.0
+   },
+   "trainable_params": 12603715
+  },
+  {
+   "arm": "lora",
+   "loss": "soft_ce",
+   "steps": 245,
+   "tune_macro_f1": 0.6282,
+   "tune_accuracy": 0.657,
+   "recall": {
+    "original": 0.375,
+    "textual": 0.969,
+    "visual": 0.4,
+    "mismatch": 0.71
+   },
+   "trainable_params": 12603715
+  },
+  {
+   "arm": "lora",
+   "loss": "soft_ce",
+   "steps": 490,
+   "tune_macro_f1": 0.5726,
+   "tune_accuracy": 0.581,
+   "recall": {
+    "original": 0.312,
+    "textual": 0.875,
+    "visual": 0.5,
+    "mismatch": 0.581
+   },
+   "trainable_params": 12603715
+  },
+  {
+   "arm": "lora",
+   "loss": "soft_ce",
+   "steps": 735,
+   "tune_macro_f1": 0.7187,
+   "tune_accuracy": 0.705,
+   "recall": {
+    "original": 0.531,
+    "textual": 0.875,
+    "visual": 0.6,
+    "mismatch": 0.742
+   },
+   "trainable_params": 12603715
+  }
+ ]
+}

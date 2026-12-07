@@ -1,0 +1,38 @@
+{
+ "bootstrap": {
+  "delta": 0.3982839351151451,
+  "ci95": [
+   0.3852818568831132,
+   0.410782941050551
+  ],
+  "n": 9999,
+  "baseline_macro_f1": 0.20374178877322474,
+  "winner_macro_f1": 0.6020257238883698
+ },
+ "baseline_per_class_recall": {
+  "original": 0.21333333333333335,
+  "textual_veracity_distortion": 0.5238412804268089,
+  "visual_veracity_distortion": 0.026,
+  "mismatch": 0.135
+ },
+ "winner_per_class_recall": {
+  "original": 0.6166666666666667,
+  "textual_veracity_distortion": 0.8342780926975658,
+  "visual_veracity_distortion": 0.512,
+  "mismatch": 0.4216666666666667
+ },
+ "recall_drops_pp": {
+  "original": -40.33,
+  "textual_veracity_distortion": -31.04,
+  "visual_veracity_distortion": -48.6,
+  "mismatch": -28.67
+ },
+ "baseline_source": "Oct 25 ablation saved predictions (same full test split)",
+ "winner_source": "data/processed/midterm/trained_mmfakebench_test_v1/paired.predictions.jsonl",
+ "pairing_symmetry": {
+  "rule": "an id is paired only if BOTH sides are status ok with a non-null predicted_label; exclusions apply to both sides symmetrically",
+  "excluded_ids": [
+   "test:3824"
+  ]
+ }
+}

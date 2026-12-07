@@ -1,0 +1,46 @@
+{
+ "source": "LAYA_MainRun_Executed.ipynb cells 47 and 49 saved output",
+ "H1": {
+  "test_delta": 0.3983,
+  "met_on_test": true,
+  "met_on_tune": false
+ },
+ "H2": {
+  "val_accuracy": 0.5104,
+  "band": [
+   0.55,
+   0.65
+  ],
+  "met": false
+ },
+ "H3": {
+  "winner_accuracy": 0.3506,
+  "band": [
+   0.38,
+   0.48
+  ],
+  "met": false
+ },
+ "H4": {
+  "min_tune_recall": 0.6129032258064516,
+  "target": 0.25,
+  "met": true
+ },
+ "H5": {
+  "ece_before": 0.1941,
+  "ece_after": 0.0778,
+  "target": 0.15,
+  "accuracy_unchanged": true,
+  "met": true
+ },
+ "calibration_fit": {
+  "temperatures": [
+   8.421399116516113,
+   1.0,
+   1.0
+  ],
+  "calib_ece_before": 0.2664268950621287,
+  "calib_ece_after": 0.08650865100678941,
+  "n_calib": 210
+ }
+}

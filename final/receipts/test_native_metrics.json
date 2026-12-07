@@ -1,0 +1,72 @@
+{
+ "source": "paired.metrics.json -> native",
+ "n": 9999,
+ "accuracy": 0.6129612961296129,
+ "macro_f1": 0.6020257238883698,
+ "balanced_accuracy": 0.5961528565077249,
+ "per_class": {
+  "original": {
+   "precision": 0.5074053757542513,
+   "recall": 0.6166666666666667,
+   "f1": 0.5567258501354199,
+   "support": 3000
+  },
+  "textual_veracity_distortion": {
+   "precision": 0.8241106719367589,
+   "recall": 0.8342780926975658,
+   "f1": 0.8291632145816072,
+   "support": 2999
+  },
+  "visual_veracity_distortion": {
+   "precision": 0.6221142162818954,
+   "recall": 0.512,
+   "f1": 0.5617114646187603,
+   "support": 1000
+  },
+  "mismatch": {
+   "precision": 0.5072173215717722,
+   "recall": 0.4216666666666667,
+   "f1": 0.460502366217692,
+   "support": 3000
+  }
+ },
+ "class_support": {
+  "original": 3000,
+  "textual_veracity_distortion": 2999,
+  "visual_veracity_distortion": 1000,
+  "mismatch": 3000
+ },
+ "confusion_matrix_gold_rows_predicted_columns": [
+  [
+   1850,
+   127,
+   72,
+   951
+  ],
+  [
+   256,
+   2502,
+   64,
+   177
+  ],
+  [
+   116,
+   271,
+   512,
+   101
+  ],
+  [
+   1424,
+   136,
+   175,
+   1265
+  ]
+ ],
+ "brier_score": 0.58331847670667,
+ "log_loss": 1.1542073672920674,
+ "ece_10": 0.22234373437343624,
+ "top_confidence": {
+  "mean": 0.8333304130413018,
+  "ece_10": 0.22234373437343624
+ }
+}

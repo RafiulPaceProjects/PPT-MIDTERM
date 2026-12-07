@@ -1,0 +1,8 @@
+{
+ "arm": "full",
+ "loss": "soft_ce",
+ "steps": 735,
+ "tune_macro_f1": 0.7389308060360692,
+ "out_dir": "runs/full_soft_ce_735",
+ "lora_available": true
+}

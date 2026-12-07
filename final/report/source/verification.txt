@@ -1,0 +1,37 @@
+PASS  99.5\% on familiar news 
+PASS  & \small 56.1\% 
+PASS  0.467 when trained 
+PASS  & \small 0.886 
+PASS  0.204 off the shelf 
+PASS  & \small 0.602 
+PASS  61.8\% of real 
+PASS  only 1.6\% of fake 
+PASS  (96.5\% to 96.2\% 
+PASS  87.1\% against 99.9\% 
+PASS  41.1\% against 63.5\% 
+PASS  added 0.074 AUC 
+PASS  and 0.420 for 
+PASS  (AUC 0.82) 
+PASS  scored 0.39 and 0.43 
+PASS  between 0.59 and 0.67 
+PASS  27.93\% of the time 
+PASS  and 26.42\% with 
+PASS  from 0.204 to 0.602 
+PASS  (gain +0.398, 95\% range +0.385 to +0.411) 
+PASS  (9,999 pairs) 
+PASS  reached 91.5\% accuracy 
+PASS  (95.0\% as an 
+PASS  426 articles (245 real 
+PASS  12,810 short claims 
+PASS  (245 real, 181 fake) 
+PASS  10,000 test items 
+PASS  3,000 original, 3,000 text altered, 1,000 image altered, 3,000 mismatched 
+PASS  109 test rows repeat text 
+PASS  28 image groups 
+PASS  7,024 pairs, balanced 3,512 real, 3,512 falsified 
+PASS  5,943 unique images 
+PASS  1,001 rows: 338 true, 338 miscaptioned, 325 out of context 
+PASS  Its paper documents 1,000 rows 
+INFO  63,678 / 8,456 duplicates is quoted from the text-track midterm record (not re-derived here) True
+AI mentions outside the closing line: 0
+RESULT: ALL CHECKS PASS

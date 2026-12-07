@@ -1,0 +1,175 @@
+{
+ "text": {
+  "source": "Harika executed text-track notebook, cells 74 and 76",
+  "accuracy": {
+   "WELFake test": {
+    "SVM (raw)": [
+     9552,
+     0.9736
+    ],
+    "DistilBERT (full)": [
+     9552,
+     0.9924
+    ],
+    "Ensemble (avg)": [
+     9552,
+     0.9948
+    ]
+   },
+   "FakeNewsNet": {
+    "SVM (raw)": [
+     426,
+     0.6221
+    ],
+    "DistilBERT (full)": [
+     426,
+     0.5587
+    ],
+    "Ensemble (avg)": [
+     426,
+     0.561
+    ]
+   },
+   "LIAR": {
+    "SVM (raw)": [
+     12810,
+     0.4657
+    ],
+    "DistilBERT (full)": [
+     12810,
+     0.5142
+    ],
+    "Ensemble (avg)": [
+     12810,
+     0.5095
+    ]
+   }
+  },
+  "majority_floor_pct": {
+   "WELFake test": 54.6,
+   "FakeNewsNet": 57.5,
+   "LIAR": 55.9
+  },
+  "n": {
+   "WELFake test": 9552,
+   "FakeNewsNet": 426,
+   "LIAR": 12810
+  },
+  "agreement": {
+   "WELFake test": {
+    "acc_agree": 0.9988,
+    "acc_disagree": 0.8713,
+    "n_disagree": 303
+   },
+   "FakeNewsNet": {
+    "acc_agree": 0.6351,
+    "acc_disagree": 0.4113,
+    "n_disagree": 141
+   },
+   "LIAR": {
+    "acc_agree": 0.4792,
+    "acc_disagree": 0.5377,
+    "n_disagree": 6641
+   }
+  }
+ },
+ "reuters": {
+  "source": "wellfake_text_track_v1.json (signed)",
+  "real": 0.6178,
+  "fake": 0.0162,
+  "cleaned_svm": 0.9649,
+  "no_reuters_svm": 0.9616
+ },
+ "image": {
+  "source": "Ananya executed Part 2 notebook, Tables A, C, E (cells 18, 19, 22)",
+  "fusion_cifake_only_vs_seven": {
+   "32": {
+    "single": 0.619,
+    "multi": 0.693,
+    "gain": 0.074
+   },
+   "64": {
+    "single": 0.559,
+    "multi": 0.775,
+    "gain": 0.216
+   },
+   "128": {
+    "single": 0.502,
+    "multi": 0.852,
+    "gain": 0.35
+   },
+   "224": {
+    "single": 0.467,
+    "multi": 0.886,
+    "gain": 0.42
+   }
+  },
+  "resnet18_seven_generators": {
+   "32": 0.649,
+   "64": 0.675,
+   "128": 0.696
+  },
+  "external_tests": {
+   "CIFAKE test": {
+    "32": {
+     "auc": 0.818,
+     "lo": 0.805,
+     "hi": 0.832
+    },
+    "64": {
+     "auc": 0.502,
+     "lo": 0.484,
+     "hi": 0.521
+    },
+    "128": {
+     "auc": 0.394,
+     "lo": 0.376,
+     "hi": 0.412
+    },
+    "224": {
+     "auc": 0.427,
+     "lo": 0.41,
+     "hi": 0.446
+    }
+   },
+   "StyleGAN faces": {
+    "32": {
+     "auc": 0.592,
+     "lo": 0.568,
+     "hi": 0.616
+    },
+    "64": {
+     "auc": 0.665,
+     "lo": 0.641,
+     "hi": 0.689
+    },
+    "128": {
+     "auc": 0.641,
+     "lo": 0.613,
+     "hi": 0.664
+    },
+    "224": {
+     "auc": 0.615,
+     "lo": 0.59,
+     "hi": 0.64
+    }
+   }
+  }
+ },
+ "combined": {
+  "source": "test_once.json; LAYA_MainRun_Executed cells 13 and 49",
+  "mmfakebench_macro_f1": [
+   0.20374178877322474,
+   0.6020257238883698
+  ],
+  "n": 9999,
+  "newsclippings_acc": [
+   0.5140945330296127,
+   0.5104
+  ],
+  "verite_acc": [
+   0.34665334665334663,
+   0.3506
+  ]
+ }
+}

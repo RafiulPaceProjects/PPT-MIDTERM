@@ -1,0 +1,60 @@
+{
+  "artifact_id": "wellfake_text_track_v1",
+  "signed_date": "2026-12-05",
+  "signed_by": "Atlas (Claude Sonnet) \u2014 extracted from teammate notebook via WhatsApp share",
+  "source_notebook": "/Users/rafiulhaider/Library/Containers/net.whatsapp.WhatsApp/Data/tmp/documents/7DCC474C-2FDB-49EF-A8FB-529586181FA3/Capstone_Harika_FINAL_Text Track.ipynb",
+  "source_author": "Harika Etikela, CS668 Capstone Text Track",
+  "dataset": "WELFake (63,678 articles after cleaning; 70/15/15 stratified split, seed=42)",
+  "split": {
+    "train": 44574,
+    "val": 9552,
+    "test": 9552
+  },
+  "model": "LinearSVC(C=1.0, random_state=42, TF-IDF max_features=50000, ngram_range=(1,2), min_df=2)",
+  "notebook_cell_refs": {
+    "reuters_rate": "cell_31_output",
+    "test_accuracy_table": "cell_57_output"
+  },
+  "backed_claims": {
+    "reuters_in_real_training_articles": {
+      "value": 0.6178,
+      "pct": "61.8%",
+      "source": "cell_31: contains 'Reuters' (share of articles), Real (0) = 0.6178",
+      "matches_abstract": true
+    },
+    "reuters_in_fake_training_articles": {
+      "value": 0.0162,
+      "pct": "1.6%",
+      "source": "cell_31: contains 'Reuters' (share of articles), Fake (1) = 0.0162",
+      "matches_abstract": true
+    },
+    "cleaned_svm_test_accuracy": {
+      "value": 0.9649,
+      "pct": "96.5%",
+      "source": "cell_57: Linear SVM, Test accuracy = 0.9649",
+      "matches_abstract": true
+    },
+    "no_reuters_svm_test_accuracy": {
+      "value": 0.9616,
+      "pct": "96.2%",
+      "source": "cell_57: Linear SVM (no 'reuters'), Test accuracy = 0.9616",
+      "matches_abstract": true
+    },
+    "accuracy_drop_pp": {
+      "value": 0.0033,
+      "pct": "0.33pp \u2192 rounds to 0.3pp",
+      "source": "computed: 0.9649 - 0.9616 = 0.0033",
+      "matches_abstract": true
+    }
+  },
+  "discrepancy_resolution": {
+    "abstract_says": "0.3pp drop (cleaned SVM 96.5% \u2192 no-reuters SVM 96.2%)",
+    "midterm_said": "1.3pp drop",
+    "midterm_error": "Midterm compared Raw SVM (test=97.44%) vs no-reuters SVM (96.16%) = 1.28pp. Wrong baseline \u2014 Reuters was removed from CLEANED text, so cleaned SVM is the correct baseline.",
+    "conclusion": "Abstract is CORRECT. 0.3pp is the right figure."
+  },
+  "still_missing": {
+    "cifake": "ResNet18 96.3% clean / 85.6% blurred \u2014 need Ananya's notebook",
+    "wellfake_raw_outputs": "No CSV/JSONL from the actual training run saved in this repo \u2014 artifact is from notebook read-out"
+  }
+}

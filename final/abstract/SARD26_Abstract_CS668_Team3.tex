@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancyplain}
+\fancyhf{}
+\lhead{\small Seidenberg Annual Research Day 2026}
+\rhead{\small December 11, 2026}
+\renewcommand{\thepage}{A-\arabic{page}}
+\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\title{\large\bfseries Testing Input Evidence and System Decisions\\
+in Misinformation Classification}
+\author{\small Ananya Saravani Ganni, Harika Etikela, Rafiul Haider, and Krishna M. Bathula (Advisor)\\
+\small Seidenberg School of Computer Science and Information Systems, Pace University\\
+\small \{ag77876n, he64457n, rh43950n, kbathula\}@pace.edu}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+Benchmark scores can hide reliance on source cues or weaknesses when the input or training data changes~\cite{geirhos}. We compare targeted evidence changes across text, synthetic-image, and image--caption classification tasks.
+
+On WELFake, we refit a TF-IDF linear SVM after excluding the token \emph{Reuters} during vectorization and applied the same exclusion at test time. Accuracy moved from 96.49\% to 96.16\% on the same 9,552 test articles. For synthetic-image detection, we compared a fusion detector trained only on CIFAKE with the same feature approach trained on other GenImage generators in held-out-generator folds. At 224 pixels, mean held-out ROC AUC was 0.467 and 0.886, respectively.
+
+On the previously inspected MMFakeBench official test split~\cite{mmfakebench}, we evaluated frozen LAYA-Vision with text alone and with image plus text~\cite{laya}. On the same 9,999 usable cases, accuracy was 27.93\% and 26.42\%, while four-class macro-F1 was 0.218 and 0.204. In a separate comparison with inputs and rows held fixed, task fine-tuning raised macro-F1 from 0.204 to 0.602 on 9,999 matched pairs. One image failed to decode. These post-hoc results distinguish changing model input from changing the checkpoint; each comparison remains specific to its evaluation protocol.
+
+\begingroup
+\small
+\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{geirhos} R. Geirhos et al., Shortcut learning in deep neural networks, \emph{Nature Machine Intelligence}, 2, 665--673, 2020.
+\bibitem{mmfakebench} X. Liu et al., MMFakeBench: A mixed-source multimodal misinformation detection benchmark for LVLMs, \emph{ICLR}, 2025.
+\bibitem{laya} thaitea, \emph{laya-vision}, independent SmolVLM-based fork, model card, \url{https://huggingface.co/thaitea/laya-vision}.
+\end{thebibliography}
+\endgroup
+\end{document}

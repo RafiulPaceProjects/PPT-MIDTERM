@@ -1,0 +1,71 @@
+{
+  "dimension_inches": [
+    48,
+    36
+  ],
+  "page_count": 1,
+  "pdf_sha256": "a2eb0f26bdf14e0b64444e041c1340267f340f20fd6652ed617170b644e759f6",
+  "pptx_sha256": "2433df7e77a2e72b6aacd29c869586bfc177dcfc8582bcd48e132f19ff84628b",
+  "source_pptx_sha256": "b57cffec1a4c40c0ed4a588331ba34bb17598e6eb302cbbfd375020b5825a79f",
+  "embedded_vector_artworks": 8,
+  "figure_order": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "figures": {
+    "1": {
+      "x_in": 12.9,
+      "y_in": 7.885,
+      "caption_gap_in": 0.14
+    },
+    "2": {
+      "x_in": 12.9,
+      "y_in": 13.56,
+      "caption_gap_in": 0.14
+    },
+    "3": {
+      "x_in": 12.9,
+      "y_in": 23.822,
+      "caption_gap_in": 0.14
+    },
+    "4": {
+      "x_in": 12.9,
+      "y_in": 31.062,
+      "caption_gap_in": 0.14
+    },
+    "5": {
+      "x_in": 25.2,
+      "y_in": 8.37,
+      "caption_gap_in": 0.14
+    },
+    "6": {
+      "x_in": 25.2,
+      "y_in": 17.22,
+      "caption_gap_in": 0.14
+    },
+    "7": {
+      "x_in": 25.2,
+      "y_in": 26.72,
+      "caption_gap_in": 0.14
+    },
+    "8": {
+      "x_in": 36.9,
+      "y_in": 10.248,
+      "caption_gap_in": 0.14
+    }
+  },
+  "report_url": "https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/a43cb2d4d5bbc1d7a741ae98948fbf3a61f5ab9b/final/report/SARD26_Full_Report_CS668_Team3.pdf",
+  "verified_text": [
+    "NewsCLIPpings specialist and VERITE transfer",
+    "SVM and DistilBERT disagreement",
+    "four Pace contacts",
+    "NAIRR acknowledgement",
+    "AI disclosure"
+  ]
+}

@@ -327,7 +327,7 @@ CAP_PITCH = 0.29
 # ---- column 3: text and image results ----
 E3 = {
  "base": "Logistic regression, random forest and naive Bayes all scored lower. Removing \u201cReuters\u201d cost the cleaned SVM only 0.33 points, so the cue does not explain the high score.",
- "transfer": "Disagreement between the two models is a warning sign. Accuracy was 99.88% when they agreed and 87.13% on the 303 WELFake articles where they disagreed (63.51% vs 41.13% on FakeNewsNet). On LIAR they disagreed on 6,641 of 12,810 claims and the signal failed. Expected calibration error rose from 0.018 on WELFake to 0.255 on FakeNewsNet.",
+ "transfer": "Disagreement between the SVM and DistilBERT is a warning sign. Ensemble accuracy was 99.88% when they agreed and 87.13% on the 303 WELFake articles where they disagreed (63.51% vs 41.13% on FakeNewsNet). On LIAR they disagreed on 6,641 of 12,810 claims and the signal failed. Expected calibration error rose from 0.018 on WELFake to 0.255 on FakeNewsNet.",
  "image": "Removing CLIP lowered 224 px held-out AUC by 0.052 and removing DINOv2 by 0.029; removing frequency features raised it by 0.013. ADM (0.775) and VQDM (0.800) were the hardest held-out generators. Retrained on all seven, the detector reached 0.818 AUC on CIFAKE at 32 px but 0.427 at 224 px, and 0.592 to 0.665 on StyleGAN faces.",
 }
 n_base = para(151, E3["base"], "Text baseline note")
@@ -353,7 +353,7 @@ rewrite(164, "Frozen, four-class accuracy on 9,999 common pairs was 27.93% with 
 rewrite(166, "With input fixed, fine-tuning raised macro-F1 from 0.204 to 0.602 and accuracy to 61.30% (Figure 8). Text edits were easiest to spot (F1 0.829); most errors confused original with mismatched pairs.")
 rewrite(168, "Figure 8. F1 per MMFakeBench category and macro-F1 (the mean of the four F1 scores) for frozen and fine-tuned LAYA-Vision on 9,999 matched test pairs. Paired macro-F1 gain: 0.398 (95% interval 0.385\u20130.411).", size=18, pitch=CAP_PITCH)
 oth_h = clone_text(by[169], ["Other image\u2013caption tests"], "Other tests heading")
-oth_t = para(170, "Fine-tuning did not carry over: NewsCLIPpings accuracy went from 51.41% to 51.04% and VERITE from 34.67% to 35.06%. Adding the image changed frozen VERITE accuracy by \u22120.2 points (95% interval \u22123.6 to +3.1).", "Other tests text")
+oth_t = para(170, "The NewsCLIPpings specialist scored 51.04% vs 51.41% zero-shot. On VERITE, the MMFakeBench-tuned model reached 35.06% vs 34.67% zero-shot. Adding images changed frozen VERITE accuracy by −0.2 pp (95% interval: −3.6 to +3.1).", "Other tests text")
 LIM = ("Tasks use different data and metrics, so scores are not comparable. WELFake was viewed during development, FakeNewsNet has only 426 articles, and the MMFakeBench model was chosen on 105 tuning items after the test split was inspected, so its gain is descriptive.")
 CON_PARAS = [
  "A high benchmark score did not show that a detector had learned what makes content false. All three detectors lost accuracy when the evidence changed, and better training helped only partly. Misinformation detectors therefore need varied training data and testing outside the benchmark they were trained on.",

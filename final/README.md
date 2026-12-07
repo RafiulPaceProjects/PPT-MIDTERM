@@ -11,3 +11,13 @@ Three walkthroughs for the combined track. Each is executed, with saved outputs,
 Keep `data_summaries/` and `receipts/` next to the notebooks. Run each notebook from this folder.
 
 The full training run, with its logs, is in `../finals/notebook/LAYA_MainRun_Executed.ipynb`.
+
+## SARD submission materials
+
+- [Poster PDF and editable PowerPoint](poster/)
+- [Full report and two-page summary](report/)
+- [Updated standalone abstract and TeX source](abstract/)
+- [Five-slide rapid talk PDF and editable PowerPoint](rapid-talk/)
+- [Revision and requirements checklists](checklists/)
+
+The poster QR opens the revised full report. The standalone abstract uses the verified GenImage results. Pace's published A-15 remains the program record. Physical print proof, team review, and advisor approval are pending.

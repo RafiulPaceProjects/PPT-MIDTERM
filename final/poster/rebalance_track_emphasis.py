@@ -134,7 +134,7 @@ table_caption._element.getparent().remove(table_caption._element)
 
 # Keep the text baseline figure; condense its prose to leave room around results.
 set_text(155, "On FakeNewsNet and LIAR, ensemble accuracy fell below majority-class baselines (Figure 6).")
-set_text(186, "The ensemble and SVM disagreed on 303 WELFake test items; on FakeNewsNet, ensemble calibration error rose to 0.255 from 0.018 on WELFake.")
+set_text(186, "SVM and DistilBERT disagreed on 303 WELFake items. Ensemble accuracy on those items was 87.13%. Calibration error rose from 0.018 on WELFake to 0.255 on FakeNewsNet.")
 
 # State the actual same-fold comparison and show the external result beside it.
 set_text(159, "Multi-generator training raised mean held-out AUC from 0.619 to 0.693 at 32 px and from 0.467 to 0.886 at 224 px versus CIFAKE-only training (Figure 7).")
@@ -165,7 +165,7 @@ stack(sections, 6.57, 34.4, 0.36, "text and image results")
 print(f"Figures 5–7: {tenths / 10:.1f} in wide")
 
 # Separate the three paired-input evaluation statements and retain their distinct metrics.
-set_text(189, "The MMFakeBench-fine-tuned checkpoint scored 51.04% on NewsCLIPpings vs 51.41% for zero-shot LAYA-Vision. On VERITE, it scored 35.06% vs 34.67% zero-shot. Adding images changed frozen-model VERITE accuracy by −0.2 pp (95% interval: −3.6 to +3.1).")
+set_text(189, "The NewsCLIPpings specialist scored 51.04% vs 51.41% zero-shot. On VERITE, the MMFakeBench-tuned model reached 35.06% vs 34.67% zero-shot. Adding images changed frozen VERITE accuracy by −0.2 pp (95% interval: −3.6 to +3.1).")
 set_text(168, "Figure 8. Category F1 and macro-F1 (mean of four class F1 scores) for frozen and fine-tuned LAYA-Vision on 9,999 matched pairs. Paired macro-F1 gain: 0.398 (95% interval: 0.385–0.411).", size=18, pitch=0.29, width=9.95)
 
 # Give Figure 8 the full column width and put its shortened caption directly below.
@@ -175,7 +175,7 @@ figure8.width = Inches(10.2)
 figure8.height = Inches(10.2 * figure8_ratio)
 figure8.left = Inches(36.9)
 
-set_text(172, "On text, the ensemble fell below majority baselines on both external datasets; on images, multi-generator training improved held-out GenImage AUC, but CIFAKE AUC was 0.427 at 224 px. On MMFakeBench, adding images reduced frozen accuracy by 1.51 pp while matched-input fine-tuning raised macro-F1 from 0.204 to 0.602; transferred accuracy was 0.37 pp lower on NewsCLIPpings and 0.39 pp higher on VERITE than zero-shot LAYA-Vision. Future work should test newly collected sources and allow the model to abstain when evidence is uncertain.")
+set_text(172, "The text ensemble fell below both external majority baselines, broader training improved held-out GenImage AUC, and fine-tuning raised MMFakeBench macro-F1 with inputs held fixed. Next, test on newly collected sources and let models abstain when evidence is uncertain.")
 
 def make_col4():
     figure8.top = Inches(0)  # assigned its position by the same section stack below

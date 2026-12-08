@@ -4,9 +4,9 @@
     36
   ],
   "page_count": 1,
-  "pdf_sha256": "4e96eecc658a3dfeab46014037c4bb939dbeab2d583aac2c1b713daa07e1b875",
-  "pptx_sha256": "79df359aa8b16eea9cc17bae07a57725332125abcac914abfa0c027dd20a94c3",
-  "source_pptx_sha256": "24dd605d9930be611bbda0b15e767ca0123d64b2094bfff77a4e1b7353bd6bd5",
+  "pdf_sha256": "5ad3cfe3e7e0c7d5cc6f74653a4f48b8197f843ade682a1a2c30caa017be758d",
+  "pptx_sha256": "48e00e41d5f0ba7076079925fc8794e8b84fb02cd3c5538010cca2d8152ef403",
+  "source_pptx_sha256": "d312a1db080a9e0a31e9c3b3f813aebb53ebe41a9e5086af0c6349acf2250659",
   "embedded_vector_artworks": 0,
   "figure_order": [
     1,
@@ -56,11 +56,11 @@
     },
     "8": {
       "x_in": 36.9,
-      "y_in": 10.248,
-      "caption_gap_in": 0.14
+      "y_in": 10.75,
+      "caption_gap_in": 0.15
     }
   },
-  "report_url": "https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/7b35473e9fd626084d57cead920234ff6e263d0f/final/report/SARD26_Full_Report_CS668_Team3.pdf",
+  "report_url": "https://github.com/RafiulPaceProjects/PPT-MIDTERM/blob/f10272cb9892afc07f6e98c1fc7a82439a55c31e/final/report/SARD26_Full_Report_CS668_Team3.pdf",
   "verified_text": [
     "NewsCLIPpings specialist and VERITE transfer",
     "SVM and DistilBERT disagreement",

@@ -6,3 +6,4 @@ READ: no genuinely new paper; search surfaced Phillips entropy and SAFE-MR, both
 DREAM: proposed avenue combining severity-vocabulary finding 8fa8d530 with lessons-recurrence finding 71d1195b: severity-controlled findings-to-lessons promotion audit.
 TRACK (2D): no new GPU session evidence in workspace or brain rows; no verdict to verify; no off-track signal beyond continued absence, noted.
 Cost: $0 this run. Cumulative $12.2174 vs $3 cap, cap exceeded, paid work stopped. RunPod balance $3.2084 read-only, no pod started.
+Dream avenue id: c5385a7c-cc75-4a34-8634-a45999756193 (proposed, read back verified)

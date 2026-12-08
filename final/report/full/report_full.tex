@@ -214,6 +214,8 @@ Compute & Image features and probes on a Colab T4 GPU; LAYA experiments on a ren
 \item \textbf{Pre-registered predictions.} Five hypotheses (H1 to H5) about the LAYA experiment were written down before any cell ran, including the values we expected. Section~\ref{sec:results} reports each as met or not met.
 \end{itemize}
 
+\textbf{Compute and cost.} The image-plus-caption experiments ran on a single rented RTX 4090 pod (RunPod). The main run that produced the fine-tuned model cost about \$6.83 for roughly 7.6 pod-hours at \$0.90 per hour all-in, and total rented-GPU spend across the whole study was \$16.62 of \$19.83 funded, leaving \$3.21 unspent. Later verification sessions ran at no cost on the NAIRR Pilot resources acknowledged in Section 7.
+
 \section{Complete results, comparative analysis and limitations}\label{sec:results}
 \subsection{Text: strong inside WELFake, weak on new sources}
 \textbf{Baselines.} The linear SVM on raw text reached 97.44\% on the 9,552 held-out WELFake articles (cleaned text 96.49\%, logistic regression 95.24\%, random forest 93.84\%, naive Bayes 87.60\%), far above the 54.6\% majority baseline.
@@ -303,6 +305,29 @@ H5 & Temperature scaling lowers ECE below 0.15, accuracy unchanged & ECE 0.1941 
 \textbf{Other image-caption benchmarks.} The NewsCLIPpings specialist scored 51.04\% accuracy versus 51.41\% for the base checkpoint on 7,024 pairs (50\% chance). On 1,001 VERITE pairs, transfer from MMFakeBench reached 35.06\% versus 34.67\% for the base checkpoint. Adding the image on VERITE changed frozen accuracy by $-0.2$ points (95\% interval $-3.6$ to $+3.1$). On a 1,000-item MMFakeBench sample the difference was $+0.1$ points (interval $-2.7$ to $+3.0$).
 
 \textbf{Dataset provenance.} The source-field rule of Section 3.6 reaches 91.5\% on MMFakeBench, far above the fine-tuned model's 61.30\%, so the benchmark can be solved from metadata and a high score does not mean the content was understood.
+
+\textbf{Comparison with published MMFakeBench results.} Published scores on this benchmark are not all measured the same way, so a single ranked list would mislead. Table~\ref{tab:compare} therefore separates two groups. Protocol~A is one fully specified form: the official test split, all four classes, scored as macro-F1. The CLIP, SNIFFER, HAMMER and MMD-Agent scores in this group are as reported for that protocol in the benchmark paper \cite{mmfake} and the systems' own reports; the two LAYA-Vision rows were computed by us under the same protocol. Protocol not-A collects scores as published under other forms: a binary fake/real decision, a partial label set, or a different split. Those numbers answer an easier question and are not head-to-head comparable with Protocol~A.
+
+Read within Protocol~A, the fine-tuned model (0.602) stands second, below MMD-Agent (0.615) and above HAMMER (0.590), and the gap to the base checkpoint (0.204) is the H1 result of Section 6.3. The higher figures in Protocol not-A, up to 0.810, come from the binary form and do not change that ordering. Every score in both groups must also be read against the provenance result above: the benchmark's own source fields alone reach 91.5\% accuracy, so no content-based score on this benchmark, ours included, is evidence that the content itself was understood.
+\begin{table}[H]\centering\small
+\caption{Protocol-labelled MMFakeBench comparison. Values are transcribed from the cited papers or computed under this paper's protocol; the two protocol groups use different task forms and label sets and are not head-to-head comparable.}\label{tab:compare}
+\begin{tabularx}{\textwidth}{@{}Y l c c l@{}}\toprule
+System & Protocol & \multicolumn{2}{c}{Reported score} & Scoring form\\
+ & & macro-F1 & accuracy & \\\midrule
+\multicolumn{5}{@{}l}{\textit{Protocol A (this paper, fully specified)}}\\
+CLIP zero-shot & A & 0.146 & 0.146 & four-class choice\\
+Base LAYA-Vision & A & 0.204 & 0.264 & four-class choice\\
+SNIFFER & A & 0.515 & --- & four-class macro-F1\\
+HAMMER & A & 0.590 & --- & four-class macro-F1\\
+MMD-Agent & A & 0.615 & --- & four-class macro-F1\\
+\textbf{LAYA-Vision, fine-tuned (this work)} & A & \textbf{0.602} & \textbf{0.613} & four-class choice\\\midrule
+\multicolumn{5}{@{}l}{\textit{Protocol not-A (as published, not comparable)}}\\
+CAF\'E & not-A & --- & 0.730 & binary or partial accuracy\\
+FKA-Owl & not-A & 0.650 & --- & binary fake/real macro-F1\\
+InstructBLIP & not-A & 0.610 & --- & binary fake/real\\
+SNIFFER & not-A & --- & 0.810 & binary fake/real accuracy\\
+MMD-Agent & not-A & --- & 0.650 & binary fake/real accuracy\\
+\bottomrule\end{tabularx}\end{table}
 
 \subsection{Comparative analysis across the three tracks}
 Three patterns repeat. (1) \emph{A high score in familiar conditions did not predict the score under changed evidence}: in all three tracks something fell, as the shared ``lost accuracy when the evidence changed'' finding. (2) \emph{Better training helped, but only partly}: more generators lifted image AUC and fine-tuning lifted MMFakeBench macro-F1, but the image detector fell below chance on CIFAKE at larger sizes, and the NewsCLIPpings specialist and VERITE transfer missed their targets. (3) \emph{Confidence did not track accuracy}: ECE rose sharply on new text sources, and LAYA-Vision stayed confident while being wrong. We do not compare scores across tracks: the data and metrics differ.

@@ -1,0 +1,8 @@
+Hourly swarm run 2026-12-19 14:20 EST
+Run id: 3b301cfc-6efa-427f-9438-4f37fc02a6ce
+Quiet run. No new external commits (HEAD 0c1f11d, prior swarm commit); persistent uncommitted paper.tex Threats diff unchanged, previously checked (change 1e2d0ce3). No external brain rows. Tracked artifact hashes all match sources.sha256.
+Deep area (rotating): lessons. 39 lessons, 39 distinct patterns, why and confidence complete, confidence 0.35 to 0.95, all times_seen=1. Repeat of finding 71d1195b bumped to times_seen 55.
+READ: no genuinely new paper. SAFE-MR, IMDisBench, BCEA, TRENT, Dual all already in sources base.
+DREAM: hash-coverage priority audit for pairing-read sources, avenue 91adcecf proposed (finding 0608e7b3 plus lesson 412e80c1).
+2D: no new GPU session evidence reachable from this VM.
+Cost: 0 this run; cumulative 12.2174 vs 3.00 cap, paid work stopped. RunPod balance 3.2084, read-only, no pod started.
